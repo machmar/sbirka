@@ -474,7 +474,7 @@ function practiceHtml(p) {
     h += '<button class="ptitle" type="button" data-pf="' + i + '"' + (locked ? " disabled" : "") + '><span class="step-no">Krok ' + (i + 1) + "/" + m.steps.length + "</span><h3>" + (locked ? "Odemkne se po vyřešení předchozího kroku" : fmt(stp.q)) + "</h3></button>";
     if (!locked) {
       var kd = kindOf(stp);
-      if (kd === "opt") h += choicesHtml(stp, picks(s.val[i]), done, 'data-act="pick" data-i="' + i + '"', s.fb[i] === "bad") +
+      if (kd === "opt") h += choicesHtml(stp, picks(s.val[i]), done, 'data-act="pick" data-i="' + i + '"', s.fb[i] === "bad", optKey(p, i)) +
         (Array.isArray(stp.ans) && !done ? '<div class="answer"><button class="btn primary" type="button" data-act="check" data-i="' + i + '">Zkontrolovat</button>' + fbHtml(s.fb[i], "opt") + "</div>" : fbHtml(s.fb[i], "opt"));
       else if (kd === "kw") h += '<div class="answer"><input class="kwin" id="' + idp + '" data-inp="' + i + '" autocomplete="off" spellcheck="false" aria-label="Odpověď" value="' + esc(s.val[i] || "") + '"><button class="btn primary" type="button" data-act="check" data-i="' + i + '">Zkontrolovat</button>' + fbHtml(s.fb[i], "kw") + "</div>";
       else if (kd === "num") {
@@ -904,10 +904,31 @@ function isQuiz(p) { return p.m.steps.some(function (s) { return kindOf(s) === "
   console.assert(kwFits("Burkholderia mallei – vozhřivka", k) && !kwFits("B. mallei", k) && kwFits("B.MALLEI, malleus", k), "kwFits");
   console.assert(optFits("2,0", o) && !optFits("0", o) && optFits("1", { ans: 1 }), "optFits");
 })();
-function choicesHtml(stp, sel, done, attr, bad) {
+/* Options are shown shuffled (issue 5), data-o keeps the original index so answers and checks don't change.
+   In a room the order comes from the room code, so everyone sees the same one; alone it is new on every page load
+   and after "Zkusit znovu". */
+var SEED = Math.random().toString(36).slice(2), PASS = {};
+function optOrder(n, key) {
+  var h = 2166136261, ix = [], i, j, t;
+  for (i = 0; i < key.length; i++) h = Math.imul(h ^ key.charCodeAt(i), 16777619);
+  for (i = 0; i < n; i++) ix.push(i);
+  for (i = n - 1; i > 0; i--) { /* Fisher–Yates with an xorshift stream seeded from the FNV hash */
+    h ^= h << 13; h ^= h >>> 17; h ^= h << 5;
+    j = (h >>> 0) % (i + 1); t = ix[i]; ix[i] = ix[j]; ix[j] = t;
+  }
+  return ix;
+}
+function optKey(p, i) { return (RT ? "room " + RT.code : SEED + " " + (PASS[p.id] || 0)) + " " + p.id + " " + i; }
+(function () {
+  var a = optOrder(4, "x 1.1 0"), seen = {};
+  console.assert(a.join() === optOrder(4, "x 1.1 0").join() && a.every(function (k) { return !seen[k] && (seen[k] = 1) && k < 4; }), "optOrder");
+  for (var n = 0, k = 0; k < 200; k++) if (optOrder(3, "s" + k)[0] === 0) n++;
+  console.assert(n > 40 && n < 100, "optOrder spreads the first option");
+})();
+function choicesHtml(stp, sel, done, attr, bad, key) {
   var right = [].concat(stp.ans), multi = Array.isArray(stp.ans);
-  return '<div class="choices' + (multi ? " multi" : "") + '" role="group" aria-label="' + (multi ? "Vyber všechny správné" : "Vyber jednu možnost") + '">' + stp.opts.map(function (o, k) {
-    var on = sel.indexOf(k) >= 0, ok = right.indexOf(k) >= 0;
+  return '<div class="choices' + (multi ? " multi" : "") + '" role="group" aria-label="' + (multi ? "Vyber všechny správné" : "Vyber jednu možnost") + '">' + optOrder(stp.opts.length, key).map(function (k) {
+    var o = stp.opts[k], on = sel.indexOf(k) >= 0, ok = right.indexOf(k) >= 0;
     var cls = "ch" + (on ? " on" : "") + (done && ok ? " right" : "") + (done && on && !ok ? " wrong" : "") + (!done && bad && on && !multi ? " wrong" : "");
     return '<button type="button" class="' + cls + '" ' + attr + ' data-o="' + k + '" aria-pressed="' + on + '"' + (done ? " disabled" : "") + ">" + fmt(o) + "</button>";
   }).join("") + "</div>" + (multi && !done ? '<p class="noans">Může být správně víc možností.</p>' : "");
@@ -932,7 +953,7 @@ function quizHtml(p) {
     var kd = kindOf(stp), v = zq[i] || "", ok = null;
     if (done && kd !== "open") { n++; ok = kd === "opt" ? optFits(v, stp) : kd === "kw" ? kwFits(v, stp) : !!v.trim() && zkFits(zkClean(v), stp); if (ok) good++; }
     li += '<li class="qi' + (ok === true ? " ok" : ok === false ? " bad" : "") + '"><p class="qq">' + fmt(stp.q) + (kd === "num" && stp.unit ? ' <span class="unit">[' + esc(stp.unit) + "]</span>" : "") + "</p>";
-    if (kd === "opt") li += choicesHtml(stp, picks(v), done, 'data-zqo="' + i + '"', false);
+    if (kd === "opt") li += choicesHtml(stp, picks(v), done, 'data-zqo="' + i + '"', false, optKey(p, i));
     else if (kd === "open") li += '<textarea class="qta" data-zq="' + i + '" rows="3" spellcheck="false" aria-label="Tvoje odpověď"' + (done ? " readonly" : "") + ">" + esc(v) + "</textarea>";
     else li += '<input class="kwin" data-zq="' + i + '" autocomplete="off" spellcheck="false" aria-label="Tvoje odpověď" value="' + esc(v) + '"' + (done ? " readonly" : "") + ">";
     if (done) li += (kd === "num" ? '<div class="solution"><p class="why"><b>Výsledek:</b> ' + String(stp.ans).replace(".", ",") + (stp.unit ? " " + esc(stp.unit) : "") + "</p></div>" : solHtml(stp, i));
@@ -1269,7 +1290,7 @@ document.addEventListener("click", function (ev) {
   if (d.zqo != null || d.zqa) {
     var qs = pg(p), zq = qs.zq || (qs.zq = []);
     if (d.zqa === "check") { qs.zqc = true; if (p.m.steps.every(function (x, j) { var k = kindOf(x); return k === "open" || (k === "opt" ? optFits(zq[j], x) : k === "kw" ? kwFits(zq[j] || "", x) : zkFits(zkClean(zq[j] || ""), x)); })) qs.zkp = true; }
-    else if (d.zqa === "again") { qs.zqc = false; qs.zq = []; }
+    else if (d.zqa === "again") { qs.zqc = false; qs.zq = []; PASS[p.id] = (PASS[p.id] || 0) + 1; }
     else if (!qs.zqc) { var qi = +d.zqo, o = +d.o, cur = picks(zq[qi]); zq[qi] = Array.isArray(p.m.steps[qi].ans) ? (cur.indexOf(o) >= 0 ? cur.filter(function (x) { return x !== o; }) : cur.concat(o)).join(",") : String(o); }
     render(); return;
   }
