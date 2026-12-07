@@ -1,6 +1,9 @@
 :root {
   --paper: #eef0ec; --sheet: #fbfcfa; --ink: #15191e; --muted: #5a626b; --rule: #d3d8cf;
-  --accent: #2148c4; --accent-soft: #e3e9fb; --mark: #b9470f; --mark-soft: #f7e7dc;
+  /* --subj: the subject's colour from data/subjects.js (set by core/boot.js); unset = the default blue */
+  --subj-soft: color-mix(in srgb, var(--subj) 14%, #fbfcfa);
+  --subj-dk: color-mix(in srgb, var(--subj) 60%, #fff); --subj-dk-soft: color-mix(in srgb, var(--subj) 30%, #1a1d21);
+  --accent: var(--subj, #2148c4); --accent-soft: var(--subj-soft, #e3e9fb); --mark: #b9470f; --mark-soft: #f7e7dc;
   --ok: #17703a; --ok-soft: #e1f2e6; --bad: #a8261b; --bad-soft: #f8e3e0;
   --idea: #6b3fc4; --idea-soft: #efe8fb; --schem-bg: #ffffff;
   --radius: 0px; --radius-sm: 0px; --shadow: none;
@@ -11,7 +14,7 @@
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme="light"]) {
     --paper: #121417; --sheet: #1a1d21; --ink: #e7e9ec; --muted: #9aa2ab; --rule: #2e333a;
-    --accent: #8aa6ff; --accent-soft: #1f2a4a; --mark: #f0955c; --mark-soft: #3a2416;
+    --accent: var(--subj-dk, #8aa6ff); --accent-soft: var(--subj-dk-soft, #1f2a4a); --mark: #f0955c; --mark-soft: #3a2416;
     --ok: #6fd393; --ok-soft: #173323; --bad: #ff8a7d; --bad-soft: #3a1d1a;
     --idea: #b794f6; --idea-soft: #2a2140; --schem-bg: #fbfbf8;
     color-scheme: dark;
@@ -19,7 +22,7 @@
 }
 :root[data-theme="dark"] {
   --paper: #121417; --sheet: #1a1d21; --ink: #e7e9ec; --muted: #9aa2ab; --rule: #2e333a;
-  --accent: #8aa6ff; --accent-soft: #1f2a4a; --mark: #f0955c; --mark-soft: #3a2416;
+  --accent: var(--subj-dk, #8aa6ff); --accent-soft: var(--subj-dk-soft, #1f2a4a); --mark: #f0955c; --mark-soft: #3a2416;
   --ok: #6fd393; --ok-soft: #173323; --bad: #ff8a7d; --bad-soft: #3a1d1a;
   --idea: #b794f6; --idea-soft: #2a2140; --schem-bg: #fbfbf8;
   color-scheme: dark;

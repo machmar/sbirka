@@ -24,7 +24,7 @@
 <script src="data/subjects.js"></script>
 <script>
 document.getElementById("subj").innerHTML = (window.SUBJECTS || []).map(function (s) {
-  return '<li><a href="' + s.id + '/"><b>' + s.name + "</b><span>" + s.desc + "</span></a></li>";
+  return '<li><a href="' + s.id + '/"' + (s.color ? ' style="--subj:' + s.color + '"' : "") + '><b>' + s.name + "</b><span>" + s.desc + "</span></a></li>";
 }).join("");
 </script>
 </body>

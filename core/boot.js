@@ -33,6 +33,7 @@
   SBIRKA.load = function () {
     var S = window.SUBJECT || {};
     if (S.title) document.title = S.title;
+    (window.SUBJECTS || []).forEach(function (x) { if (x.id === id && x.color) document.documentElement.style.setProperty("--subj", x.color); });
     document.write((S.files || []).map(function (f) { return '<script src="' + dir + f + '"><\/script>'; }).join("") +
       '<script src="' + root + 'core/app.js"><\/script>');
   };
@@ -88,6 +89,6 @@
     '</div>' +
     '<button class="rtchip" id="rtchip" type="button" popovertarget="rtpop" hidden></button>' +
     '<a class="report" id="report" href="https://github.com/machmar/sbirka/issues/new" target="_blank" rel="noopener" title="Otevře nové hlášení na GitHubu (je potřeba účet GitHub)">Nahlásit chybu</a>' +
-    '<script src="' + dir + 'subject.js"><\/script><script>SBIRKA.load()<\/script>'
+    '<script src="' + root + 'data/subjects.js"><\/script>' + '<script src="' + dir + 'subject.js"><\/script><script>SBIRKA.load()<\/script>'
   );
 })();

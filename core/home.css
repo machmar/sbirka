@@ -13,7 +13,8 @@ a.btn { display: inline-flex; align-items: center; gap: 6px; text-decoration: no
 
 .subj { display: grid; gap: 10px; padding: 0; margin: 0; list-style: none; }
 .home .subj a { display: block; padding: 14px 16px; border: 1px solid var(--rule); border-radius: var(--radius-sm); background: var(--sheet); color: var(--ink); text-decoration: none; }
-.home .subj a:hover, .home .subj a:focus-visible { border-color: var(--accent); }
+.home .subj a { border-left: 5px solid var(--subj, var(--accent)); }
+.home .subj a:hover, .home .subj a:focus-visible { border-color: var(--subj, var(--accent)); }
 .subj b { font-family: var(--font-display); font-size: 24px; display: block; }
 .subj span { color: var(--muted); font-size: 14px; }
 
