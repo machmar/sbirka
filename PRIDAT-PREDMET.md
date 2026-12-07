@@ -11,7 +11,7 @@ Funkční ukázka: složka [`data/sablona/`](data/sablona/), běží na <https:/
 1. **Fork** repozitáře `machmar/sbirka` a naklonování.
 2. **Složka předmětu**: zkopíruj `data/sablona/` do `data/<id>/`. `id` je zkratka předmětu malými písmeny, číslicemi a pomlčkou (např. `ele`, `mat1`). Přepiš `subject.js` a data.
 3. **Stránka předmětu**: zkopíruj `sablona/index.html` do `<id>/index.html` a změň v něm `data-subject="sablona"` na `data-subject="<id>"` (a `<title>`).
-4. **Seznam**: přidej řádek do `data/subjects.js`: `{ id: "<id>", name: "Zkratka", desc: "Celý název · počet příkladů" }`.
+4. **Seznam**: přidej řádek do `data/subjects.js`: `{ id: "<id>", name: "Zkratka", color: "#rrggbb", desc: "Celý název · počet příkladů" }`. `color` je barva předmětu; vyber jinou, než mají ostatní předměty.
 5. **Vyzkoušej**: v kořeni repozitáře `python -m http.server 8000` a otevři `http://localhost:8000/<id>/`. Konzole prohlížeče (F12) má být bez chyb.
 6. **Pull request** do `machmar/sbirka`. Po sloučení je předmět na `https://machmar.github.io/sbirka/<id>/`.
 
