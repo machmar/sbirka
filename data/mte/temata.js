@@ -45,7 +45,7 @@ window.MPC = (window.MPC || []).concat([
 },
 
 {
-  id: "t2", num: "2.1", kind: "Státnicová otázka", src: "Přednáška 3, Lab 1 + 2",
+  id: "t2", num: "1.2", kind: "Státnicová otázka", src: "Přednáška 3, Lab 1 + 2",
   title: "Sítotisk a tepelné zpracování TLV vrstev",
   task: "Popis technologie depozice TLV past, parametry procesu, následné tepelné zpracování vrstev.",
   steps: [
@@ -85,7 +85,7 @@ window.MPC = (window.MPC || []).concat([
 },
 
 {
-  id: "t3", num: "3.1", kind: "Státnicová otázka", src: "Přednáška 2 + 3, Návrh HIO",
+  id: "t3", num: "1.3", kind: "Státnicová otázka", src: "Přednáška 2 + 3, Návrh HIO",
   title: "Vlastnosti tlustovrstvých rezistorů",
   task: "Vysvětlete význam TCR, VCR, rozdíl mezi TCR a teplotní stabilitou, výkonová zatížitelnost.",
   steps: [
@@ -128,7 +128,7 @@ window.MPC = (window.MPC || []).concat([
 },
 
 {
-  id: "t4", num: "4.1", kind: "Státnicová otázka", src: "Přednáška 1 + 3, Lab 6 (LTCC)",
+  id: "t4", num: "1.4", kind: "Státnicová otázka", src: "Přednáška 1 + 3, Lab 6 (LTCC)",
   title: "Výroba keramických substrátů – tape casting",
   task: "Popis procesu, cílové aplikace, typy keramických substrátů a jejich parametry.",
   steps: [
@@ -159,7 +159,7 @@ window.MPC = (window.MPC || []).concat([
 },
 
 {
-  id: "t5", num: "5.1", kind: "Státnicová otázka", src: "Přednáška 9",
+  id: "t5", num: "1.5", kind: "Státnicová otázka", src: "Přednáška 9",
   title: "Porovnání tenkovrstvé a tlustovrstvé technologie",
   task: "Základní porovnání parametrů: materiály, tloušťka, rozlišení, TCR, teplotní stabilita a další.",
   steps: [
@@ -187,7 +187,7 @@ window.MPC = (window.MPC || []).concat([
 },
 
 {
-  id: "t6", num: "6.1", kind: "Státnicová otázka", src: "Přednáška 7, Lab 3",
+  id: "t6", num: "1.6", kind: "Státnicová otázka", src: "Přednáška 7, Lab 3",
   title: "Kontaktování polovodičových čipů",
   task: "Popis základních metod, materiály, faktory působící na kvalitu spoje.",
   steps: [
@@ -224,7 +224,7 @@ window.MPC = (window.MPC || []).concat([
 },
 
 {
-  id: "t7", num: "7.1", kind: "Státnicová otázka", src: "Přednáška 2 (vodiče) + pájení",
+  id: "t7", num: "1.7", kind: "Státnicová otázka", src: "Přednáška 2 (vodiče) + pájení",
   title: "Leaching a intermetalické sloučeniny",
   task: "Leaching – popis, příčiny a předcházení jevu, význam intermetalických sloučenin v pájeném spoji.",
   steps: [
@@ -255,7 +255,7 @@ window.MPC = (window.MPC || []).concat([
 },
 
 {
-  id: "t8", num: "8.1", kind: "Státnicová otázka", src: "Přednáška pájení / BGA, Lab 5",
+  id: "t8", num: "1.8", kind: "Státnicová otázka", src: "Přednáška pájení / BGA, Lab 5",
   title: "Pájení přetavením z pohledu přestupu tepla",
   task: "Výhody a nevýhody jednotlivých metod se zaměřením na výrobu a opravu elektronických sestav.",
   steps: [
@@ -289,7 +289,7 @@ window.MPC = (window.MPC || []).concat([
 },
 
 {
-  id: "t9", num: "9.1", kind: "Státnicová otázka", src: "Přednáška 4 (BGA/QFN), Lab 5",
+  id: "t9", num: "1.9", kind: "Státnicová otázka", src: "Přednáška 4 (BGA/QFN), Lab 5",
   title: "Montáž a opravy pouzder BGA a QFN",
   task: "Popis pouzder, technologie montáže a opravy se zaměřením na odlišnosti jednotlivých pouzder.",
   steps: [
@@ -329,7 +329,7 @@ window.MPC = (window.MPC || []).concat([
 },
 
 {
-  id: "t10", num: "10.1", kind: "Státnicová otázka", src: "Přednáška 1 + 7 + 4",
+  id: "t10", num: "1.10", kind: "Státnicová otázka", src: "Přednáška 1 + 7 + 4",
   title: "Tepelný management",
   task: "Význam pro pouzdření, způsoby šíření tepla, náhradní tepelný obvod pouzdra s tranzistorem, analogie mezi elektrickými a tepelnými veličinami.",
   steps: [
@@ -363,7 +363,7 @@ window.MPC = (window.MPC || []).concat([
 },
 
 {
-  id: "x1", num: "A1", kind: "Doplňková kapitola", src: "Přednáška 1 + 7, Zkouška",
+  id: "x1", num: "2.1", kind: "Doplňková kapitola", src: "Přednáška 1 + 7, Zkouška",
   title: "Úvod: mikroelektronické technologie, substráty, pouzdření",
   task: "Moderní trendy, rozlišení, substráty, úrovně pouzdření, hermetické a nehermetické pouzdření.",
   steps: [
@@ -389,7 +389,7 @@ window.MPC = (window.MPC || []).concat([
 },
 
 {
-  id: "x2", num: "B1", kind: "Doplňková kapitola", src: "Přednáška 9, Zkouška",
+  id: "x2", num: "2.2", kind: "Doplňková kapitola", src: "Přednáška 9, Zkouška",
   title: "Výroba polovodičových waferů a hromadné operace",
   task: "Od písku k čipu: čištění Si, Czochralski, wafery, epitaxe, oxidace, litografie, difuze, implantace, metalizace, měření.",
   steps: [
@@ -421,7 +421,7 @@ window.MPC = (window.MPC || []).concat([
 },
 
 {
-  id: "x3", num: "C1", kind: "Doplňková kapitola", src: "Přednáška 3, Lab 6",
+  id: "x3", num: "2.3", kind: "Doplňková kapitola", src: "Přednáška 3, Lab 6",
   title: "LTCC, TPC a DBC",
   task: "Vícevrstvá nízkoteplotní keramika a substráty pro výkonovou elektroniku.",
   steps: [
@@ -447,7 +447,7 @@ window.MPC = (window.MPC || []).concat([
 },
 
 {
-  id: "x4", num: "D1", kind: "Doplňková kapitola", src: "Přednáška 6 (ESD), Zkouška",
+  id: "x4", num: "2.4", kind: "Doplňková kapitola", src: "Přednáška 6 (ESD), Zkouška",
   title: "Elektrostatický výboj (ESD) a součástky citlivé na vlhkost (MSL)",
   task: "Vznik náboje, modely HBM/MM/CDM, poškození IO, EPA, uzemnění, obaly, MSL třídy.",
   steps: [
@@ -482,7 +482,7 @@ window.MPC = (window.MPC || []).concat([
 },
 
 {
-  id: "x5", num: "E1", kind: "Doplňková kapitola", src: "Přednáška Jakost (Ing. Skácel), Zkouška",
+  id: "x5", num: "2.5", kind: "Doplňková kapitola", src: "Přednáška Jakost (Ing. Skácel), Zkouška",
   title: "Řízení výrobních procesů a management kvality",
   task: "Definice kvality, normy ISO, poruchy, vanová křivka, Gauss, 7 nástrojů, Kaizen, MUDA, 5S, DOE, ppm.",
   steps: [
@@ -517,7 +517,7 @@ window.MPC = (window.MPC || []).concat([
 },
 
 {
-  id: "x6", num: "F1", kind: "Doplňková kapitola", src: "Přednáška 9 – Eco (Ing. Skácel), Zkouška",
+  id: "x6", num: "2.6", kind: "Doplňková kapitola", src: "Přednáška 9 – Eco (Ing. Skácel), Zkouška",
   title: "Legislativa a životní prostředí",
   task: "RoHS, WEEE, EuP/ErP, CE, ekodesign, LCA, MET matice, EMAS/ISO 14001, IRZ.",
   steps: [
@@ -549,7 +549,7 @@ window.MPC = (window.MPC || []).concat([
 },
 
 {
-  id: "x7", num: "G1", kind: "Doplňková kapitola", src: "Zápočet, Cvičení HIO + Lab 1–6",
+  id: "x7", num: "2.7", kind: "Doplňková kapitola", src: "Zápočet, Cvičení HIO + Lab 1–6",
   title: "Návrh HIO a shrnutí laboratoří",
   task: "Co musíš umět k zápočtu: postup návrhu HIO, návrhová pravidla, výpočty, kontrolní otázky z laboratoří.",
   steps: [

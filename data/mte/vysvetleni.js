@@ -139,7 +139,7 @@ window.NAI_EX = [
 },
 
 {
-  id: "2.1",
+  id: "1.2",
   idea: R`<b>Princip</b>: pasta je těrkou protlačena přes oka síta s motivem (šablonou) na substrát, který je v <b>odtrhu</b> (0,8–1 mm) pod sítem; síto se za těrkou odlepí a pasta zůstane na substrátu (tixotropie).`,
   steps: [
     { t: "Princip sítotisku", h: [],
@@ -281,7 +281,7 @@ window.NAI_EX = [
 },
 
 {
-  id: "3.1",
+  id: "1.3",
   idea: R`<b>Struktura</b>: směs vodivých oxidů (RuO₂, ruteničitany) se skelnou fritou; po výpalu síť 3D vodivých kanálků ve skelné matrici. Víc oxidu → menší R<sub>□</sub>. Odpor <b>R = R<sub>□</sub> · l/w</b> (počet čtverců).`,
   steps: [
     { t: "Struktura a výpočet TLV rezistoru", h: [],
@@ -382,7 +382,7 @@ window.NAI_EX = [
 },
 
 {
-  id: "4.1",
+  id: "1.4",
   idea: R`Substrát = nosič vrstev a součástek, propojení, izolace, odvod tepla, mechanická kompaktnost, chemická odolnost. Keramika pro vysokou spolehlivost, teploty, VF, výkon (medicína, letectví, automotive, mikrovlny).`,
   steps: [
     { t: "Funkce substrátu", h: [],
@@ -459,7 +459,7 @@ window.NAI_EX = [
 },
 
 {
-  id: "5.1",
+  id: "1.5",
   idea: R`<b>Princip</b>: TLV = <b>aditivní</b>, nevakuová (sítotisk, sušení, výpal ~850 °C), heterogenní amorfní struktura. TNV = <b>subtraktivní</b>, vakuová depozice (PVD: napařování, naprašování; CVD) celé plochy + <b>fotolitografie a leptání</b>.`,
   steps: [
     { t: "Srovnávací tabulka (přednáška 9)", h: [],
@@ -524,7 +524,7 @@ window.NAI_EX = [
 },
 
 {
-  id: "6.1",
+  id: "1.6",
   idea: R`Dva kroky: <b>upevnění čipu (die attach)</b> – eutektické pájení AuSi (363 °C)/AuSn (280 °C), epoxidová lepidla plněná Ag (120–175 °C), Ag-sklo (CERDIP), měkké pájky – a <b>elektrické propojení</b>.`,
   steps: [
     { t: "Montáž (upevnění) čipu – die attach", h: [],
@@ -633,7 +633,7 @@ window.NAI_EX = [
 },
 
 {
-  id: "7.1",
+  id: "1.7",
   idea: R`<b>Leaching (vyluhování, rozpouštění metalizace)</b> = rozpouštění tenké kovové vrstvy (pájecí plošky, metalizace vývodů) v <b>roztavené pájce</b> s obsahem Sn → ploška se ztenčí až zmizí.`,
   steps: [
     { t: "Co je leaching", h: [],
@@ -718,7 +718,7 @@ window.NAI_EX = [
 },
 
 {
-  id: "8.1",
+  id: "1.8",
   idea: R`<b>Přetavení (reflow)</b> = 2 kroky: nanesení pájecí pasty (šablonový tisk, dispenzer) + osazení → ohřev definovaným <b>teplotním profilem</b> (předehřev, aktivace tavidla/soak, přetavení – peak, chlazení). RTS vs. RSS profil.`,
   steps: [
     { t: "Pájení – základy", h: [],
@@ -789,7 +789,7 @@ window.NAI_EX = [
 },
 
 {
-  id: "9.1",
+  id: "1.9",
   idea: R`<b>QFN</b> (Quad Flat No-lead; DFN, MLF, SON, LLP…): plochý leadframe pouzdřený výliskem, kontakty na spodní straně po obvodu + <b>centrální (termální) ploška</b>; malé rozměry, nízká výška, <b>nízká indukčnost</b>, výborný odvod tepla, levné. Dělení punched × sawn; vývody typu E, S, <b>WS (wettable flanks)</b> pro AOI.`,
   steps: [
     { t: "Základní pojmy pouzdření", h: [],
@@ -916,7 +916,7 @@ window.NAI_EX = [
 },
 
 {
-  id: "10.1",
+  id: "1.10",
   idea: R`<b>Význam</b>: odvod tepla je jeden z cílů pouzdření; teplota čipu (T<sub>j</sub>) určuje funkci, parametry a <b>životnost</b> (rychlost degradace roste exponenciálně – Arrhenius, „+10 °C ≈ poloviční životnost“); rostoucí hustota výkonu (3D, chiplety); rozdílná <b>CTE</b> materiálů → mechanické namáhání, únava pájek, delaminace, warpage.`,
   steps: [
     { t: "Význam tepelného managementu", h: [],
@@ -1013,7 +1013,7 @@ window.NAI_EX = [
 },
 
 {
-  id: "A1",
+  id: "2.1",
   idea: R`Moderní trendy, rozlišení, substráty, úrovně pouzdření, hermetické a nehermetické pouzdření.`,
   steps: [
     { t: "Moderní elektronika – trendy", h: [],
@@ -1065,7 +1065,7 @@ window.NAI_EX = [
 },
 
 {
-  id: "B1",
+  id: "2.2",
   idea: R`Od písku k čipu: čištění Si, Czochralski, wafery, epitaxe, oxidace, litografie, difuze, implantace, metalizace, měření.`,
   steps: [
     { t: "Polovodiče", h: [],
@@ -1104,7 +1104,7 @@ window.NAI_EX = [
 },
 
 {
-  id: "C1",
+  id: "2.3",
   idea: R`Vícevrstvá nízkoteplotní keramika a substráty pro výkonovou elektroniku.`,
   steps: [
     { t: "LTCC – Low Temperature Co-fired Ceramics", h: [],
@@ -1145,7 +1145,7 @@ window.NAI_EX = [
 },
 
 {
-  id: "D1",
+  id: "2.4",
   idea: R`Vznik náboje, modely HBM/MM/CDM, poškození IO, EPA, uzemnění, obaly, MSL třídy.`,
   steps: [
     { t: "Vznik a přenos náboje", h: [],
@@ -1219,7 +1219,7 @@ window.NAI_EX = [
 },
 
 {
-  id: "E1",
+  id: "2.5",
   idea: R`Definice kvality, normy ISO, poruchy, vanová křivka, Gauss, 7 nástrojů, Kaizen, MUDA, 5S, DOE, ppm.`,
   steps: [
     { t: "Definice kvality", h: [],
@@ -1272,7 +1272,7 @@ window.NAI_EX = [
 },
 
 {
-  id: "F1",
+  id: "2.6",
   idea: R`RoHS, WEEE, EuP/ErP, CE, ekodesign, LCA, MET matice, EMAS/ISO 14001, IRZ.`,
   steps: [
     { t: "Směrnice EU", h: [],
@@ -1310,7 +1310,7 @@ window.NAI_EX = [
 },
 
 {
-  id: "G1",
+  id: "2.7",
   idea: R`Co musíš umět k zápočtu: postup návrhu HIO, návrhová pravidla, výpočty, kontrolní otázky z laboratoří.`,
   steps: [
     { t: "HIO – hybridní integrovaný obvod", h: [],

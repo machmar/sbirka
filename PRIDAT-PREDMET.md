@@ -169,11 +169,11 @@ window.TAHAK_K = { t: "Konstanty", c: [["k", "1,38·10⁻²³ J/K"], ["V<sub>T</
 
 ```js
 window.KARTY = [
-  { ch: "1", f: R`Tixotropie`, b: R`Viskozita klesá při smykovém namáhání a pak se obnoví.` }  // ch = klíč kapitoly, f = líc, b = rub (HTML a TeX)
+  { ch: "1", f: R`Tixotropie`, b: R`Viskozita klesá při smykovém namáhání a pak se obnoví.` }  // ch = klíč kapitoly nebo číslo příkladu, f = líc, b = rub (HTML a TeX)
 ];
 ```
 
-Kartička se otočí kliknutím nebo mezerníkem, ← → listují. **Umím** ji vyřadí z balíčku, **Znovu** ji dá na konec. Značky se ukládají s postupem podle textu líce, takže přidání nebo přeřazení kartiček je nesmaže. V levém seznamu jsou balíčky: všechny kartičky a pak každá kapitola, která nějaké má.
+Kartička se otočí kliknutím nebo mezerníkem, ← → listují. **Umím** ji vyřadí z balíčku, **Znovu** ji dá na konec. Značky se ukládají s postupem podle textu líce, takže přidání nebo přeřazení kartiček je nesmaže. V levém seznamu jsou balíčky: všechny kartičky a pak každé `ch` v pořadí, jak jsou v datech. Je-li `ch` číslo příkladu (např. `"1.3"`), balíček se jmenuje podle toho příkladu a je seskupený pod jeho kapitolou.
 
 ## Obrázky
 

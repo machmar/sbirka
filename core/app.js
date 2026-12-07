@@ -23,7 +23,7 @@ var KEY = SB.key;
 var NAI_EX = window.NAI_EX || [], PATTERNS = window.PATTERNS || {}, TAHAK = window.TAHAK || [], LINK = window.LINK || {};
 var KARTY = window.KARTY || [];
 /* a card's saved mark is keyed by its front, so reordering or adding cards keeps the marks */
-KARTY.forEach(function (c) { var h = 0, s = String(c.ch) + "|" + c.f; for (var i = 0; i < s.length; i++) h = (h * 31 + s.charCodeAt(i)) | 0; c.key = c.id || (h >>> 0).toString(36); });
+KARTY.forEach(function (c) { var h = 0, s = String(c.f); for (var i = 0; i < s.length; i++) h = (h * 31 + s.charCodeAt(i)) | 0; c.key = c.id || (h >>> 0).toString(36); });
 
 var COL = { r: "#e5484d", o: "#ef6c00", b: "#1e88e5", g: "#2e9e5b", p: "#8e44ad", k: "#d6409f", t: "#00979c", y: "#b38600", s: "#546e7a" };
 var CHAP = {}, CH_ORDER = [];
@@ -384,10 +384,13 @@ function sideCards() {
     items.sort(function (a, b) { return CH_ORDER.indexOf(a.ch) - CH_ORDER.indexOf(b.ch); }); /* stable: keeps the page's order within a chapter */
   } else if (st.view === "tahak") {
     items = TAHAK.map(function (t, i) { return { a: "data-tk", k: i, name: t.n || t.d.replace(/<[^>]+>/g, ""), cnt: t.ex.length, g: "Priorita " + t.p, cur: false }; });
-  } else if (st.view === "karty") { /* the decks: all cards, then each chapter that has some */
-    items = [""].concat(CH_ORDER.filter(function (ch) { return KARTY.some(function (c) { return c.ch === ch; }); })).map(function (ch) {
-      var cs = KARTY.filter(function (c) { return !ch || c.ch === ch; }), kn = cs.filter(function (c) { return st.karty[c.key] === 1; }).length;
-      return { a: "data-kch", k: ch, name: ch ? CHAP[ch] : "Všechny kartičky", note: cs.length + " karet · umím " + kn, cur: st.kch === ch };
+  } else if (st.view === "karty") { /* the decks: all cards, then each ch in the data's order (a chapter, or one problem's cards under its chapter) */
+    var dk = [""];
+    KARTY.forEach(function (c) { if (dk.indexOf(c.ch) < 0) dk.push(c.ch); });
+    items = dk.map(function (ch) {
+      var cs = KARTY.filter(function (c) { return !ch || c.ch === ch; }), kn = cs.filter(function (c) { return st.karty[c.key] === 1; }).length, p = kProb(ch);
+      return { a: "data-kch", k: ch, num: p ? p.id : "", name: ch ? (p ? p.m.title : CHAP[ch] || ch) : "Všechny kartičky", g: p ? CHAP[p.ch] : "",
+               note: cs.length + " karet · umím " + kn, cur: st.kch === ch };
     });
   } else {
     items = BLOKY.map(function (b) { return { a: "data-blk", k: b.k, name: b.name, cnt: Object.keys(blkUse()[b.k].pis).length, g: "", cur: false }; });
@@ -396,7 +399,7 @@ function sideCards() {
     n++;
     if (q && q.split(/\s+/).some(function (t) { return norm(it.name).indexOf(t) < 0; })) return;
     if (it.g && it.g !== last) { h += '<li class="group">' + it.g + "</li>"; last = it.g; }
-    h += '<li><button type="button" ' + it.a + '="' + it.k + '" aria-current="' + it.cur + '"><span class="n">' + n + '</span><span class="t">' + esc(it.name) + '</span><span class="k"><span>' + (it.note ? it.note : it.cnt ? it.cnt + (it.cnt === 1 ? " příklad" : it.cnt < 5 ? " příklady" : " příkladů") :"zatím v žádném příkladu") + "</span></span></button></li>";
+    h += '<li><button type="button" ' + it.a + '="' + it.k + '" aria-current="' + it.cur + '"><span class="n">' + (it.num || n) + '</span><span class="t">' + esc(it.name) + '</span><span class="k"><span>' + (it.note ? it.note : it.cnt ? it.cnt + (it.cnt === 1 ? " příklad" : it.cnt < 5 ? " příklady" : " příkladů") :"zatím v žádném příkladu") + "</span></span></button></li>";
   });
   return h;
 }
@@ -568,6 +571,9 @@ function renderTahak() {
    progress (st.karty: 1 = umím, 2 = znovu), so the next visit starts with what you don't know yet. ---------- */
 function kShuffle(d) { for (var i = d.length - 1; i > 0; i--) { var j = Math.floor(Math.random() * (i + 1)), t = d[i]; d[i] = d[j]; d[j] = t; } return d; }
 function kIn(c) { return !st.kch || c.ch === st.kch; }
+/* a card's ch is a chapter key or a problem's number (that problem's cards); its name for the deck and the card */
+function kProb(ch) { return CHAP[ch] ? null : PROBS.find(function (p) { return p.id === ch; }) || null; }
+function kName(ch) { var p = kProb(ch); return p ? p.id + " · " + p.m.title : CHAP[ch] || ch; }
 function kBuild() {
   var d = [];
   KARTY.forEach(function (c, i) { if (kIn(c) && st.karty[c.key] !== 1) d.push(i); });
@@ -579,12 +585,12 @@ function renderKarty() {
   all.forEach(function (c) { if (st.karty[c.key] === 1) kn++; else if (st.karty[c.key] === 2) ag++; });
   if (st.kpos >= d.length) st.kpos = 0;
   var c = d.length ? KARTY[d[st.kpos]] : null, f = st.kflip;
-  var h = '<div class="sheet"><header class="head"><div class="bignum">K</div><div class="meta"><span>' + esc(st.kch ? CHAP[st.kch] : "Všechny kapitoly") + '</span></div><div class="tools">' +
+  var h = '<div class="sheet"><header class="head"><div class="bignum">K</div><div class="meta"><span>' + esc(st.kch ? kName(st.kch) : "Všechny kapitoly") + '</span></div><div class="tools">' +
     '<button class="btn" type="button" data-kc="shuffle">Zamíchat</button><button class="btn" type="button" data-kc="reset">Začít znovu</button></div><h2>Kartičky</h2></header>';
   if (!c) return h + '<div class="card kdone"><h3>Všechny kartičky v tomto balíčku umíš.</h3><p>Začít znovu smaže značky „umím“ v tomto balíčku a zamíchá ho.</p>' +
     '<div class="row-actions"><button class="btn primary" type="button" data-kc="reset">Začít znovu</button></div></div></div>';
   h += '<div class="kwrap"><div class="kcard' + (f ? " flip" : "") + '" data-kc="flip" role="button" tabindex="0" aria-label="Otočit kartičku">' +
-    '<div class="kface kfront" aria-hidden="' + f + '"><span class="klab">' + esc(CHAP[c.ch] || "") + (st.karty[c.key] === 2 ? " · znovu" : "") + '</span><div class="ktxt">' + c.f + "</div></div>" +
+    '<div class="kface kfront" aria-hidden="' + f + '"><span class="klab">' + esc(kName(c.ch)) + (st.karty[c.key] === 2 ? " · znovu" : "") + '</span><div class="ktxt">' + c.f + "</div></div>" +
     '<div class="kface kback" aria-hidden="' + !f + '"><span class="klab">Odpověď</span><div class="ktxt ahtml">' + c.b + "</div></div></div></div>" +
     '<div class="kbar"><button class="btn" type="button" data-kc="prev" aria-label="Předchozí kartička">←</button>' +
     '<button class="btn kagain" type="button" data-kc="again">↻ Znovu</button><button class="btn good" type="button" data-kc="know">✓ Umím</button>' +
@@ -1318,8 +1324,11 @@ document.addEventListener("keydown", function (ev) {
   if (tag === "INPUT" || tag === "TEXTAREA" || tag === "SELECT" || tg.isContentEditable) return;
   if (st.view === "karty") {
     var ka = { " ": "flip", Spacebar: "flip", Enter: "flip", ArrowRight: "next", ArrowLeft: "prev" }[ev.key];
-    if (ka === "flip" && tag !== "DIV" && tag !== "BODY") return; /* space / Enter on a button presses that button */
-    if (ka) { ev.preventDefault(); kAct(ka); }
+    if (ev.key === "Enter" && tag !== "DIV" && tag !== "BODY") return; /* Enter on a button presses that button */
+    if (!ka) return;
+    /* space always turns the card: the last clicked button (drawer handle, Umím…) loses focus so its keyup can't press it */
+    if (ka === "flip" && tag !== "BODY" && tg.blur) tg.blur();
+    ev.preventDefault(); kAct(ka);
     return;
   }
   if (st.view !== "ex") return;

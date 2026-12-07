@@ -5,7 +5,7 @@ const R = String.raw;
 window.MPC = (window.MPC || []).concat([
 
 {
-  id: "v1", num: "V1", kind: "Návrh HIO", src: "cvičení HIO, téma 3",
+  id: "v1", num: "3.1", kind: "Návrh HIO", src: "cvičení HIO, téma 1.3",
   title: "Návrh tlustovrstvého rezistoru",
   task: "Navrhni rezistor R = 30 kΩ z pasty R_{□} = 10 kΩ/□ pro napětí U = 48 V, měrné zatížení P_0 = 60 mW/mm². Rezistor se bude trimovat.",
   given: ["R = 30 kΩ", "R_{□} = 10 kΩ/□", "U = 48 V", "P_0 = 60 mW/mm²"],
@@ -33,7 +33,7 @@ window.MPC = (window.MPC || []).concat([
   tk: [[R`R=R_\square\frac{l}{w}=R_\square A`, "T"], [R`S=\frac{P}{P_0},\ w=\sqrt{S/A},\ l=Aw`, "T"], [R`1\ \mathrm{W/in^2}=1{,}55\ \mathrm{mW/mm^2}`, "+"]]
 },
 {
-  id: "v2", num: "V2", kind: "Sítotisk", src: "Lab 1, téma 2",
+  id: "v2", num: "3.2", kind: "Sítotisk", src: "Lab 1, téma 1.2",
   title: "Parametry síta",
   task: "Síto má šířku oka w = 45 µm a průměr vlákna d = 18 µm. Urči počet ok, světlost a orientační nejmenší šířku čáry.",
   given: ["w = 45 µm", "d = 18 µm"],
@@ -51,7 +51,7 @@ window.MPC = (window.MPC || []).concat([
   tk: [[R`n=\frac{25{,}4}{w+d}\ [\mathrm{mesh}]`, "T"], [R`A_0=\left(\frac{w}{w+d}\right)^2`, "T"], [R`b_{min}\approx w+2d`, "+"]]
 },
 {
-  id: "v3", num: "V3", kind: "Šablona", src: "téma 9",
+  id: "v3", num: "3.3", kind: "Šablona", src: "téma 1.9",
   title: "Šablona pro pájecí pastu: area ratio a aspect ratio",
   task: "Obdélníkový otvor šablony 0,8 × 0,3 mm, tloušťka šablony 0,12 mm. Uvolní se pasta dobře?",
   given: ["L = 0,8 mm", "W = 0,3 mm", "t = 0,12 mm"],
@@ -67,7 +67,7 @@ window.MPC = (window.MPC || []).concat([
   tk: [[R`AR=\frac{LW}{2(L+W)t}>0{,}66,\ \ \frac{W}{t}>1{,}5`, "T"]]
 },
 {
-  id: "v4", num: "V4", kind: "TCR", src: "téma 3",
+  id: "v4", num: "3.4", kind: "TCR", src: "téma 1.3",
   title: "TCR z naměřených hodnot",
   task: "Rezistor má při 25 °C odpor 1000 Ω, při 125 °C 1015 Ω. Urči TCR a odpor při −55 °C.",
   given: ["R_1 = 1000 Ω při T_1 = 25 °C", "R_2 = 1015 Ω při T_2 = 125 °C"],
@@ -84,7 +84,7 @@ window.MPC = (window.MPC || []).concat([
   tk: [[R`TCR=\frac{R_T-R_0}{R_0\,\Delta T}\cdot10^6`, "T"], [R`VCR=\frac{R_2-R_1}{R_1\,\Delta U}\cdot10^6`, "T"]]
 },
 {
-  id: "v5", num: "V5", kind: "Tepelný obvod", src: "téma 10",
+  id: "v5", num: "3.5", kind: "Tepelný obvod", src: "téma 1.10",
   title: "Teplota přechodu tranzistoru na chladiči",
   task: "Tranzistor ztrácí P = 10 W při okolí 40 °C. R_{θJC} = 1,5 K/W, R_{θCS} = 0,5 K/W, R_{θSA} = 4 K/W, T_{j,max} = 150 °C. Urči teploty v obvodu a nejvyšší povolený výkon.",
   given: ["P = 10 W", "T_a = 40 °C", "R_{θJC} = 1,5 K/W", "R_{θCS} = 0,5 K/W", "R_{θSA} = 4 K/W", "T_{j,max} = 150 °C"],
@@ -105,7 +105,7 @@ window.MPC = (window.MPC || []).concat([
   tk: [[R`T_j=T_a+P\sum R_\theta`, "T"], [R`R_\theta=\frac{d}{\lambda S}`, "T"]]
 },
 {
-  id: "v6", num: "V6", kind: "Tepelný obvod", src: "téma 10",
+  id: "v6", num: "3.6", kind: "Tepelný obvod", src: "téma 1.10",
   title: "Jaký chladič je potřeba",
   task: "Součástka ztrácí P = 20 W při okolí 40 °C, T_{j,max} = 150 °C, chceme rezervu 25 °C. R_{θJC} = 1 K/W, R_{θCS} = 0,3 K/W. Jaký tepelný odpor smí mít chladič?",
   given: ["P = 20 W", "T_a = 40 °C", "T_{j,max} = 150 °C", "rezerva 25 °C", "R_{θJC} = 1 K/W", "R_{θCS} = 0,3 K/W"],
@@ -119,7 +119,7 @@ window.MPC = (window.MPC || []).concat([
   ]
 },
 {
-  id: "v7", num: "V7", kind: "Jakost", src: "kapitola E",
+  id: "v7", num: "3.7", kind: "Jakost", src: "téma 2.5",
   title: "Vadovost v ppm",
   task: "Na 200 deskách po 272 pájených spojích se našlo 136 vadných spojů. Urči vadovost v ppm.",
   given: ["vad: 136", "kusů: 200", "spojů na kus: 272"],
@@ -131,7 +131,7 @@ window.MPC = (window.MPC || []).concat([
   tk: [[R`\mathrm{ppm}=\frac{\text{vady}}{\text{kusy}\cdot\text{možné vady}}\cdot10^6`, "T"]]
 },
 {
-  id: "v8", num: "V8", kind: "Pouzdření", src: "téma 9",
+  id: "v8", num: "3.8", kind: "Pouzdření", src: "téma 1.9",
   title: "Indukované napětí na bondovacím drátku",
   task: "Proud v obvodu s indukčností L = 5 nH (asi 5 mm drátku) se změní o 0,5 A za 1 ns. Jaké napětí se indukuje?",
   given: ["L = 5 nH", "ΔI = 0,5 A", "Δt = 1 ns"],
@@ -143,7 +143,7 @@ window.MPC = (window.MPC || []).concat([
   ]
 },
 {
-  id: "v9", num: "V9", kind: "ESD", src: "kapitola D",
+  id: "v9", num: "3.9", kind: "ESD", src: "téma 2.4",
   title: "ESD výboj podle modelu HBM",
   task: "Člověk nabitý na 2000 V se dotkne vývodu. Model HBM: 100 pF přes 1500 Ω. Urči špičkový proud a energii výboje.",
   given: ["U = 2000 V", "C = 100 pF", "R = 1500 Ω"],
@@ -159,7 +159,7 @@ window.MPC = (window.MPC || []).concat([
   tk: [[R`I_{HBM}=\frac{U}{1500\ \Omega},\ E=\tfrac12CU^2`, "T"]]
 },
 {
-  id: "v10", num: "V10", kind: "Tepelná roztažnost", src: "téma 10",
+  id: "v10", num: "3.10", kind: "Tepelná roztažnost", src: "téma 1.10",
   title: "Nesoulad roztažnosti čipu a desky",
   task: "Křemíkový čip délky 20 mm (α = 2,6 ppm/K) je připájený na FR-4 (α = 16 ppm/K). Teplota vzroste o 100 K. Jakou deformaci musí přenést spoj?",
   given: ["L_0 = 20 mm", "α_Si = 2,6 ppm/K", "α_FR4 = 16 ppm/K", "ΔT = 100 K"],
