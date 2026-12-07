@@ -10,7 +10,7 @@ Každý předmět má:
 - **Pochopit**: vysvětlení příkladu po krocích, ve schématu se zvýrazní součástky a proudy, kterých se krok týká.
 - **Procvičit**: stejný příklad po krocích k samostatnému výpočtu. Zadané číslo se zkontroluje (tolerance 2 %), je tu nápověda a odkrytí řešení.
 - **Zkouška**: příklad bez nápověd, výsledky se zkontrolují najednou.
-- Volitelně stránky **Vzory**, **Co na tahák** a **Bloky** (zobrazí se, jen když pro ně předmět má data).
+- Volitelně stránky **Vzory**, **Co na tahák**, **Kartičky** a **Bloky** (zobrazí se, jen když pro ně předmět má data).
 - **Spolu**: sdílená místnost (pohled, ukazatel, kreslení a poznámky s dalšími počítači).
 
 ## Struktura

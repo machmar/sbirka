@@ -30,6 +30,7 @@ Názvy datových souborů jsou libovolné, `subject.js` je vyjmenuje. Každý so
 | `VZORCE` | panel „Vzorce a konstanty“ | ne |
 | `PATTERNS`, `TAHAK` | stránky **Vzory** a **Co na tahák** | ne (bez nich se záložky skryjí) |
 | `TAHAK_K` | karta s konstantami nahoře na stránce **Co na tahák** | ne (bez ní se karta nezobrazí) |
+| `KARTY` | stránka **Kartičky** (otáčecí kartičky s „umím“ a „znovu“) | ne (bez nich se záložka skryje) |
 | `BLOKY` | stránka **Bloky** (vlastní kreslená schémata, složitější, viz `data/nai/bloky.js`) | ne |
 
 Texty: kde je v šabloně `R\`...\``, píše se HTML a TeX (`$...$` v řádku, `\[...\]` samostatně). V obyčejných řetězcích (`task`, `q`, `hint`, `why`, `given`) se `V_out` nebo `R_{ref}` vysází jako dolní index, TeX tam nepiš.
@@ -163,6 +164,16 @@ window.TAHAK_K = { t: "Konstanty", c: [["k", "1,38·10⁻²³ J/K"], ["V<sub>T</
 ```
 
 `TAHAK`: řádky jdou v pořadí, v jakém jsou zapsané, a v levém seznamu se seskupí podle priority `p`, proto je řaď od nejdůležitějších. `n` (nepovinné) je krátký název řádku do levého seznamu a jako nadpis sloupce „K čemu“; bez něj se v seznamu ukáže celé `d`. V `d` lze psát HTML a TeX (`$...$`).
+
+### `KARTY`: stránka Kartičky (nepovinné)
+
+```js
+window.KARTY = [
+  { ch: "1", f: R`Tixotropie`, b: R`Viskozita klesá při smykovém namáhání a pak se obnoví.` }  // ch = klíč kapitoly, f = líc, b = rub (HTML a TeX)
+];
+```
+
+Kartička se otočí kliknutím nebo mezerníkem, ← → listují. **Umím** ji vyřadí z balíčku, **Znovu** ji dá na konec. Značky se ukládají s postupem podle textu líce, takže přidání nebo přeřazení kartiček je nesmaže. V levém seznamu jsou balíčky: všechny kartičky a pak každá kapitola, která nějaké má.
 
 ## Obrázky
 

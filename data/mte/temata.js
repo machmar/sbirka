@@ -1,4 +1,4 @@
-/* Témata MTE: ke každému kvíz (Procvičit, Zkouška) zakončený státnicovou otázkou s osnovou, a kartičky.
+/* Témata MTE: ke každému kvíz (Zkouška) zakončený státnicovou otázkou s osnovou. Kartičky jsou v karticky.js.
    Převedeno z původní samostatné stránky mte/index.html (zápočet, zkouška, státnice). */
 (function () {
 const R = String.raw;
@@ -45,24 +45,6 @@ window.MPC = (window.MPC || []).concat([
 },
 
 {
-  id: "t1-k", num: "1.2", kind: "Kartičky", src: "Přednáška 2, Lab 2",
-  title: "Kartičky: Pasty pro HIO",
-  task: "Řekni si odpověď, pak ji odkryj a porovnej.",
-  steps: [
-    { q: "Složky TLV pasty (4)",
-      a: R`<b>Funkční</b> (určuje vlastnosti: kovy, oxidy, skla), <b>tavivová</b> (frita/oxidy – vazba k substrátu), <b>organické pojivo</b> (tiskové vlastnosti, tvar po sušení), <b>rozpouštědlo</b> (viskozita, odpaří se při sušení).` },
-    { q: "Tixotropie",
-      a: R`Viskozita klesá se smykovým namáháním (pod těrkou) a po jeho skončení se obnoví → pasta projde sítem a pak se nerozteče.` },
-    { q: "Typy vazby pasty se substrátem",
-      a: R`Skelná (frita 500–600 °C, výpal 850 °C), oxidová/reaktivní (CuO, CdO, 950–1000 °C), kombinovaná (mixed bonded).` },
-    { q: "Typy past podle funkce",
-      a: R`Vodivé (Ag, Pd/Ag, Au, Pt/Au, Cu), odporové (RuO₂ + sklo), dielektrické (sklo, keramika, BaTiO₃), krycí (nízkotavné sklo), pájecí, speciální (senzorové, polymerové).` },
-    { q: "Výroba pasty",
-      a: R`Navážení → mísení prášků s organickým nosičem → homogenizace na tříválci → kontrola (viskozita, jemnost mletí – grindometr) → balení.` }
-  ]
-},
-
-{
   id: "t2", num: "2.1", kind: "Státnicová otázka", src: "Přednáška 3, Lab 1 + 2",
   title: "Sítotisk a tepelné zpracování TLV vrstev",
   task: "Popis technologie depozice TLV past, parametry procesu, následné tepelné zpracování vrstev.",
@@ -99,24 +81,6 @@ window.MPC = (window.MPC || []).concat([
       a: R`<p>Dvě vlákna přes sebe v místě křížení + zploštění při kalandrování.</p>` },
     { q: "Státnice: „Popis technologie depozice TLV past, parametry procesu, následné tepelné zpracování vrstev.“ Odpověz nahlas celou otázku, pak porovnej s osnovou.",
       a: R`<ol><li><b>Princip</b>: pasta je těrkou protlačena přes oka síta s motivem (šablonou) na substrát, který je v <b>odtrhu</b> (0,8–1 mm) pod sítem; síto se za těrkou odlepí a pasta zůstane na substrátu (tixotropie).</li><li><b>Síto</b>: rámeček (Al), tkanina (nerez / polyester / polyamid; úhel 45° ke směru tisku), ovrstvení (šablona). Parametry: <b>počet ok n</b>, <b>průměr vlákna d</b>, <b>šířka oka w</b>, <b>světlost A₀</b>, tloušťka tkaniny ≈ 2–3 d.</li><li><b>Šablony</b>: přímá (fotocitlivá emulze / kapilární film → osvit UV přes předlohu → vyvolání vodou), nepřímá (motiv na fólii mimo síto, pak přilepen; kovové fólie). Šablonový tisk – kovová planžeta (leptaná, laserem řezaná, galvanoplastická).</li><li><b>Parametry tisku (vnitřní)</b>: odtrh, přítlak těrky, rychlost těrky (120–150 mm/s), úhel těrky (35–45°), tvrdost/materiál těrky. <b>Vnější faktory</b>: substrát, síto, šablona, pasta (viskozita, zrnitost), operátor, stroj (Išikawa).</li><li>Po tisku: <b>leveling</b> 5–10 min (vyrovnání stop po síťovině) → <b>sušení</b> 70–150 °C, 10–30 min (odpaření ředidel).</li><li><b>Výpal</b> v průběžné tunelové peci – profil 4 fází: sušení → <b>vyhoření organiky (~350 °C)</b> → <b>výpal (peak 850 °C, ~10 min)</b>, sintrace + tavení skla → řízené <b>chlazení</b>; celkem ~50–60 min, atmosféra vzduch (Cu: N₂).</li><li>Sled operací: čištění substrátu → tisk → leveling → sušení → výpal; opakuje se pro každou vrstvu (vodiče → rezistory → krycí sklo); na konci <b>trimování</b> rezistorů (laser/abraziva).</li><li>Alternativy depozice: šablonový tisk, dispenzní tisk (direct writing), aerosolový tisk, R2R.</li></ol>` }
-  ]
-},
-
-{
-  id: "t2-k", num: "2.2", kind: "Kartičky", src: "Přednáška 3, Lab 1 + 2",
-  title: "Kartičky: Sítotisk a výpal",
-  task: "Řekni si odpověď, pak ji odkryj a porovnej.",
-  steps: [
-    { q: "Parametry síta",
-      a: R`Počet ok n (mesh = 25,4/(w+d)), průměr vlákna d, šířka oka w, světlost A₀ = (w/(w+d))², tloušťka tkaniny ≈ 2–3 d, materiál (nerez, polyester, polyamid), napnutí.` },
-    { q: "Parametry tisku",
-      a: R`Odtrh 0,8–1 mm, přítlak těrky, rychlost 120–150 mm/s, úhel 35–45°, tvrdost těrky, viskozita pasty, soutisk.` },
-    { q: "Výpalový profil TLV",
-      a: R`Náběh → vyhoření organiky ~350 °C → výpal 850 °C cca 10 min → řízené chlazení; celkem ~60 min v pásové peci.` },
-    { q: "Přímá × nepřímá šablona",
-      a: R`Přímá: emulze/kapilární film na sítu, osvit UV, vyvolání vodou – odolná. Nepřímá: motiv na fólii mimo síto, pak přenesen – přesnější tloušťka a hrany.` },
-    { q: "Postup HIO po vrstvách",
-      a: R`Tisk → leveling → sušení → výpal, a to pro každou vrstvu (vodiče, rezistory, dielektrikum, krycí sklo) → trimování → dělení → osazení → pouzdření.` }
   ]
 },
 
@@ -164,24 +128,6 @@ window.MPC = (window.MPC || []).concat([
 },
 
 {
-  id: "t3-k", num: "3.2", kind: "Kartičky", src: "Přednáška 2 + 3, Návrh HIO",
-  title: "Kartičky: TLV rezistory",
-  task: "Řekni si odpověď, pak ji odkryj a porovnej.",
-  steps: [
-    { q: "Návrh TLV rezistoru – vzorce",
-      a: R`R = R□·l/w; A = R/R□; S = P/P₀; w = √(S/A); l = A·w. S trimem navrhnout na 0,8·R.` },
-    { q: "TCR",
-      a: R`(R_T − R₀)/(R₀·(T−T₀))·10⁶ [ppm/°C]; HTCR 25→125 °C, CTCR 25→−55 °C; TLV ±100–150 ppm/°C; vratná změna.` },
-    { q: "VCR",
-      a: R`(R₂ − R₁)/(R₁·(V₂ − V₁)) [ppm/V]; u TLV vždy záporný; roste s R□, klesá s délkou rezistoru.` },
-    { q: "Časově závislé vlastnosti TLV rezistorů",
-      a: R`Teplotní stabilita (drift po 1000 h 150 °C), vlhkostní stabilita (85 °C / 85 % RH), výkonová stabilita (zatížení P₀).` },
-    { q: "Trimování",
-      a: R`Laser (Nd:YAG) nebo abrazivní proud korundu; L-cut, plunge-cut; jen zvyšuje R; po trimu krycí sklo; tolerance z ±10–20 % na 0,01–1 %.` }
-  ]
-},
-
-{
   id: "t4", num: "4.1", kind: "Státnicová otázka", src: "Přednáška 1 + 3, Lab 6 (LTCC)",
   title: "Výroba keramických substrátů – tape casting",
   task: "Popis procesu, cílové aplikace, typy keramických substrátů a jejich parametry.",
@@ -213,20 +159,6 @@ window.MPC = (window.MPC || []).concat([
 },
 
 {
-  id: "t4-k", num: "4.2", kind: "Kartičky", src: "Přednáška 1 + 3, Lab 6 (LTCC)",
-  title: "Kartičky: Tape casting, substráty",
-  task: "Řekni si odpověď, pak ji odkryj a porovnej.",
-  steps: [
-    { q: "Tape casting – postup",
-      a: R`Suspenze (prášek, rozpouštědlo, disperzant, PVB, plastifikátor) → mletí → odvzdušnění → lití pod stěrkou na nosnou fólii → sušení → green tape → řezání/děrování → slinování.` },
-    { q: "Substráty – λ a CTE",
-      a: R`96 % Al₂O₃: λ 24–35 W/m·K, CTE 6,4–7; AlN: λ ~170, CTE 4,5; BeO: λ ~250 (toxický); LTCC: εr 5–8; FR-4: λ 0,3, CTE 14–17.` },
-    { q: "Funkce substrátu",
-      a: R`Nosič vrstev a součástek, propojení, izolace, odvod tepla, mechanická opora, chemická a teplotní odolnost.` }
-  ]
-},
-
-{
   id: "t5", num: "5.1", kind: "Státnicová otázka", src: "Přednáška 9",
   title: "Porovnání tenkovrstvé a tlustovrstvé technologie",
   task: "Základní porovnání parametrů: materiály, tloušťka, rozlišení, TCR, teplotní stabilita a další.",
@@ -251,18 +183,6 @@ window.MPC = (window.MPC || []).concat([
       a: R`<p>PVD (napařování, naprašování), CVD; struktura se tvoří fotolitografií a leptáním.</p>` },
     { q: "Státnice: „Základní porovnání parametrů: materiály, tloušťka, rozlišení, TCR, teplotní stabilita a další.“ Odpověz nahlas celou otázku, pak porovnej s osnovou.",
       a: R`<ol><li><b>Princip</b>: TLV = <b>aditivní</b>, nevakuová (sítotisk, sušení, výpal ~850 °C), heterogenní amorfní struktura. TNV = <b>subtraktivní</b>, vakuová depozice (PVD: napařování, naprašování; CVD) celé plochy + <b>fotolitografie a leptání</b>.</li><li><b>Tloušťka</b>: TNV ~5 nm – 2,4 µm (desetiny až jednotky µm); TLV ~2,4 – 24 µm (desítky µm, o 2 řády víc).</li><li><b>Rozlišení</b>: TNV ~25 µm (až 2,5 µm iontovým leptáním); TLV ~100–300 µm (lepší s fotodefinovatelnými pastami).</li><li><b>Materiály</b>: TNV – odporová NiCr, TaN (Ta₂N), bariéra Cr/TiW/Pd/Ni, vodivá Au, Al, Cu; substrát leštěná 99,6 % Al₂O₃, sklo, Si. TLV – Ag, Pd/Ag, Au, Cu; RuO₂ + sklo; 96 % Al₂O₃.</li><li><b>Rezistory</b>: TNV 100–300 Ω/□, TCR do ±50 ppm/°C (až ±5), stabilní, homogenní, nízký šum, ale citlivé na korozi; TLV 1 Ω/□ – 20 MΩ/□, TCR ±50–300 ppm/°C, odolné do vysokých teplot a nepříznivých podmínek.</li><li><b>Ekonomika</b>: TNV vysoké pořizovací náklady (&gt; 2 mil. \$), problém se zpětným získáním drahých kovů z leptacích lázní; TLV nízké (&lt; 0,5 mil. \$), snadný recyklace past, levné multilayer.</li><li><b>Aplikace</b>: TNV – VF/mikrovlnné obvody, přesné rezistorové sítě, senzory, vysoká hustota; TLV – výkonové a automobilové HIO, senzory, topné elementy, levné multilayer.</li><li>Kontaktovatelnost: TNV lepší (čisté homogenní vodiče); TLV závisí na nečistotách (sklo na povrchu).</li></ol>` }
-  ]
-},
-
-{
-  id: "t5-k", num: "5.2", kind: "Kartičky", src: "Přednáška 9",
-  title: "Kartičky: Tenké × tlusté vrstvy",
-  task: "Řekni si odpověď, pak ji odkryj a porovnej.",
-  steps: [
-    { q: "TNV × TLV – princip",
-      a: R`TNV: vakuová depozice (PVD, CVD) celé plochy + fotolitografie (subtraktivní). TLV: sítotisk + výpal (aditivní, nevakuová).` },
-    { q: "TNV × TLV – parametry",
-      a: R`Tloušťka: nm–2,4 µm × 2,4–24 µm; rozlišení: ~25 µm × 100–300 µm; rezistory: NiCr/TaN, TCR ±50 × RuO₂, ±100–300; cena vybavení: > 2 mil. \$ × < 0,5 mil. \$.` }
   ]
 },
 
@@ -304,22 +224,6 @@ window.MPC = (window.MPC || []).concat([
 },
 
 {
-  id: "t6-k", num: "6.2", kind: "Kartičky", src: "Přednáška 7, Lab 3",
-  title: "Kartičky: Kontaktování čipů",
-  task: "Řekni si odpověď, pak ji odkryj a porovnej.",
-  steps: [
-    { q: "Principy wire bondingu",
-      a: R`Termokomprese (250–380 °C + tlak, Au), ultrazvuk (pokojová T, UZ 60 kHz, Al), termosonické (~150 °C + tlak + UZ, Au/Cu).` },
-    { q: "Ball × wedge bonding",
-      a: R`Ball: kulička výbojem EFO, kapilára, Au/Cu, libovolný směr, rychlé. Wedge: klínový nástroj WC, Al drát, oba spoje klínové, orientace v ose, jemná rozteč.` },
-    { q: "Flip chip",
-      a: R`Čip aktivní stranou dolů na bumpech (pájka, Au stud, Cu pilíře); nejkratší spoje, nejvyšší hustota; underfill vyrovná CTE.` },
-    { q: "Upevnění čipu (die attach)",
-      a: R`Eutektické AuSi 363 °C, AuSn 280 °C; lepidla s Ag (120–175 °C); Ag-sklo; měkké pájky.` }
-  ]
-},
-
-{
   id: "t7", num: "7.1", kind: "Státnicová otázka", src: "Přednáška 2 (vodiče) + pájení",
   title: "Leaching a intermetalické sloučeniny",
   task: "Leaching – popis, příčiny a předcházení jevu, význam intermetalických sloučenin v pájeném spoji.",
@@ -347,18 +251,6 @@ window.MPC = (window.MPC || []).concat([
       a: R`<p>Zkřehnutí spoje „gold embrittlement“.</p>` },
     { q: "Státnice: „Leaching – popis, příčiny a předcházení jevu, význam intermetalických sloučenin v pájeném spoji.“ Odpověz nahlas celou otázku, pak porovnej s osnovou.",
       a: R`<ol><li><b>Leaching (vyluhování, rozpouštění metalizace)</b> = rozpouštění tenké kovové vrstvy (pájecí plošky, metalizace vývodů) v <b>roztavené pájce</b> s obsahem Sn → ploška se ztenčí až zmizí.</li><li><b>Příčiny</b>: vysoká rozpustnost drahých kovů v Sn (při 250 °C: Au ≈ 15 %, Ag ≈ 6 %, Pt ≈ 1 %, Pd ≈ 0,5 % hm.), vysoká teplota, dlouhá doba v tekutém stavu (dwell, vícenásobné přetavení, opravy), tenká metalizace, proudění pájky (vlna), pájka nesaturovaná daným kovem.</li><li><b>Důsledky</b>: nesmáčení/odsmáčení, ztráta adheze plošky, přerušení spoje, zkřehnutí spoje (Au → AuSn₄), snížení spolehlivosti.</li><li><b>Prevence</b>: slitiny Pd/Ag, Pt/Ag, Pt/Au, Pd/Au místo čistého Ag/Au; <b>bariérová vrstva Ni</b> (ENIG – Ni + tenké Au); pájky nasycené Ag (Sn62Pb36Ag2, SAC); nižší teplota a kratší čas, méně přetavení; tlustší metalizace; Cu vodiče (odolné); pro Au pájky na bázi In.</li><li><b>Intermetalické sloučeniny (IMC)</b> vznikají reakcí Sn s kovem plošky: <b>Cu₆Sn₅</b> (η, u pájky, „scallops“), <b>Cu₃Sn</b> (ε, u Cu, roste stárnutím), <b>Ni₃Sn₄</b>, <b>AuSn₄</b>, Ag₃Sn (desky v SAC).</li><li><b>Význam</b>: tenká souvislá IMC vrstva (~1–4 µm) je <b>důkazem metalurgického spoje</b> (smáčení) – bez ní není spoj. Nadměrná vrstva je <b>křehká</b>, roste s časem a teplotou (difuze ~√t), způsobuje praskání, Kirkendallovy dutiny, zvýšení odporu → klesá spolehlivost (únava při teplotních cyklech).</li></ol>` }
-  ]
-},
-
-{
-  id: "t7-k", num: "7.2", kind: "Kartičky", src: "Přednáška 2 (vodiče) + pájení",
-  title: "Kartičky: Leaching a IMC",
-  task: "Řekni si odpověď, pak ji odkryj a porovnej.",
-  steps: [
-    { q: "Leaching – příčiny a prevence",
-      a: R`Rozpustnost Au/Ag v Sn, vysoká T, dlouhý čas, tenká metalizace. Prevence: Pd/Ag, Pt/Au, Ni bariéra (ENIG), pájky nasycené Ag, nižší T a kratší čas.` },
-    { q: "Intermetalika ve spoji",
-      a: R`Cu₆Sn₅ (η, scallops u pájky), Cu₃Sn (ε, u Cu, Kirkendallovy dutiny), Ni₃Sn₄, AuSn₄ (křehký), Ag₃Sn (desky v SAC).` }
   ]
 },
 
@@ -393,20 +285,6 @@ window.MPC = (window.MPC || []).concat([
       a: R`<p>Příliš rychlý ohřev → teplotní šok, rozstřik pasty, tombstoning.</p>` },
     { q: "Státnice: „Výhody a nevýhody jednotlivých metod se zaměřením na výrobu a opravu elektronických sestav.“ Odpověz nahlas celou otázku, pak porovnej s osnovou.",
       a: R`<ol><li><b>Přetavení (reflow)</b> = 2 kroky: nanesení pájecí pasty (šablonový tisk, dispenzer) + osazení → ohřev definovaným <b>teplotním profilem</b> (předehřev, aktivace tavidla/soak, přetavení – peak, chlazení). RTS vs. RSS profil.</li><li>Teplo se šíří <b>zářením, prouděním, vedením a kondenzací</b> – podle toho dělíme metody.</li><li><b>IR (záření)</b>: zářiče (krátko-/středovlnné); jednoduché, levné, rychlé; ale absorpce závisí na barvě a materiálu → nerovnoměrný ohřev, <b>stínění</b> vysokými součástkami, přehřátí tmavých pouzder, velké ΔT.</li><li><b>Konvekce (nucené proudění horkého vzduchu/N₂)</b>: dnes standard ve výrobě; rovnoměrné, nezávislé na barvě, menší ΔT, N₂ omezí oxidaci; nevýhody – vyšší spotřeba energie a N₂, možnost odfouknutí malých součástek, přestup tepla závisí na rychlosti proudění. Kombinace IR + konvekce.</li><li><b>Kondenzace v parách (vapour phase, Galden)</b>: teplo z latentního tepla kondenzace; <b>max. teplota = bod varu</b> kapaliny (230/240 °C) → nelze přehřát, velmi rovnoměrné i u masivních desek, inertní prostředí bez O₂; nevýhody – cena kapaliny, nižší průchodnost, rychlý ohřev (tombstoning), řízení profilu (soft VP, vakuum).</li><li><b>Kondukce (vedení)</b>: vyhřívaná deska/pás – jednostranné keramické substráty (HIO), jednoduché; nelze pro oboustranné/tlusté DPS.</li><li>Selektivní: laser, horký pás (thermode/hot bar), indukce, horký vzduch – lokální ohřev.</li><li><b>Opravy</b>: horkovzdušné stanice (levné, univerzální; ofukují okolí, turbulence → nerovnoměrný ohřev, nutný stlačený vzduch, kaptonová páska), <b>IR stanice</b> (středovlnné 2–8 µm, rovnoměrný ohřev nezávislý na barvě, clony, vizuální kontrola procesu, málo parametrů; vyšší cena), hybridní (IR + vzduch, ERSA HR600), spodní předehřev, páječka (ne pro BGA/QFN).</li></ol>` }
-  ]
-},
-
-{
-  id: "t8-k", num: "8.2", kind: "Kartičky", src: "Přednáška pájení / BGA, Lab 5",
-  title: "Kartičky: Pájení přetavením",
-  task: "Řekni si odpověď, pak ji odkryj a porovnej.",
-  steps: [
-    { q: "Metody přetavení",
-      a: R`IR (záření), konvekce (horký vzduch/N₂ – standard), kondenzace v parách (Galden, max = bod varu), kondukce (deska), selektivní (laser, hot bar, indukce).` },
-    { q: "Profil přetavení (SAC)",
-      a: R`Předehřev 1–3 °C/s → soak 150–200 °C 60–120 s → peak 235–250 °C, TAL 45–90 s nad 217 °C → chlazení 2–4 °C/s.` },
-    { q: "Opravárenské stanice",
-      a: R`Horký vzduch (levné, ofukuje okolí), IR (rovnoměrné, nezávislé na barvě, vizuální kontrola), hybridní; vždy spodní předehřev.` }
   ]
 },
 
@@ -451,20 +329,6 @@ window.MPC = (window.MPC || []).concat([
 },
 
 {
-  id: "t9-k", num: "9.2", kind: "Kartičky", src: "Přednáška 4 (BGA/QFN), Lab 5",
-  title: "Kartičky: BGA a QFN",
-  task: "Řekni si odpověď, pak ji odkryj a porovnej.",
-  steps: [
-    { q: "Specifika BGA",
-      a: R`Samovystředění (až 50 % přesah), dvojí pokles, warpage → head-in-pillow, RTG kontrola, reballing; CBGA kuličky 90Pb10Sn se netaví.` },
-    { q: "Specifika QFN",
-      a: R`Malý standoff → kritický objem pasty; termální ploška – šablona na okénka 50–80 %; tepelné prokovy; wettable flanks pro AOI; slabší samovystředění.` },
-    { q: "Kontrola BGA/QFN",
-      a: R`RTG 2D/CT, AOI (QFN), SAM (akustický mikroskop), endoskop (ERSASCOPE), dye-and-pry, mikrovýbrus, daisy-chain test.` }
-  ]
-},
-
-{
   id: "t10", num: "10.1", kind: "Státnicová otázka", src: "Přednáška 1 + 7 + 4",
   title: "Tepelný management",
   task: "Význam pro pouzdření, způsoby šíření tepla, náhradní tepelný obvod pouzdra s tranzistorem, analogie mezi elektrickými a tepelnými veličinami.",
@@ -499,18 +363,6 @@ window.MPC = (window.MPC || []).concat([
 },
 
 {
-  id: "t10-k", num: "10.2", kind: "Kartičky", src: "Přednáška 1 + 7 + 4",
-  title: "Kartičky: Tepelný management",
-  task: "Řekni si odpověď, pak ji odkryj a porovnej.",
-  steps: [
-    { q: "Tepelný obvod",
-      a: R`Tj = Ta + P·(RθJC + RθCS + RθSA); Rθ = d/(λS); analogie ΔT↔U, P↔I, Rθ↔R, Cθ↔C.` },
-    { q: "Prostředky odvodu tepla",
-      a: R`Materiály s vysokou λ, termální plošky a prokovy, DBC/TPC, chladiče, ventilátory, heat-pipes, vapor chambers, TIM, kapalinové chlazení, Peltier.` }
-  ]
-},
-
-{
   id: "x1", num: "A1", kind: "Doplňková kapitola", src: "Přednáška 1 + 7, Zkouška",
   title: "Úvod: mikroelektronické technologie, substráty, pouzdření",
   task: "Moderní trendy, rozlišení, substráty, úrovně pouzdření, hermetické a nehermetické pouzdření.",
@@ -533,20 +385,6 @@ window.MPC = (window.MPC || []).concat([
     { q: "Co je WLP?",
       opts: ["pouzdření na úrovni waferu – pouzdro velikosti čipu", "pouzdro s drátovými vývody", "typ vlnového pájení", "keramické hermetické pouzdro"], ans: 0,
       a: R`<p>Wafer Level Package – testování a propojení na waferu → levné, malé, mobilní zařízení.</p>` }
-  ]
-},
-
-{
-  id: "x1-k", num: "A2", kind: "Kartičky", src: "Přednáška 1 + 7, Zkouška",
-  title: "Kartičky: Úvod, substráty, pouzdření",
-  task: "Řekni si odpověď, pak ji odkryj a porovnej.",
-  steps: [
-    { q: "Úrovně pouzdření 0–5",
-      a: R`0 uvnitř čipu · 1 čip–pouzdro · 1,5 čip–deska (COB) · 2 pouzdro–DPS · 3 karty–systémová deska · 4 desky ve skříni · 5 skříně kabeláží.` },
-    { q: "Účel pouzdra",
-      a: R`Elektrické připojení, odvod tepla, mechanická ochrana, ochrana proti vlhkosti a chemii, snadná manipulace, spolehlivost a cena.` },
-    { q: "Hermetické × nehermetické",
-      a: R`Hermetické: kov, keramika, sklo; svařování, pájení AuSn, skelné pájky; zbytková vlhkost < 5000 ppm. Nehermetické: polymery – transfer molding, glob-top, dam & fill.` }
   ]
 },
 
@@ -583,20 +421,6 @@ window.MPC = (window.MPC || []).concat([
 },
 
 {
-  id: "x2-k", num: "B2", kind: "Kartičky", src: "Přednáška 9, Zkouška",
-  title: "Kartičky: Výroba čipů a waferů",
-  task: "Řekni si odpověď, pak ji odkryj a porovnej.",
-  steps: [
-    { q: "Od písku k waferu",
-      a: R`SiO₂ → metalurgický Si (98 %) → HSiCl₃ + destilace → Siemens (poly-Si 9N) → Czochralski (ingot) → řezání → lapování → leptání → leštění (CMP).` },
-    { q: "Hromadné operace výroby čipu",
-      a: R`Epitaxe, oxidace, litografie, difuze, iontová implantace, metalizace (napařování, naprašování), CMP.` },
-    { q: "Metody měření rezistivity",
-      a: R`Dvoubodová (zahrnuje odpory kontaktů), čtyřbodová (h/s > 5, okraj > 4s), van der Pauw (libovolný tvar, 4 kontakty na obvodu).` }
-  ]
-},
-
-{
   id: "x3", num: "C1", kind: "Doplňková kapitola", src: "Přednáška 3, Lab 6",
   title: "LTCC, TPC a DBC",
   task: "Vícevrstvá nízkoteplotní keramika a substráty pro výkonovou elektroniku.",
@@ -619,20 +443,6 @@ window.MPC = (window.MPC || []).concat([
     { q: "DBC (Direct Bonded Copper) vzniká:",
       opts: ["spojením Cu fólie s keramikou eutektikem Cu–O při ~1065–1083 °C a leptáním motivu", "sítotiskem Cu pasty", "napařením Cu", "lisováním Cu prášku"], ans: 0,
       a: R`<p>Velká proudová zatížitelnost (IGBT moduly); subtraktivní.</p>` }
-  ]
-},
-
-{
-  id: "x3-k", num: "C2", kind: "Kartičky", src: "Přednáška 3, Lab 6",
-  title: "Kartičky: LTCC, TPC, DBC",
-  task: "Řekni si odpověď, pak ji odkryj a porovnej.",
-  steps: [
-    { q: "LTCC – vlastnosti",
-      a: R`Výpal ~850 °C najednou, Ag/Au vodiče, nízké ztráty, stabilní εr, integrace R/L/C a dutin → mikrovlny, senzory; nevýhoda smrštění.` },
-    { q: "Typy laminace LTCC",
-      a: R`Teplotní (50–70 °C) × za studena; uniaxiální × izostatická; jednorázová × postupná.` },
-    { q: "TPC × DBC",
-      a: R`TPC: sítotisk Cu 20–300 µm, výpal v N₂, aditivní, 100 µm rozlišení, lepší cyklování. DBC: Cu fólie + eutektikum Cu–O ~1070 °C, leptání, IGBT moduly.` }
   ]
 },
 
@@ -672,22 +482,6 @@ window.MPC = (window.MPC || []).concat([
 },
 
 {
-  id: "x4-k", num: "D2", kind: "Kartičky", src: "Přednáška 6 (ESD), Zkouška",
-  title: "Kartičky: ESD a MSL",
-  task: "Řekni si odpověď, pak ji odkryj a porovnej.",
-  steps: [
-    { q: "Modely ESD",
-      a: R`HBM 100 pF / 1500 Ω (~150 ns); MM 200 pF / ~0 Ω (oscilující); CDM – vybití nabité součástky (~400 ps náběh, ~2 ns).` },
-    { q: "Rezistivita ESD materiálů",
-      a: R`Vodivé 10²–10⁵ Ω, disipativní 10⁵–10¹¹ Ω, izolační ≥ 10¹¹ Ω. Náramek 1 MΩ, osoba–zem 7,5·10⁵–3,5·10⁷ Ω.` },
-    { q: "Kroky ochrany ESD (EPA)",
-      a: R`Odolný návrh → vymezit a označit EPA → vyloučit vznik náboje (izolanty pryč) → svést (uzemnění, EBP) / neutralizovat (ionizátory) → chránit součástky (stínicí obaly) → školení.` },
-    { q: "MSL úrovně",
-      a: R`1 neomezeně · 2 1 rok · 2a 4 týdny · 3 168 h · 4 72 h · 5 48 h · 5a 24 h · 6 dle štítku (≤ 30 °C / 60 % RH).` }
-  ]
-},
-
-{
   id: "x5", num: "E1", kind: "Doplňková kapitola", src: "Přednáška Jakost (Ing. Skácel), Zkouška",
   title: "Řízení výrobních procesů a management kvality",
   task: "Definice kvality, normy ISO, poruchy, vanová křivka, Gauss, 7 nástrojů, Kaizen, MUDA, 5S, DOE, ppm.",
@@ -719,22 +513,6 @@ window.MPC = (window.MPC || []).concat([
     { q: "Co je MUDA?",
       opts: ["plýtvání (čekání, zásoby, transport, vady, nadvýroba…)", "japonská norma kvality", "typ regulačního diagramu", "metoda plánování experimentu"], ans: 0,
       a: R`<p>7+1 druhů; +1 = nevyužitý potenciál lidí.</p>` }
-  ]
-},
-
-{
-  id: "x5-k", num: "E2", kind: "Kartičky", src: "Přednáška Jakost (Ing. Skácel), Zkouška",
-  title: "Kartičky: Jakost",
-  task: "Řekni si odpověď, pak ji odkryj a porovnej.",
-  steps: [
-    { q: "Definice kvality",
-      a: R`Juran: způsobilost k užití. Crosby: soulad s požadavky. ISO 9001: stupeň splnění požadavků souborem inherentních znaků.` },
-    { q: "7 základních nástrojů kvality",
-      a: R`Išikawův diagram, kontrolní tabulka, histogram, Paretův diagram, korelační diagram, vývojový diagram, regulační diagram.` },
-    { q: "4 věty systému jakosti",
-      a: R`Řekni, co děláš! Napiš, co říkáš! Dělej, co máš napsáno! Zlepšuj to!` },
-    { q: "MUDA 7+1",
-      a: R`Čekání, zásoby, transport, vady, nadvýroba, nadbytečné zpracování, zbytečné pohyby + nevyužitý potenciál lidí.` }
   ]
 },
 
@@ -771,20 +549,6 @@ window.MPC = (window.MPC || []).concat([
 },
 
 {
-  id: "x6-k", num: "F2", kind: "Kartičky", src: "Přednáška 9 – Eco (Ing. Skácel), Zkouška",
-  title: "Kartičky: Legislativa a ekologie",
-  task: "Řekni si odpověď, pak ji odkryj a porovnej.",
-  steps: [
-    { q: "RoHS látky a limity",
-      a: R`0,1 %: Pb, Hg, Cr⁶⁺, PBB, PBDE (+ ftaláty DEHP, BBP, DBP, DIBP); 0,01 %: Cd. Směrnice 2011/65/EU.` },
-    { q: "Směrnice EU",
-      a: R`RoHS 2011/65/EU (látky), WEEE 2012/19/EU (elektroodpad), ErP 2009/125/EC (ekodesign), CE (vlastní prohlášení o shodě).` },
-    { q: "Fáze LCA",
-      a: R`Těžba surovin → výroba DPS → montáž → používání (energie, EMC) → likvidace.` }
-  ]
-},
-
-{
   id: "x7", num: "G1", kind: "Doplňková kapitola", src: "Zápočet, Cvičení HIO + Lab 1–6",
   title: "Návrh HIO a shrnutí laboratoří",
   task: "Co musíš umět k zápočtu: postup návrhu HIO, návrhová pravidla, výpočty, kontrolní otázky z laboratoří.",
@@ -810,52 +574,6 @@ window.MPC = (window.MPC || []).concat([
     { q: "Proč je důležitá soutisková značka v šablonách?",
       opts: ["pro přesné sesazení jednotlivých vrstev při tisku", "pro označení autora", "jako testovací rezistor", "pro odvod tepla"], ans: 0,
       a: R`<p>Každá vrstva (vodivá, odporové) má vlastní síto – musí na sebe přesně navazovat.</p>` }
-  ]
-},
-
-{
-  id: "x7-k", num: "G2", kind: "Kartičky", src: "Zápočet, Cvičení HIO + Lab 1–6",
-  title: "Kartičky: Návrh HIO + laboratoře",
-  task: "Řekni si odpověď, pak ji odkryj a porovnej.",
-  steps: [
-    { q: "Postup návrhu HIO",
-      a: R`Plošné schéma (min. křížení) → volba součástek → výpočet rezistorů → rozměr substrátu a vývody → topologie → šablony vrstev + soutisková značka → multimotiv, pouzdření.` },
-    { q: "Návrhová pravidla HIO (doporučené)",
-      a: R`Cesta 0,5 mm, mezera 0,5 mm, od okraje 0,8 mm, přesah rezistoru 0,3 mm, rezistor 1–5 mm, součástky od sebe 0,5 / od okraje 0,8 mm, vývody 2,0 mm / rozteč 2,5 mm.` }
-  ]
-},
-
-{
-  id: "x7-lab", num: "G3", kind: "Laboratoře", src: "návody k laboratorním úlohám",
-  title: "Kontrolní otázky z návodů",
-  task: "Odpověz nahlas, pak odkryj vzorovou odpověď.",
-  steps: [
-    { q: "Lab 1 – šablona: Uveďte a vysvětlete základní parametry síťoviny.",
-      a: R`Počet ok (mesh), průměr vlákna d, šířka oka w, světlost A₀ = (w/(w+d))², tloušťka tkaniny (2–3 d), materiál a napnutí. Viz <a href="#t2">téma 2</a>.` },
-    { q: "Lab 1 – šablona: Vysvětlete vztah mezi typem šablony (přímá × nepřímá) a tloušťkou natištěné vrstvy.",
-      a: R`Tloušťku vrstvy určuje tloušťka tkaniny + tloušťka šablony nad tkaninou (emulze/film). Nepřímá šablona (fólie) má přesně definovanou tloušťku a ostré hrany; u přímé závisí na počtu nánosů emulze nebo tloušťce kapilárního filmu.` },
-    { q: "Lab 2 – sítotisk: Vysvětlete vlastními slovy princip sítotisku.",
-      a: R`Pasta je těrkou protlačena oky síta v místech motivu na substrát pod sítem (odtrh); síto se za těrkou odlepí, pasta zůstane díky tixotropii a adhezi k substrátu.` },
-    { q: "Lab 2 – sítotisk: K čemu slouží operace leveling?",
-      a: R`Po tisku se nechá pasta 5–10 min v klidu – rozlije se, zmizí stopy po vláknech síta a vyhladí se povrch; pak se suší.` },
-    { q: "Lab 3 – pouzdření: Popište způsoby kontaktování čipů a rozdíly mezi ball a wedge bondingem.",
-      a: R`WB (TC, US, TS), FC, TAB, beam lead. Ball: kulička výbojem, kapilára, Au, libovolný směr, teplo. Wedge: klínek, Al, UZ, pokojová T, orientace v ose drátu. Viz <a href="#t6">téma 6</a>.` },
-    { q: "Lab 3 – pouzdření: Zdůvodněte hlavní požadavky na pouzdra.",
-      a: R`Elektrické připojení, odvod tepla, mechanická a klimatická ochrana, manipulace, spolehlivost, cena. Viz <a href="#x1">kapitola A</a>.` },
-    { q: "Lab 3 – pouzdření: Jak se liší klasický holý čip od provedení flip chip?",
-      a: R`Klasický čip: aktivní strana nahoru, plošky po obvodu, propojení drátky. Flip chip: aktivní strana dolů, bumpy po celé ploše, přímý spoj se substrátem – kratší spoje, víc vývodů, potřeba underfillu.` },
-    { q: "Lab 4 – dokončovací operace: Popište rozdělení pájení do základních skupin a princip přetavení.",
-      a: R`Měkké (< 450 °C) × tvrdé; strojní: vlnou (THT, lepené SMD) × přetavením (pasta + profil); ruční, selektivní. Přetavení: nanesení pasty, osazení, ohřev podle profilu. Viz <a href="#t8">téma 8</a>.` },
-    { q: "Lab 5 – BGA: Shrňte rozdíly mezi způsoby ohřevu při opravách BGA.",
-      a: R`Horký vzduch – levný, rychlý, ale ofukuje okolí a potřebuje trysky; IR – rovnoměrný, nezávislý na barvě (středovlnný), lze sledovat proces, clony; vždy spodní předehřev. Viz <a href="#t9">téma 9</a>.` },
-    { q: "Lab 5 – BGA: Popište způsoby kontroly spojů BGA.",
-      a: R`RTG (2D, CT), optická kontrola okraje endoskopem (ERSASCOPE), elektrický test (daisy-chain, boundary scan), destruktivní dye-and-pry a mikrovýbrus, SAM.` },
-    { q: "Lab 5 – BGA: Vysvětlete princip samovystředění BGA.",
-      a: R`Roztavená pájka minimalizuje svou povrchovou energii → povrchové napětí táhne pouzdro tak, aby kuličky byly souose s ploškami (toleruje až ~50 % přesah).` },
-    { q: "Lab 6 – LTCC: Popište typy laminace z hlediska tlaku a počtu cyklů.",
-      a: R`Tlak: uniaxiální (jeden směr, jednoduchá, málo vrstev) × izostatická (všesměrová v kapalině, > 20 vrstev). Cykly: jednorázová × postupná (dutiny, kanálky). Viz <a href="#x3">kapitola C</a>.` },
-    { q: "Lab 6 – LTCC: Porovnejte LTCC a korundovou keramiku Al₂O₃.",
-      a: R`LTCC: výpal ~850 °C najednou, vícevrstvá, Ag/Au, integrované pasivní prvky a dutiny, nižší λ (~3 W/m·K), smrštění. Al₂O₃: slinutá 1600 °C, jedna vrstva, tvrdá, λ 24–35 W/m·K, rozměrově stálá, TLV se vypalují postupně.` }
   ]
 }
 

@@ -21,6 +21,9 @@ var KEY = SB.key;
   history.replaceState(null, "", location.pathname + location.search + (go ? "#" + decodeURIComponent(go) : ""));
 })();
 var NAI_EX = window.NAI_EX || [], PATTERNS = window.PATTERNS || {}, TAHAK = window.TAHAK || [], LINK = window.LINK || {};
+var KARTY = window.KARTY || [];
+/* a card's saved mark is keyed by its front, so reordering or adding cards keeps the marks */
+KARTY.forEach(function (c) { var h = 0, s = String(c.ch) + "|" + c.f; for (var i = 0; i < s.length; i++) h = (h * 31 + s.charCodeAt(i)) | 0; c.key = c.id || (h >>> 0).toString(36); });
 
 var COL = { r: "#e5484d", o: "#ef6c00", b: "#1e88e5", g: "#2e9e5b", p: "#8e44ad", k: "#d6409f", t: "#00979c", y: "#b38600", s: "#546e7a" };
 var CHAP = {}, CH_ORDER = [];
@@ -40,7 +43,8 @@ var PROBS = MPC.map(function (m) {
 
 /* ---------- state + persistence ---------- */
 var st = { view: "ex", pi: 0, mode: "learn", ns: 0, pf: null, showall: false, allhl: false,
-           known: {}, prog: {}, patFocus: null, theme: null, lastId: null, q: "", confirmReset: false };
+           known: {}, prog: {}, patFocus: null, theme: null, lastId: null, q: "", confirmReset: false,
+           karty: {}, kch: "", kdeck: null, kpos: 0, kflip: false };
 var DR = { open: false, top: 120, w: 380, h: 420 }; /* formula drawer geometry, px */
 var PD = { open: false, top: 560, w: 420, h: 360 }; /* scratchpad drawer, starts below the formulas */
 
@@ -56,7 +60,7 @@ function snapshot() {
   });
   var known = {};
   Object.keys(st.known).forEach(function (k) { if (st.known[k]) known[k] = true; });
-  return { v: 1, prog: prog, known: known, last: PROBS[st.pi].id, mode: st.mode, ns: st.ns, theme: st.theme, drawer: DR, pad: PD };
+  return { v: 1, prog: prog, known: known, karty: st.karty, last: PROBS[st.pi].id, mode: st.mode, ns: st.ns, theme: st.theme, drawer: DR, pad: PD };
 }
 function save() {
   try { localStorage.setItem(KEY, JSON.stringify(snapshot())); } catch (e) {}
@@ -94,6 +98,8 @@ function mergeState(src) {
     if (c) { mergeProg(pg(p), c, p.m.steps.length); changed++; }
     if (src.known && src.known[p.id] === true) st.known[p.id] = true;
   });
+  /* card marks: 1 = umím, 2 = znovu; only for cards this subject has */
+  if (src.karty && typeof src.karty === "object") KARTY.forEach(function (c) { var v = src.karty[c.key]; if ((v === 1 || v === 2) && !st.karty[c.key]) st.karty[c.key] = v; });
   return changed;
 }
 function load() {
@@ -332,7 +338,7 @@ function matches(p) {
 /* ---------- sidebar ---------- */
 function renderSide() {
   /* a subject without Vzory / tahák / Bloky data gets no tab for them */
-  var tabs = [["ex", "Příklady"], ["vzory", "Vzory", Object.keys(PATTERNS).length], ["tahak", "Co na tahák", TAHAK.length], ["bloky", "Bloky", BLOKY.length]].filter(function (t) { return t.length < 3 || t[2]; });
+  var tabs = [["ex", "Příklady"], ["vzory", "Vzory", Object.keys(PATTERNS).length], ["tahak", "Co na tahák", TAHAK.length], ["karty", "Kartičky", KARTY.length], ["bloky", "Bloky", BLOKY.length]].filter(function (t) { return t.length < 3 || t[2]; });
   $("#tabs").innerHTML = tabs.map(function (t) { return '<button type="button" data-tab="' + t[0] + '" aria-current="' + (t[0] === st.view) + '">' + t[1] + "</button>"; }).join("");
   var h = "", last = null, shown = 0;
   /* Mobile strip: each chapter is a tile; only the open chapter's problems show (CSS hides .fold). Search shows all matches. */
@@ -378,6 +384,11 @@ function sideCards() {
     items.sort(function (a, b) { return CH_ORDER.indexOf(a.ch) - CH_ORDER.indexOf(b.ch); }); /* stable: keeps the page's order within a chapter */
   } else if (st.view === "tahak") {
     items = TAHAK.map(function (t, i) { return { a: "data-tk", k: i, name: t.n || t.d.replace(/<[^>]+>/g, ""), cnt: t.ex.length, g: "Priorita " + t.p, cur: false }; });
+  } else if (st.view === "karty") { /* the decks: all cards, then each chapter that has some */
+    items = [""].concat(CH_ORDER.filter(function (ch) { return KARTY.some(function (c) { return c.ch === ch; }); })).map(function (ch) {
+      var cs = KARTY.filter(function (c) { return !ch || c.ch === ch; }), kn = cs.filter(function (c) { return st.karty[c.key] === 1; }).length;
+      return { a: "data-kch", k: ch, name: ch ? CHAP[ch] : "Všechny kartičky", note: cs.length + " karet · umím " + kn, cur: st.kch === ch };
+    });
   } else {
     items = BLOKY.map(function (b) { return { a: "data-blk", k: b.k, name: b.name, cnt: Object.keys(blkUse()[b.k].pis).length, g: "", cur: false }; });
   }
@@ -385,7 +396,7 @@ function sideCards() {
     n++;
     if (q && q.split(/\s+/).some(function (t) { return norm(it.name).indexOf(t) < 0; })) return;
     if (it.g && it.g !== last) { h += '<li class="group">' + it.g + "</li>"; last = it.g; }
-    h += '<li><button type="button" ' + it.a + '="' + it.k + '" aria-current="' + it.cur + '"><span class="n">' + n + '</span><span class="t">' + esc(it.name) + '</span><span class="k"><span>' + (it.cnt ? it.cnt + (it.cnt === 1 ? " příklad" : it.cnt < 5 ? " příklady" : " příkladů") :"zatím v žádném příkladu") + "</span></span></button></li>";
+    h += '<li><button type="button" ' + it.a + '="' + it.k + '" aria-current="' + it.cur + '"><span class="n">' + n + '</span><span class="t">' + esc(it.name) + '</span><span class="k"><span>' + (it.note ? it.note : it.cnt ? it.cnt + (it.cnt === 1 ? " příklad" : it.cnt < 5 ? " příklady" : " příkladů") :"zatím v žádném příkladu") + "</span></span></button></li>";
   });
   return h;
 }
@@ -552,6 +563,58 @@ function renderTahak() {
   return h + "</table></div></div></div>";
 }
 
+/* ---------- Kartičky: the chosen deck (all cards or one chapter's) without the ones marked "umím", shuffled.
+   Click or space turns the card; Umím takes it out of the deck, Znovu puts it at the end. Marks are saved with the
+   progress (st.karty: 1 = umím, 2 = znovu), so the next visit starts with what you don't know yet. ---------- */
+function kShuffle(d) { for (var i = d.length - 1; i > 0; i--) { var j = Math.floor(Math.random() * (i + 1)), t = d[i]; d[i] = d[j]; d[j] = t; } return d; }
+function kIn(c) { return !st.kch || c.ch === st.kch; }
+function kBuild() {
+  var d = [];
+  KARTY.forEach(function (c, i) { if (kIn(c) && st.karty[c.key] !== 1) d.push(i); });
+  st.kdeck = kShuffle(d); st.kpos = 0; st.kflip = false;
+}
+function kDeck() { if (!st.kdeck) kBuild(); return st.kdeck; }
+function renderKarty() {
+  var d = kDeck(), all = KARTY.filter(kIn), kn = 0, ag = 0;
+  all.forEach(function (c) { if (st.karty[c.key] === 1) kn++; else if (st.karty[c.key] === 2) ag++; });
+  if (st.kpos >= d.length) st.kpos = 0;
+  var c = d.length ? KARTY[d[st.kpos]] : null, f = st.kflip;
+  var h = '<div class="sheet"><header class="head"><div class="bignum">K</div><div class="meta"><span>' + esc(st.kch ? CHAP[st.kch] : "Všechny kapitoly") + '</span></div><div class="tools">' +
+    '<button class="btn" type="button" data-kc="shuffle">Zamíchat</button><button class="btn" type="button" data-kc="reset">Začít znovu</button></div><h2>Kartičky</h2></header>';
+  if (!c) return h + '<div class="card kdone"><h3>Všechny kartičky v tomto balíčku umíš.</h3><p>Začít znovu smaže značky „umím“ v tomto balíčku a zamíchá ho.</p>' +
+    '<div class="row-actions"><button class="btn primary" type="button" data-kc="reset">Začít znovu</button></div></div></div>';
+  h += '<div class="kwrap"><div class="kcard' + (f ? " flip" : "") + '" data-kc="flip" role="button" tabindex="0" aria-label="Otočit kartičku">' +
+    '<div class="kface kfront" aria-hidden="' + f + '"><span class="klab">' + esc(CHAP[c.ch] || "") + (st.karty[c.key] === 2 ? " · znovu" : "") + '</span><div class="ktxt">' + c.f + "</div></div>" +
+    '<div class="kface kback" aria-hidden="' + !f + '"><span class="klab">Odpověď</span><div class="ktxt ahtml">' + c.b + "</div></div></div></div>" +
+    '<div class="kbar"><button class="btn" type="button" data-kc="prev" aria-label="Předchozí kartička">←</button>' +
+    '<button class="btn kagain" type="button" data-kc="again">↻ Znovu</button><button class="btn good" type="button" data-kc="know">✓ Umím</button>' +
+    '<button class="btn" type="button" data-kc="next" aria-label="Další kartička">→</button></div>' +
+    '<p class="kstat">Kartička ' + (st.kpos + 1) + " / " + d.length + " · umím " + kn + " z " + all.length + (ag ? " · znovu " + ag : "") + "</p>" +
+    '<p class="kbd kstat">Klávesy: mezerník otočí kartičku, ← → listují.</p>';
+  return h + "</div>";
+}
+function kAct(a) {
+  var d = kDeck(), n = d.length;
+  if (a === "flip") {
+    var el = document.querySelector("#main .kcard");
+    if (!n || !el) return;
+    st.kflip = !st.kflip; el.classList.toggle("flip", st.kflip); /* no redraw, so the card turns */
+    el.querySelector(".kfront").setAttribute("aria-hidden", st.kflip); el.querySelector(".kback").setAttribute("aria-hidden", !st.kflip);
+    return;
+  }
+  if (a === "reset") { KARTY.forEach(function (c) { if (kIn(c)) delete st.karty[c.key]; }); kBuild(); }
+  else if (a === "shuffle") { kShuffle(d); st.kpos = 0; }
+  else if (!n) return;
+  else if (a === "next" || a === "prev") st.kpos = (st.kpos + (a === "next" ? 1 : n - 1)) % n;
+  else if (a === "know" || a === "again") {
+    var i = d.splice(st.kpos, 1)[0];
+    st.karty[KARTY[i].key] = a === "know" ? 1 : 2;
+    if (a === "again") d.push(i);
+    if (st.kpos >= d.length) st.kpos = 0;
+  }
+  st.kflip = false; render();
+}
+
 /* ---------- Bloky: circuit blocks with a schematic, formulas, variants, and crops of the problem schematics where
    each block appears (from the explanation's marked parts) ---------- */
 var BLOKY = window.BLOKY || [];
@@ -714,7 +777,7 @@ function render(focusSel) {
   /* the steps column scrolls on its own on wide screens; keep its position when the same problem and mode is redrawn */
   var oldCol = main.querySelector(".grid > .col"), colKey = st.view === "ex" ? PROBS[st.pi].id + "|" + curMode(PROBS[st.pi]) : "";
   var colTop = oldCol && main.dataset.colKey === colKey ? oldCol.scrollTop : 0;
-  main.innerHTML = st.view === "vzory" ? renderVzory() : st.view === "tahak" ? renderTahak() : st.view === "bloky" ? renderBloky() : renderExample();
+  main.innerHTML = st.view === "vzory" ? renderVzory() : st.view === "tahak" ? renderTahak() : st.view === "karty" ? renderKarty() : st.view === "bloky" ? renderBloky() : renderExample();
   var newCol = main.querySelector(".grid > .col");
   if (newCol) newCol.scrollTop = colTop;
   main.dataset.colKey = colKey;
@@ -743,7 +806,9 @@ function updateReport() {
   var base = "https://github.com/machmar/sbirka/issues/new", subj = (SUBJ.brand || SB.id).split(" ")[0];
   var where, title;
   if (st.view !== "ex") {
-    var pgN = { vzory: ["Vzory", "[Vzory] "], tahak: ["Co na tahák", "[Tahák] "], bloky: ["Bloky", "[Bloky] "] }[st.view];
+    var pgN = { vzory: ["Vzory", "[Vzory] "], tahak: ["Co na tahák", "[Tahák] "], bloky: ["Bloky", "[Bloky] "], karty: ["Kartičky", "[Kartičky] "] }[st.view];
+    var kc = st.view === "karty" && kDeck().length ? KARTY[kDeck()[st.kpos]] : null;
+    if (kc) { pgN = [pgN[0] + "\nKartička: " + kc.f.replace(/<[^>]+>/g, ""), pgN[1]]; }
     where = "Stránka: " + pgN[0];
     title = pgN[1];
   } else {
@@ -779,7 +844,7 @@ function showPage(v) { st.view = v; st.patFocus = st.patFocus || null; window.sc
 function routeFromHash() {
   var h = "";
   try { h = decodeURIComponent(location.hash.replace(/^#/, "")); } catch (e) {}
-  if (h === "vzory" || h === "tahak" || h === "bloky") { showPage(h); return true; }
+  if (h === "vzory" || h === "tahak" || h === "bloky" || (h === "karty" && KARTY.length)) { showPage(h); return true; }
   var i = PROBS.findIndex(function (p) { return p.m.id === h; });
   if (i >= 0) { showProblem(i); return true; }
   return false;
@@ -1111,17 +1176,19 @@ function doImport(file) {
   rd.readAsText(file);
 }
 function doReset() {
-  st.prog = {}; st.known = {}; st.ns = 0; st.pf = null; st.confirmReset = false;
+  st.prog = {}; st.known = {}; st.karty = {}; st.kdeck = null; st.ns = 0; st.pf = null; st.confirmReset = false;
   try { localStorage.removeItem(KEY); } catch (e) {}
   render(); msg("Postup smazán.");
 }
 
 /* ---------- events ---------- */
 document.addEventListener("click", function (ev) {
-  var t = ev.target.closest("button, input");
-  if (!t) return;
+  var t = ev.target.closest("button, input, .kcard");
+  if (!t || (t.classList.contains("kcard") && ev.target.closest("a"))) return; /* a link on a card opens, it doesn't turn it */
   var d = t.dataset;
   var p = PROBS[st.pi];
+  if (d.kch != null) { st.kch = d.kch; kBuild(); render(); return; }
+  if (d.kc) { kAct(d.kc); return; }
   if (d.rt) {
     if (d.rt === "create") rtJoin(newCode(), true);
     else if (d.rt === "join") rtJoin(($("#rtcode") || {}).value, false);
@@ -1249,6 +1316,12 @@ document.addEventListener("keydown", function (ev) {
   if (ev.ctrlKey || ev.metaKey || ev.altKey) return;
   var tag = tg.tagName;
   if (tag === "INPUT" || tag === "TEXTAREA" || tag === "SELECT" || tg.isContentEditable) return;
+  if (st.view === "karty") {
+    var ka = { " ": "flip", Spacebar: "flip", Enter: "flip", ArrowRight: "next", ArrowLeft: "prev" }[ev.key];
+    if (ka === "flip" && tag !== "DIV" && tag !== "BODY") return; /* space / Enter on a button presses that button */
+    if (ka) { ev.preventDefault(); kAct(ka); }
+    return;
+  }
   if (st.view !== "ex") return;
   var p = PROBS[st.pi], key = ev.key;
   if (key === "j" || key === "J") { if (st.pi < PROBS.length - 1) { ev.preventDefault(); go(st.pi + 1); } return; }
