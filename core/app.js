@@ -406,8 +406,12 @@ function sideCards() {
 function scrollListToCurrent() {
   var b = document.querySelector('#list [aria-current="true"]');
   if (!b) return;
-  if (window.innerWidth <= 760) { var l = $("#list"); l.scrollLeft = Math.max(0, b.parentNode.offsetLeft - 20); }
-  else { var a = document.querySelector(".app > aside"); a.scrollTop = Math.max(0, b.offsetTop - a.clientHeight / 3); }
+  var li = b.parentNode; /* the row, not the button: in a room li.pk is position: relative, so b.offsetTop would be ~0 */
+  if (window.innerWidth <= 760) { var l = $("#list"); l.scrollLeft = Math.max(0, li.offsetLeft - 20); }
+  else {
+    var a = document.querySelector(".app > aside"), r = li.getBoundingClientRect(), ar = a.getBoundingClientRect();
+    if (r.top < ar.top || r.bottom > ar.bottom) a.scrollTop = Math.max(0, li.offsetTop - a.clientHeight / 3); /* already in view: stay */
+  }
 }
 
 /* ---------- problem page ---------- */
