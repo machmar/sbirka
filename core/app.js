@@ -51,13 +51,12 @@ var PD = { open: false, top: 560, w: 420, h: 360 }; /* scratchpad drawer, starts
 function pg(p) {
   return st.prog[p.id] || (st.prog[p.id] = { ok: [], rev: [], hint: [], val: [], fb: [], plot: false, zk: "", zq: [], zqc: false });
 }
+function hasProg(s) {
+  return !!s && !!(s.plot || s.zk || s.zkp || s.zqc || (s.zq || []).some(Boolean) || [s.ok, s.rev, s.hint, s.val, s.fb].some(function (a) { return a.some(function (x) { return !!x; }); }));
+}
 function snapshot() {
   var prog = {};
-  Object.keys(st.prog).forEach(function (k) {
-    var s = st.prog[k];
-    var any = s.plot || s.zk || s.zkp || s.zqc || (s.zq || []).some(Boolean) || [s.ok, s.rev, s.hint, s.val, s.fb].some(function (a) { return a.some(function (x) { return !!x; }); });
-    if (any) prog[k] = s;
-  });
+  Object.keys(st.prog).forEach(function (k) { if (hasProg(st.prog[k])) prog[k] = st.prog[k]; });
   var known = {};
   Object.keys(st.known).forEach(function (k) { if (st.known[k]) known[k] = true; });
   return { v: 1, prog: prog, known: known, karty: st.karty, last: PROBS[st.pi].id, mode: st.mode, ns: st.ns, theme: st.theme, drawer: DR, pad: PD };
@@ -420,6 +419,7 @@ function headHtml(p) {
   var src = (m.src ? "podklady " + m.src : "sbírka") + (m.page ? ", str. " + m.page : "");
   return '<header class="head"><div class="bignum">' + p.id + '</div><div class="meta"><span class="chip">' + esc(m.kind) + "</span><span>" + src + '</span></div><div class="tools">' +
     '<button class="btn ' + (st.known[p.id] ? "good" : "") + '" type="button" data-know="1">' + (st.known[p.id] ? "✓ Umím" : "Označit „umím“") + "</button>" +
+    (hasProg(st.prog[p.id]) ? '<button class="btn" type="button" data-preset="1" title="Smazat postup v Procvičit i Zkoušce jen u tohoto příkladu">Začít znovu</button>' : "") +
     "</div><h2>" + fmt(m.title) + "</h2></header>";
 }
 function taskHtml(p) {
@@ -1317,6 +1317,7 @@ document.addEventListener("click", function (ev) {
   if (d.blk) { st.blkFocus = d.blk; if (location.hash === "#bloky") showPage("bloky"); else location.hash = "bloky"; return; }
   if (d.pat) { st.patFocus = d.pat; if (location.hash === "#vzory") showPage("vzory"); else location.hash = "vzory"; return; }
   if (d.know) { st.known[p.id] = !st.known[p.id]; render(); return; }
+  if (d.preset) { if (window.confirm("Smazat postup u příkladu " + p.id + "? Nejde to vrátit zpět.")) { delete st.prog[p.id]; st.pf = null; render(); } return; }
   if (d.plot) { pg(p).plot = !pg(p).plot; render(); return; }
 });
 document.addEventListener("change", function (ev) {
