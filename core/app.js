@@ -54,6 +54,12 @@ function pg(p) {
 function hasProg(s) {
   return !!s && !!(s.plot || s.zk || s.zkp || s.zqc || (s.zq || []).some(Boolean) || [s.ok, s.rev, s.hint, s.val, s.fb].some(function (a) { return a.some(function (x) { return !!x; }); }));
 }
+/* Začít znovu: one problem's progress; in a room also its shared Zkouška text (everyone gets the same "preset") */
+function resetProb(p) {
+  delete st.prog[p.id];
+  if (RT) delete zkR()[p.id];
+  if (PROBS[st.pi] === p) st.pf = null;
+}
 function snapshot() {
   var prog = {};
   Object.keys(st.prog).forEach(function (k) { if (hasProg(st.prog[k])) prog[k] = st.prog[k]; });
@@ -419,7 +425,7 @@ function headHtml(p) {
   var src = (m.src ? "podklady " + m.src : "sbírka") + (m.page ? ", str. " + m.page : "");
   return '<header class="head"><div class="bignum">' + p.id + '</div><div class="meta"><span class="chip">' + esc(m.kind) + "</span><span>" + src + '</span></div><div class="tools">' +
     '<button class="btn ' + (st.known[p.id] ? "good" : "") + '" type="button" data-know="1">' + (st.known[p.id] ? "✓ Umím" : "Označit „umím“") + "</button>" +
-    (hasProg(st.prog[p.id]) ? '<button class="btn" type="button" data-preset="1" title="Smazat postup v Procvičit i Zkoušce jen u tohoto příkladu">Začít znovu</button>' : "") +
+    (hasProg(st.prog[p.id]) || (RT && zkR()[p.id]) ? '<button class="btn" type="button" data-preset="1" title="Smazat postup v Procvičit i Zkoušce jen u tohoto příkladu">Začít znovu</button>' : "") +
     "</div><h2>" + fmt(m.title) + "</h2></header>";
 }
 function taskHtml(p) {
@@ -1317,7 +1323,7 @@ document.addEventListener("click", function (ev) {
   if (d.blk) { st.blkFocus = d.blk; if (location.hash === "#bloky") showPage("bloky"); else location.hash = "bloky"; return; }
   if (d.pat) { st.patFocus = d.pat; if (location.hash === "#vzory") showPage("vzory"); else location.hash = "vzory"; return; }
   if (d.know) { st.known[p.id] = !st.known[p.id]; render(); return; }
-  if (d.preset) { if (window.confirm("Smazat postup u příkladu " + p.id + "? Nejde to vrátit zpět.")) { delete st.prog[p.id]; st.pf = null; render(); } return; }
+  if (d.preset) { if (window.confirm("Smazat postup u příkladu " + p.id + (RT ? " všem v místnosti" : "") + "? Nejde to vrátit zpět.")) { resetProb(p); rtSend("preset", p.id); render(); } return; }
   if (d.plot) { pg(p).plot = !pg(p).plot; render(); return; }
 });
 document.addEventListener("change", function (ev) {
@@ -1911,6 +1917,7 @@ function rtRecv(msg, pid) {
   if (msg.t === "fshow" && d && Number.isInteger(d.i) && d.i >= -1 && d.i < 500) showFormula(d.i);
   if (msg.t === "erase" && typeof d === "string" && INK[d]) { delete INK[d]; drawShared(); }
   if (msg.t === "zoom") zMerge(d);
+  if (msg.t === "preset" && typeof d === "string") { var rp = PROBS.find(function (x) { return x.id === d; }); if (rp) { resetProb(rp); if (st.view === "ex" && PROBS[st.pi] === rp) render(); else { renderSide(); save(); } } }
   if (msg.t === "zkop" || msg.t === "zkt" || msg.t === "zkc" || msg.t === "zkchk") zkRecv(msg.t, d, msg.f);
   if (msg.t === "hl" && d && typeof d.pg === "string" && /^(ex:[\w.\-]{1,16}|vzory|bloky|tahak)$/.test(d.pg) && (d.k === null || (typeof d.k === "string" && /^[\w.\-]{1,40}$/.test(d.k)))) showHl(d);
   if (JSON.stringify(rtCount()) !== before) rtUi();
