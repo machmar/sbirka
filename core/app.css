@@ -287,6 +287,25 @@ th { font-family: var(--font-mono); font-size: 11.5px; text-transform: uppercase
 .consts div { display: flex; justify-content: space-between; gap: 10px; border-bottom: 1px dashed var(--rule); padding: 3px 0; }
 .consts dt { color: var(--muted); }
 .consts dd { margin: 0; font-family: var(--font-mono); font-size: 13px; }
+/* Kalkulačky */
+.kalk .krow { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 8px 14px; margin: 6px 0; }
+.kalk label { display: flex; flex-direction: column; justify-content: space-between; gap: 3px; font-size: 13px; color: var(--muted); }
+.kalk input, .kalk select { box-sizing: border-box; padding: 5px 8px; border: 1px solid var(--rule); background: var(--sheet); color: var(--ink); font: inherit; font-size: 14.5px; }
+.kalk input:focus, .kalk select:focus { border-color: var(--accent); outline: none; }
+.kalk input[type="range"] { padding: 0; border: 0; accent-color: var(--accent); }
+.kalk label.kchk { flex-direction: row; justify-content: flex-start; align-items: center; gap: 6px; color: var(--ink); margin: 4px 0; }
+.kalk > small { display: block; color: var(--muted); font-size: 12.5px; }
+.kex { display: flex; flex-wrap: wrap; gap: 6px; margin: 8px 0 0; }
+.kex .btn { font-size: 12.5px; padding: 4px 10px; }
+.kout { background: var(--accent-soft); padding: 9px 12px; margin-top: 10px; font-size: 14.5px; line-height: 1.65; }
+.kout b { color: var(--accent); }
+.kout small { color: var(--muted); font-size: 12.5px; }
+.kout .ok { color: var(--ok); } .kout .bad { color: var(--bad); }
+.bsym { font-size: .72em; } /* ∑ comes from a fallback font, much taller than the display font's letters */
+@media (max-width: 760px) { /* phone: label beside its field */
+  .kalk .krow { grid-template-columns: minmax(0, 1fr); gap: 6px; }
+  .kalk label:not(.kchk) { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr); align-items: center; gap: 10px; }
+}
 
 /* Kartičky: both faces sit in one grid cell, so the card is as tall as the longer side */
 .kwrap { perspective: 1400px; width: 100%; max-width: 720px; margin: 0 auto; }

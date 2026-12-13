@@ -12,7 +12,7 @@ window.SUBJECT = {
     ["2", "2 · Další látka ke zkoušce"],
     ["3", "3 · Výpočty ze cvičení"]
   ],
-  files: ["vysvetleni.js", "temata.js", "vypocty.js", "karticky.js", "vzorce.js", "tahak.js"]
+  files: ["vysvetleni.js", "temata.js", "vypocty.js", "karticky.js", "vzorce.js", "tahak.js", "kalkulacky.js"]
 };
 /* Témata MTE jsou jen výběr z možností, Procvičit by byl stejný test po jedné otázce: u nich (mají Pochopit) se skryje,
    pokud zrovna není zapnutý (přechod z Procvičit u výpočtu).

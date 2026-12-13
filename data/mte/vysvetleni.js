@@ -307,7 +307,7 @@ window.NAI_EX = [
   <div class="box"><h3>Řešený příklad (přednáška 3)</h3>
   Navrhněte rezistor R = 2,2 kΩ pastou 1 kΩ/□ pro P = 1 W, P₀ = 200 mW/mm² (substrát 0,635 mm).<br>
   A = 2200/1000 = 2,2 &nbsp;·&nbsp; S = 1/0,2 = 5 mm² &nbsp;·&nbsp; w = √(5/2,2) = <b>1,51 mm</b> &nbsp;·&nbsp; l = 2,2·1,51 = <b>3,32 mm</b>. Kontrola: l·w = 5 mm² ✔, l/w = 2,2 ✔.<br>
-  <small>Pokud se rezistor bude trimovat, navrhuje se na nižší hodnotu (cca 0,8 R), protože trimováním lze odpor jen <b>zvyšovat</b>. Viz <a href="#calc">kalkulačka</a>.</small></div>` },
+  <small>Pokud se rezistor bude trimovat, navrhuje se na nižší hodnotu (cca 0,8 R), protože trimováním lze odpor jen <b>zvyšovat</b>. Viz <a href="#kalk">kalkulačka</a>.</small></div>` },
     { t: "Teplotní koeficient odporu – TCR", h: [],
       x: R`<div class="eq"><div class="row">TCR = (R<sub>T</sub> − R<sub>T₀</sub>) / (R<sub>T₀</sub> · (T − T₀)) · 10⁶ &nbsp;[ppm/°C] &nbsp;&nbsp;&nbsp; R(T) = R₀ · [1 + TCR · (T − T₀)]<br><small>diferenciálně TCR = (1/R)·dR/dT; vztaženo k počáteční (okolní) teplotě 25 °C</small></div></div>
   <ul>
