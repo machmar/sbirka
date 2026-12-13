@@ -631,6 +631,7 @@ function renderKarty() {
     '<div class="kface kback" aria-hidden="' + !f + '"><span class="klab">Odpověď</span><div class="ktxt ahtml">' + c.b + "</div></div></div></div>" +
     '<div class="kbar"><button class="btn" type="button" data-kc="prev" aria-label="Předchozí kartička">←</button>' +
     '<button class="btn kagain" type="button" data-kc="again">↻ Znovu</button><button class="btn good" type="button" data-kc="know">✓ Umím</button>' +
+    (kProb(c.ch) ? '<button class="btn" type="button" data-kc="more" title="Otevřít výklad k této kartičce">Podrobněji →</button>' : "") +
     '<button class="btn" type="button" data-kc="next" aria-label="Další kartička">→</button></div>' +
     '<p class="kstat">Kartička ' + (st.kpos + 1) + " / " + d.length + " · umím " + kn + " z " + all.length + (ag ? " · znovu " + ag : "") + "</p>" +
     '<p class="kbd kstat">Klávesy: mezerník otočí kartičku, ← → listují.</p>';
@@ -644,6 +645,13 @@ function kAct(a) {
     st.kflip = !st.kflip; el.classList.toggle("flip", st.kflip); /* no redraw, so the card turns */
     el.querySelector(".kfront").setAttribute("aria-hidden", st.kflip); el.querySelector(".kback").setAttribute("aria-hidden", !st.kflip);
     return;
+  }
+  if (a === "more") { /* the card's problem, in Pochopit at the card's section c.s (where there's no Pochopit, the problem) */
+    var c = KARTY[d[st.kpos]], p = c && kProb(c.ch);
+    if (!p) return;
+    history.pushState(null, "", "#" + p.m.id); showProblem(PROBS.indexOf(p));
+    if (p.nai) { st.mode = "learn"; st.ns = Math.min(c.s || 0, p.nai.steps.length - 1); render(); }
+    window.scrollTo(0, 0); return;
   }
   if (a === "reset") { KARTY.forEach(function (c) { if (kIn(c)) delete st.karty[c.key]; }); kBuild(); }
   else if (a === "shuffle") { kShuffle(d); st.kpos = 0; }

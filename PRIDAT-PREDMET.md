@@ -169,9 +169,12 @@ window.TAHAK_K = { t: "Konstanty", c: [["k", "1,38·10⁻²³ J/K"], ["V<sub>T</
 
 ```js
 window.KARTY = [
-  { ch: "1", f: R`Tixotropie`, b: R`Viskozita klesá při smykovém namáhání a pak se obnoví.` }  // ch = klíč kapitoly nebo číslo příkladu, f = líc, b = rub (HTML a TeX)
+  { ch: "1", f: R`Tixotropie`, b: R`Viskozita klesá při smykovém namáhání a pak se obnoví.` },  // ch = klíč kapitoly nebo číslo příkladu, f = líc, b = rub (HTML a TeX)
+  { ch: "1.3", s: 2, f: R`VCR`, b: R`$\dfrac{R_2 - R_1}{R_1\,(V_2 - V_1)} \cdot 10^6$ [ppm/V]` }  // s = oddíl Pochopit, který Podrobněji otevře
 ];
 ```
+
+Vzorce piš v TeXu (`$...$`), ne jako text typu `(R₂ − R₁)/(R₁·ΔV)`. Je-li `ch` číslo příkladu, má kartička tlačítko **Podrobněji →**, které otevře ten příklad v Pochopit na oddílu `s` (od 0; bez `s` na prvním).
 
 Kartička se otočí kliknutím nebo mezerníkem, ← → listují. **Umím** ji vyřadí z balíčku, **Znovu** ji dá na konec. Značky se ukládají s postupem podle textu líce, takže přidání nebo přeřazení kartiček je nesmaže. V levém seznamu jsou balíčky: všechny kartičky a pak každé `ch` v pořadí, jak jsou v datech. Je-li `ch` číslo příkladu (např. `"1.3"`), balíček se jmenuje podle toho příkladu a je seskupený pod jeho kapitolou.
 
