@@ -4,7 +4,7 @@
 window.SUBJECT = {
   title: "MI · sbírka otázek",
   brand: "MI · sbírka",
-  sub: "Veterinární bakteriologie · 46 otázek",
+  sub: "Veterinární bakteriologie · 46 otázek · 203 kartiček",
   chapters: [
     ["2", "Cv. 2 · Kultivační průkaz bakterií"],
     ["3", "Cv. 3 · Mikroskopie a barvení dle Grama"],
@@ -17,5 +17,5 @@ window.SUBJECT = {
     ["11", "Cv. 11 · Anaeroby, intracelulární bakterie, mykoplazmata"],
     ["12", "Cv. 12 · Grampozitivní koky a mastitidy"]
   ],
-  files: ["vysvetleni.js", "otazky-2-5.js", "otazky-6-8.js", "otazky-10-12.js", "vazby.js", "tahak.js", "vzorce.js"]
+  files: ["vysvetleni.js", "otazky-2-5.js", "otazky-6-8.js", "otazky-10-12.js", "vazby.js", "tahak.js", "vzorce.js", "karticky.js"]
 };
