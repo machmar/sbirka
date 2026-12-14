@@ -2157,7 +2157,7 @@ function drApply() {
   var vh = window.innerHeight, ff = drFit(DR), pf = drFit(PD), off = 0, up = false, HH = 32;
   var z0 = DR.open ? ff.top - 6 : ff.top + ff.h / 2 - HH - 6, z1 = DR.open ? ff.top + ff.h + 6 : ff.top + ff.h / 2 + HH + 6;
   var c = pf.top + pf.h / 2;
-  if (c + HH > z0 && c - HH < z1) {
+  if (!NOVZ && c + HH > z0 && c - HH < z1) {
     var want = c >= (z0 + z1) / 2 ? [z1 + HH, z0 - HH] : [z0 - HH, z1 + HH], pick = null;
     want.forEach(function (v) { if (pick === null && v >= pf.top + HH && v <= pf.top + pf.h - HH) pick = v; });
     want.forEach(function (v) { if (pick === null && v >= 8 + HH && v <= vh - 8 - HH) pick = v; });
@@ -2201,6 +2201,8 @@ var fN = 0;
 $("#dbody").innerHTML = (window.VZORCE || []).map(function (g) {
   return "<h3>" + esc(g.g) + "</h3><dl>" + g.f.map(function (x) { var i = fN++; return '<dt data-f="' + i + '">' + esc(x[0]) + '</dt><dd data-f="' + i + '">' + (g.html ? x[1] : "$" + x[1] + "$") + "</dd>"; }).join("") + "</dl>"; /* html: plain HTML, not TeX */
 }).join("");
+var NOVZ = !fN; /* a subject without formulas gets no empty formula drawer */
+if (NOVZ) $("#drawer").style.display = "none";
 /* open the formula sheet at formula i and flash it (also when someone in the room points at it) */
 /* the shown formula stays highlighted until another one is shown, the same one is right-clicked again,
    the room moves to another problem, or you leave the room. i = -1 clears it. */
