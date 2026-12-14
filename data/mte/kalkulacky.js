@@ -10,9 +10,9 @@ var inp = function (id, label, val, extra) { return "<label><span>" + label + "<
 window.KALK = [
 {
   id: "rez", name: "Návrh TLV rezistoru (HIO)", note: "R, pasta, U nebo P → w × l",
-  html: '<div class="krow">' + inp("r_R", "Požadovaný odpor R [Ω]", 30000) + inp("r_Rs", "Pasta R<sub>□</sub> [Ω/□]", 10000) +
+  html: '<div class="krow">' + inp("r_R", "Požadovaný odpor R [Ω]", 30000) + inp("r_Rs", "Vrstvový odpor pasty R<sub>□</sub> [Ω/□]", 10000) +
     '<label><span>Zadáno</span><select id="r_mode"><option value="U">napětí U max [V]</option><option value="P">výkon P [W]</option></select></label>' +
-    inp("r_v", "Hodnota (U [V] / P [W])", 48) + inp("r_p0", "P₀", 60) +
+    inp("r_v", "Hodnota (U [V] / P [W])", 48) + inp("r_p0", "Měrné zatížení P₀", 60) +
     '<label><span>Jednotka P₀</span><select id="r_p0u"><option value="mw">mW/mm²</option><option value="win">W/in²</option></select></label></div>' +
     '<label class="kchk"><input type="checkbox" id="r_trim" checked> trimovat (navrhnout na 0,8·R – trimováním se odpor jen zvyšuje)</label>',
   ex: [
@@ -48,7 +48,7 @@ window.KALK = [
 {
   id: "sablona", name: "Šablona pro pájecí pastu – area ratio / aspect ratio", note: "otvor a tloušťka → uvolní se pasta?",
   html: '<div class="krow"><label><span>Tvar otvoru</span><select id="a_sh"><option value="r">obdélník L × W</option><option value="c">kruh (průměr D = W)</option></select></label>' +
-    inp("a_l", "L [mm]", 0.8) + inp("a_w", "W (nebo D) [mm]", 0.3) + inp("a_t", "Tloušťka šablony t [mm]", 0.12) + "</div>",
+    inp("a_l", "Délka otvoru L [mm]", 0.8) + inp("a_w", "Šířka otvoru W (nebo průměr D) [mm]", 0.3) + inp("a_t", "Tloušťka šablony t [mm]", 0.12) + "</div>",
   out: function (v) {
     var c = v("a_sh") === "c", L = v("a_l"), W = v("a_w"), t = v("a_t");
     var AR = c ? W / (4 * t) : (L * W) / (2 * (L + W) * t), AS = W / t;
@@ -58,7 +58,7 @@ window.KALK = [
 },
 {
   id: "tcr", name: "TCR a VCR z naměřených hodnot", note: "dva odpory → ppm/°C nebo ppm/V",
-  html: '<div class="krow">' + inp("t_r1", "R₁ [Ω]", 1000) + inp("t_r2", "R₂ [Ω]", 1015) + inp("t_x1", "T₁ (nebo U₁)", 25) + inp("t_x2", "T₂ (nebo U₂)", 125) + "</div>",
+  html: '<div class="krow">' + inp("t_r1", "Odpor R₁ [Ω]", 1000) + inp("t_r2", "Odpor R₂ [Ω]", 1015) + inp("t_x1", "Teplota T₁ (nebo napětí U₁)", 25) + inp("t_x2", "Teplota T₂ (nebo napětí U₂)", 125) + "</div>",
   out: function (v) {
     var r1 = v("t_r1"), r2 = v("t_r2"), k = (r2 - r1) / (r1 * (v("t_x2") - v("t_x1"))) * 1e6;
     return "Koeficient = (R₂ − R₁)/(R₁ · (x₂ − x₁)) · 10⁶ = <b>" + fx(k, 1) + "</b> ppm/°C (je-li x teplota) nebo ppm/V (je-li x napětí) · relativní změna " + fx((r2 - r1) / r1 * 100, 3) + " %";
@@ -66,8 +66,8 @@ window.KALK = [
 },
 {
   id: "tcrdemo", name: "Změna odporu s teplotou", note: "R₀, TCR a posuvník T → R",
-  html: '<div class="krow">' + inp("td_r", "R₀ [Ω] při T₀", 1000) + inp("td_t0", "T₀ [°C]", 25) + inp("td_tcr", "TCR [ppm/°C]", 150) +
-    '<label><span>T [°C] – posuvník</span><input type="range" id="td_t" min="-55" max="155" value="125"></label></div>' +
+  html: '<div class="krow">' + inp("td_r", "Odpor R₀ [Ω] při T₀", 1000) + inp("td_t0", "Výchozí teplota T₀ [°C]", 25) + inp("td_tcr", "Teplotní koeficient TCR [ppm/°C]", 150) +
+    '<label><span>Teplota T [°C] – posuvník</span><input type="range" id="td_t" min="-55" max="155" value="125"></label></div>' +
     "<small>Příklad z cvičení HIO: R = 1 kΩ, −40 → 80 °C: 50 ppm → 1006 Ω, 250 ppm → 1030 Ω, 1500 ppm → 1180 Ω, 6000 ppm → 1720 Ω.</small>",
   out: function (v) {
     var R0 = v("td_r"), T = v("td_t"), R = R0 * (1 + v("td_tcr") * 1e-6 * (T - v("td_t0")));
@@ -76,19 +76,19 @@ window.KALK = [
 },
 {
   id: "chladic", name: "Potřebný chladič", note: "P, teploty → max. R<sub>θSA</sub>",
-  html: '<div class="krow">' + inp("h_p", "P [W]", 20) + inp("h_ta", "T<sub>a</sub> [°C]", 40) + inp("h_tj", "T<sub>j,max</sub> [°C]", 150) + inp("h_m", "Bezpečnostní rezerva [°C]", 25) +
-    inp("h_jc", "R<sub>θJC</sub> [K/W]", 1) + inp("h_cs", "R<sub>θCS</sub> [K/W]", 0.3) + "</div>" +
+  html: '<div class="krow">' + inp("h_p", "Ztrátový výkon P [W]", 20) + inp("h_ta", "Teplota okolí T<sub>a</sub> [°C]", 40) + inp("h_tj", "Max. teplota přechodu T<sub>j,max</sub> [°C]", 150) + inp("h_m", "Bezpečnostní rezerva [°C]", 25) +
+    inp("h_jc", "Tepelný odpor přechod–pouzdro R<sub>θJC</sub> [K/W]", 1) + inp("h_cs", "Tepelný odpor pouzdro–chladič R<sub>θCS</sub> [K/W]", 0.3) + "</div>" +
     "<small>Pro výpočet T<sub>j</sub> při zadaném chladiči je níž tepelný obvod.</small>",
   out: function (v) {
     var tot = (v("h_tj") - v("h_m") - v("h_ta")) / v("h_p"), sa = tot - v("h_jc") - v("h_cs");
-    return "Povolený celkový R<sub>θJA</sub> = (T<sub>j,max</sub> − rezerva − T<sub>a</sub>)/P = <b>" + fx(tot) + " K/W</b><br>" +
-      (sa > 0 ? "➜ chladič musí mít <b>R<sub>θSA</sub> ≤ " + fx(sa) + " K/W</b>" : bad("✗ Nelze – už R<sub>θJC</sub> + R<sub>θCS</sub> je moc velké. Sniž výkon, T<sub>a</sub> nebo použij lepší pouzdro/TIM."));
+    return "Povolený celkový tepelný odpor R<sub>θJA</sub> = (T<sub>j,max</sub> − rezerva − T<sub>a</sub>)/P = <b>" + fx(tot) + " K/W</b><br>" +
+      (sa > 0 ? "➜ chladič musí mít tepelný odpor <b>R<sub>θSA</sub> ≤ " + fx(sa) + " K/W</b>" : bad("✗ Nelze – už R<sub>θJC</sub> + R<sub>θCS</sub> je moc velké. Sniž výkon, T<sub>a</sub> nebo použij lepší pouzdro/TIM."));
   }
 },
 {
   id: "tepobv", name: "Tepelný obvod", note: "P a chladič → T<sub>j</sub>, T<sub>c</sub>, P<sub>max</sub>",
-  html: '<div class="krow">' + inp("th_p", "Ztrátový výkon P [W]", 10) + inp("th_ta", "T okolí T<sub>a</sub> [°C]", 40) + inp("th_jc", "R<sub>θJC</sub> [K/W]", 1.5) +
-    inp("th_cs", "R<sub>θCS</sub> [K/W]", 0.5) + inp("th_sa", "R<sub>θSA</sub> [K/W]", 4) + inp("th_tjmax", "T<sub>j,max</sub> [°C]", 150) + "</div>",
+  html: '<div class="krow">' + inp("th_p", "Ztrátový výkon P [W]", 10) + inp("th_ta", "Teplota okolí T<sub>a</sub> [°C]", 40) + inp("th_jc", "Tepelný odpor přechod–pouzdro R<sub>θJC</sub> [K/W]", 1.5) +
+    inp("th_cs", "Tepelný odpor pouzdro–chladič R<sub>θCS</sub> [K/W]", 0.5) + inp("th_sa", "Tepelný odpor chladič–okolí R<sub>θSA</sub> [K/W]", 4) + inp("th_tjmax", "Max. teplota přechodu T<sub>j,max</sub> [°C]", 150) + "</div>",
   out: function (v) {
     var P = v("th_p"), Ta = v("th_ta"), jc = v("th_jc"), cs = v("th_cs"), tm = v("th_tjmax");
     var R = jc + cs + v("th_sa"), Tj = Ta + P * R, Tc = Tj - P * jc, Ts = Tc - P * cs;
@@ -107,7 +107,7 @@ window.KALK = [
 },
 {
   id: "ldidt", name: "Indukované napětí U = L·di/dt", note: "L, ΔI, Δt → U",
-  html: '<div class="krow">' + inp("l_l", "L [nH]", 5) + inp("l_i", "ΔI [A]", 0.5) + inp("l_t", "Δt [ns]", 1) + "</div>",
+  html: '<div class="krow">' + inp("l_l", "Indukčnost L [nH]", 5) + inp("l_i", "Změna proudu ΔI [A]", 0.5) + inp("l_t", "Doba změny Δt [ns]", 1) + "</div>",
   out: function (v) {
     var L = v("l_l"), I = v("l_i"), t = v("l_t");
     return "U = L · ΔI/Δt = " + L + " nH · " + I + " A / " + t + " ns = <b>" + fx(L * I / t, 3) + " V</b> <small>(bond drát ≈ 1 nH/mm → 3 mm drát ≈ 3 nH)</small>";
@@ -115,7 +115,7 @@ window.KALK = [
 },
 {
   id: "esd", name: "ESD výboj – HBM a MM", note: "napětí → špičkový proud, energie, třída",
-  html: '<div class="krow">' + inp("e_u", "Napětí [V]", 2000) +
+  html: '<div class="krow">' + inp("e_u", "Napětí U [V]", 2000) +
     '<label><span>Model</span><select id="e_m"><option value="hbm">HBM (100 pF, 1500 Ω)</option><option value="mm">MM (200 pF, ≈ 0 Ω)</option></select></label></div>',
   out: function (v) {
     var U = v("e_u"), C, h;
@@ -131,8 +131,8 @@ window.KALK = [
 },
 {
   id: "roztaz", name: "Tepelná roztažnost a pnutí", note: "α₁, α₂, ΔT → nesoulad v µm",
-  html: '<div class="krow">' + inp("x_l", "Délka L₀ [mm]", 20) + inp("x_a1", "α₁ [ppm/K]", 2.6) + inp("x_a2", "α₂ [ppm/K]", 16) + inp("x_dt", "ΔT [K]", 100) + "</div>" +
-    "<small>Si 2,6 · Al₂O₃ 6–7 · AlN 4,5 · Cu 17 · FR-4 14–17 ppm/K</small>",
+  html: '<div class="krow">' + inp("x_l", "Délka L₀ [mm]", 20) + inp("x_a1", "Roztažnost materiálu 1 α₁ [ppm/K]", 2.6) + inp("x_a2", "Roztažnost materiálu 2 α₂ [ppm/K]", 16) + inp("x_dt", "Změna teploty ΔT [K]", 100) + "</div>" +
+    "<small>Roztažnost α (CTE): Si 2,6 · Al₂O₃ 6–7 · AlN 4,5 · Cu 17 · FR-4 14–17 ppm/K</small>",
   out: function (v) {
     var k = v("x_l") * v("x_dt") * 1e-3, d1 = v("x_a1") * k, d2 = v("x_a2") * k; /* ppm/K · mm · K → µm */
     return "ΔL₁ = <b>" + fx(d1) + " µm</b>, ΔL₂ = <b>" + fx(d2) + " µm</b> · rozdíl (nesoulad) = <b>" + fx(Math.abs(d2 - d1)) + " µm</b> – tuto deformaci musí přenést spoj (pájka, underfill, lepidlo).";

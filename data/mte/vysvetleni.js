@@ -187,7 +187,7 @@ window.NAI_EX = [
   </div>
   <p>Hrubá síta (např. 50 ok/cm = 125 mesh) → tlustší, méně přesné vrstvy. Jemná síta (160 ok/cm ≈ 400 mesh) → rozlišení ≈ 0,1 mm a méně. Tloušťka šablony nesmí být větší než rozlišení (nejmenší rozměr vodič/mezera).</p>
   <details><summary>Tabulka polyesterových sít (z přednášky)</summary><div class="in"><div class="tbl"><table>
-    <tr><th>ok/palec / ok/cm</th><th>ok/cm²</th><th>d [µm]</th><th>tloušťka [µm]</th><th>světlost oka [µm]</th><th>A₀ [%]</th><th>teor. objem [µm³/oko]</th><th>použití</th></tr>
+    <tr><th>počet ok n [ok/palec / ok/cm]</th><th>ok/cm²</th><th>průměr vlákna d [µm]</th><th>tloušťka t [µm]</th><th>šířka oka w [µm]</th><th>světlost A₀ [%]</th><th>teor. objem [µm³/oko]</th><th>použití</th></tr>
     <tr><td>35/14</td><td>196</td><td>220</td><td>410</td><td>500</td><td>48,2</td><td>197,5</td><td rowspan="3">pájecí pasty</td></tr>
     <tr><td>60/24</td><td>576</td><td>145</td><td>265</td><td>275</td><td>42,8</td><td>113,5</td></tr>
     <tr><td>80/32</td><td>1024</td><td>100</td><td>170</td><td>200</td><td>44,5</td><td>75,5</td></tr>
@@ -213,7 +213,7 @@ window.NAI_EX = [
     <li><b>Chemicky leptané</b> – nejlevnější, šikmé hrany (zatékání pasty u jemných motivů).</li>
     <li><b>Laserem řezané</b> – lichoběžníkové stěny (snadné uvolnění pasty), dražší; elektrolytické leštění stěn; jemné motivy, waferový tisk.</li>
     <li><b>Galvanoplastické (elektroformované, Ni)</b> – nejlepší pro velmi jemné struktury; Ni do 25 µm; 5–10× levnější než laser při stejném počtu otvorů.</li>
-    <li>Pravidlo návrhu: nejmenší rozměr otvoru <b>x<sub>min</sub> ≥ 1,5·t</b> (tj. t ≤ 0,66·x<sub>min</sub>); u pájecích past <b>area ratio</b> AR = L·W / [2t(L+W)] ≥ 0,66.</li>
+    <li>Pravidlo návrhu: nejmenší rozměr otvoru <b>x<sub>min</sub> ≥ 1,5·t</b> (tj. t ≤ 0,66·x<sub>min</sub>); u pájecích past <b>area ratio</b> AR = L·W / [2t(L+W)] ≥ 0,66 (L, W – délka a šířka otvoru, t – tloušťka šablony).</li>
   </ul>` },
     { t: "Parametry procesu", h: [],
       x: R`<div class="cards">
@@ -282,7 +282,7 @@ window.NAI_EX = [
 
 {
   id: "1.3",
-  idea: R`<b>Struktura</b>: směs vodivých oxidů (RuO₂, ruteničitany) se skelnou fritou; po výpalu síť 3D vodivých kanálků ve skelné matrici. Víc oxidu → menší R<sub>□</sub>. Odpor <b>R = R<sub>□</sub> · l/w</b> (počet čtverců).`,
+  idea: R`<b>Struktura</b>: směs vodivých oxidů (RuO₂, ruteničitany) se skelnou fritou; po výpalu síť 3D vodivých kanálků ve skelné matrici. Víc oxidu → menší vrstvový odpor R<sub>□</sub>. Odpor <b>R = R<sub>□</sub> · l/w</b> (počet čtverců).`,
   steps: [
     { t: "Struktura a výpočet TLV rezistoru", h: [],
       x: R`<p>TLV rezistory jsou tvořeny <b>směsí částic oxidů kovů se skelnou fritou</b>, vypalovanou podle definovaného teplotního profilu. Roztavená frita umožní sintraci částic oxidů – vznikne mnoho prostorových vodivých kanálků vnořených do skelné matrice. <b>Více oxidu = nižší odpor vrstvy</b> a naopak.</p>
@@ -367,17 +367,17 @@ window.NAI_EX = [
     <tr><th>Parametr</th><th>Hodnota</th></tr>
     <tr><td>Tolerance hodnoty po výpalu</td><td>± 10–20 %</td></tr>
     <tr><td>Tolerance po trimování laserem</td><td>± 0,01–1 %</td></tr>
-    <tr><td>TCR (−55 až 125 °C), 1–100 kΩ/□</td><td>± 100–150 ppm/°C</td></tr>
-    <tr><td>TCR, 100 kΩ/□ – 10 MΩ/□</td><td>± 150–750 ppm/°C</td></tr>
+    <tr><td>Teplotní koeficient odporu TCR (−55 až 125 °C), 1–100 kΩ/□</td><td>± 100–150 ppm/°C</td></tr>
+    <tr><td>Teplotní koeficient odporu TCR, 100 kΩ/□ – 10 MΩ/□</td><td>± 150–750 ppm/°C</td></tr>
     <tr><td>Stabilita po 1000 h / 150 °C bez zátěže</td><td>± 0,3 %</td></tr>
     <tr><td>Stabilita po 1000 h / 150 °C, 25 W/in²</td><td>± 0,25–0,3 %</td></tr>
     <tr><td>Krátkodobé přetížení (2,5 × max V)</td><td>&lt; 0,5 %</td></tr>
-    <tr><td>VCR</td><td>≈ −20 ppm/(V·in)</td></tr>
+    <tr><td>Napěťový koeficient odporu VCR</td><td>≈ −20 ppm/(V·in)</td></tr>
     <tr><td>Šum (100 kΩ/□)</td><td>−30 až −20 dB</td></tr>
-    <tr><td>Výkonová zatížitelnost</td><td>40–50 W/in²</td></tr>
+    <tr><td>Výkonová zatížitelnost P₀</td><td>40–50 W/in²</td></tr>
   </table></div>` },
     { t: "Osnova odpovědi u státnic", h: [],
-      x: R`<ol><li><b>Struktura</b>: směs vodivých oxidů (RuO₂, ruteničitany) se skelnou fritou; po výpalu síť 3D vodivých kanálků ve skelné matrici. Víc oxidu → menší R<sub>□</sub>. Odpor <b>R = R<sub>□</sub> · l/w</b> (počet čtverců).</li><li>Vlastnosti dělíme na <b>základní</b> (TCR, VCR, šum, odolnost vůči vysokému napětí) a <b>časově závislé</b> (teplotní stabilita/drift, vlhkostní stabilita, výkonová stabilita).</li><li><b>TCR</b> = relativní změna odporu na 1 °C: TCR = (R−R₀)/(R₀(T−T₀))·10⁶ [ppm/°C]; je nelineární → udává se <b>HTCR</b> (25 → 125 °C) a <b>CTCR</b> (25 → −55 °C); typicky ±100–150 ppm/°C. Kovy + (kladný), polovodiče − (záporný); TLV pasty vyvažují obojí k nule. Důležitý <b>souběh TCR</b> (tracking) – stejná pasta, délka, tloušťka.</li><li><b>VCR</b> = změna odporu s napětím (el. polem): VCR = (R₂−R₁)/(R₁(V₂−V₁)) [ppm/V]; u TLV <b>vždy záporný</b> (polovodivá složka, tunelování přes sklo); roste s R<sub>□</sub>, klesá s délkou rezistoru (E = U/l).</li><li><b>TCR × teplotní stabilita</b>: TCR je <b>vratná</b> okamžitá závislost R na teplotě (po návratu na T₀ se R vrátí). Teplotní stabilita je <b>nevratná</b> dlouhodobá změna (drift, stárnutí) po zatížení teplotou – např. ΔR po 1000 h při 150 °C (&lt; 0,3 %).</li><li><b>Výkonová zatížitelnost</b>: max. ztrátový výkon na plochu <b>P₀</b> [W/mm², W/in²] (typ. 40–50 W/in² ≈ 0,06–0,08 W/mm²); plocha <b>S = P/P₀</b>; závisí na substrátu, tloušťce, chlazení. Vlastní příkon → lokální hot-spoty (horší než vnější ohřev); nízkoohmové pasty stabilnější. Trimovací řez zúží dráhu → hot-spot.</li><li>Další: šum (tepelný + proudový, větší u vysokých R<sub>□</sub>, malých a tenkých rezistorů), vlhkostní test 85 °C / 85 % RH, tolerance po výpalu ±10–20 % → laserové trimování až ±0,01–1 %.</li></ol>` }
+      x: R`<ol><li><b>Struktura</b>: směs vodivých oxidů (RuO₂, ruteničitany) se skelnou fritou; po výpalu síť 3D vodivých kanálků ve skelné matrici. Víc oxidu → menší vrstvový odpor R<sub>□</sub>. Odpor <b>R = R<sub>□</sub> · l/w</b> (počet čtverců).</li><li>Vlastnosti dělíme na <b>základní</b> (TCR, VCR, šum, odolnost vůči vysokému napětí) a <b>časově závislé</b> (teplotní stabilita/drift, vlhkostní stabilita, výkonová stabilita).</li><li><b>TCR</b> = relativní změna odporu na 1 °C: TCR = (R−R₀)/(R₀(T−T₀))·10⁶ [ppm/°C]; je nelineární → udává se <b>HTCR</b> (25 → 125 °C) a <b>CTCR</b> (25 → −55 °C); typicky ±100–150 ppm/°C. Kovy + (kladný), polovodiče − (záporný); TLV pasty vyvažují obojí k nule. Důležitý <b>souběh TCR</b> (tracking) – stejná pasta, délka, tloušťka.</li><li><b>VCR</b> = změna odporu s napětím (el. polem): VCR = (R₂−R₁)/(R₁(V₂−V₁)) [ppm/V]; u TLV <b>vždy záporný</b> (polovodivá složka, tunelování přes sklo); roste s R<sub>□</sub>, klesá s délkou rezistoru (E = U/l).</li><li><b>TCR × teplotní stabilita</b>: TCR je <b>vratná</b> okamžitá závislost R na teplotě (po návratu na T₀ se R vrátí). Teplotní stabilita je <b>nevratná</b> dlouhodobá změna (drift, stárnutí) po zatížení teplotou – např. ΔR po 1000 h při 150 °C (&lt; 0,3 %).</li><li><b>Výkonová zatížitelnost</b>: max. ztrátový výkon na plochu <b>P₀</b> [W/mm², W/in²] (typ. 40–50 W/in² ≈ 0,06–0,08 W/mm²); plocha <b>S = P/P₀</b>; závisí na substrátu, tloušťce, chlazení. Vlastní příkon → lokální hot-spoty (horší než vnější ohřev); nízkoohmové pasty stabilnější. Trimovací řez zúží dráhu → hot-spot.</li><li>Další: šum (tepelný + proudový, větší u vysokých R<sub>□</sub>, malých a tenkých rezistorů), vlhkostní test 85 °C / 85 % RH, tolerance po výpalu ±10–20 % → laserové trimování až ±0,01–1 %.</li></ol>` }
   ]
 },
 
@@ -389,7 +389,7 @@ window.NAI_EX = [
       x: R`<ul>
     <li>nosič pasivních, aktivních a konstrukčních prvků; propojení součástek do systému;</li>
     <li>izolace mezi prvky a cestami; <b>odvod tepla</b>; mechanická kompaktnost;</li>
-    <li>plnění elektrických požadavků (stínění, stabilita, ε<sub>r</sub>, tg δ); chemická odolnost; může tvořit i aktivní část obvodu.</li>
+    <li>plnění elektrických požadavků (stínění, stabilita, permitivita ε<sub>r</sub>, ztrátový činitel tg δ); chemická odolnost; může tvořit i aktivní část obvodu.</li>
   </ul>
   <p>Materiály substrátů: <b>polovodičové</b> (Si, GaAs), <b>organické</b> (epoxidové, fenolické, polyimidové), <b>anorganické</b> (keramika Al₂O₃, AlN, skla). Na tlusté vrstvy lze tisknout i na sklo, kovy (s izolací), fólie, textil.</p>` },
     { t: "Tape casting – proces", h: [],
@@ -430,31 +430,31 @@ window.NAI_EX = [
     { t: "Typy keramických substrátů a parametry", h: [],
       x: R`<div class="tbl"><table>
     <tr><th>Parametr</th><th>96 % Al₂O₃</th><th>99,5 % Al₂O₃</th><th>99 % BeO</th><th>AlN</th></tr>
-    <tr><td>Tepelná vodivost [W/(m·K)]</td><td>~24–35</td><td>~37</td><td><b>250</b></td><td><b>170</b></td></tr>
-    <tr><td>CTE [ppm/K]</td><td>6,4–7</td><td>6,6</td><td>5</td><td><b>4,5</b> (≈ Si 2,6–3)</td></tr>
-    <tr><td>Elektrická pevnost [kV/mm]</td><td>8</td><td>9</td><td>14</td><td>12</td></tr>
-    <tr><td>Měrný odpor [Ω·mm]</td><td>7·10¹³</td><td>7·10¹³</td><td>10¹⁴</td><td>&gt; 10¹³</td></tr>
-    <tr><td>tg δ (100 MHz) [%]</td><td>0,55</td><td>0,08</td><td>0,04</td><td>(0,4)</td></tr>
-    <tr><td>ε<sub>r</sub></td><td>9</td><td>10</td><td>6,6</td><td>9–10</td></tr>
+    <tr><td>λ (Tepelná vodivost) [W/(m·K)]</td><td>~24–35</td><td>~37</td><td><b>250</b></td><td><b>170</b></td></tr>
+    <tr><td>α (Teplotní roztažnost, CTE) [ppm/K]</td><td>6,4–7</td><td>6,6</td><td>5</td><td><b>4,5</b> (≈ Si 2,6–3)</td></tr>
+    <tr><td>E<sub>p</sub> (Elektrická pevnost) [kV/mm]</td><td>8</td><td>9</td><td>14</td><td>12</td></tr>
+    <tr><td>ρ (Měrný odpor) [Ω·mm]</td><td>7·10¹³</td><td>7·10¹³</td><td>10¹⁴</td><td>&gt; 10¹³</td></tr>
+    <tr><td>tg δ (Ztrátový činitel, 100 MHz) [%]</td><td>0,55</td><td>0,08</td><td>0,04</td><td>(0,4)</td></tr>
+    <tr><td>ε<sub>r</sub> (Relativní permitivita)</td><td>9</td><td>10</td><td>6,6</td><td>9–10</td></tr>
     <tr><td>Použití</td><td><b>tlusté vrstvy, HIO</b> (standard 50,8×50,8×0,635 mm)</td><td><b>tenké vrstvy</b> (leštěný, hladký)</td><td>výkon; <b>toxický prach</b> – omezeně</td><td>výkonová elektronika, LED, IGBT</td></tr>
   </table></div>
   <ul>
     <li>Tloušťky 0,25–2,5 mm (typicky 0,38; 0,635; 1,0 mm), standardní velikosti 50,8 × 50,8 mm, 108 × 108 mm (Elceram, CeramTec, Kyocera, CoorsTek…).</li>
-    <li>Požadavky: konstantní ε<sub>r</sub> v kmitočtu i teplotě, nízký tg δ, minimální drsnost, rovinnost, tepelná vodivost, CTE blízké Si a materiálům vrstev.</li>
+    <li>Požadavky: konstantní permitivita ε<sub>r</sub> v kmitočtu i teplotě, nízký ztrátový činitel tg δ, minimální drsnost, rovinnost, tepelná vodivost λ, teplotní roztažnost α (CTE) blízká Si a materiálům vrstev.</li>
     <li>Povrch keramiky je mikroskopicky drsný (zrna po sintraci) → kapilární smáčení, fyzikální vazba skla.</li>
   </ul>
   <h3>Pro srovnání – organické substráty</h3>
   <div class="tbl"><table>
     <tr><th>Parametr</th><th>FR-2</th><th>FR-4</th><th>GI (polyimid)</th><th>GT (PTFE)</th></tr>
-    <tr><td>ε<sub>r</sub> (1 MHz)</td><td>4,5</td><td>4,9</td><td>4,5</td><td>2,1</td></tr>
-    <tr><td>λ [W/(m·K)]</td><td>0,24</td><td>0,25</td><td>0,35</td><td>0,4</td></tr>
-    <tr><td>CTE [ppm/K]</td><td>11</td><td>11 (x,y ~16)</td><td>11–14</td><td>13</td></tr>
-    <tr><td>T<sub>g</sub> [°C]</td><td>80</td><td>120–140</td><td>220–300</td><td>–</td></tr>
+    <tr><td>ε<sub>r</sub> (Relativní permitivita, 1 MHz)</td><td>4,5</td><td>4,9</td><td>4,5</td><td>2,1</td></tr>
+    <tr><td>λ (Tepelná vodivost) [W/(m·K)]</td><td>0,24</td><td>0,25</td><td>0,35</td><td>0,4</td></tr>
+    <tr><td>α (Teplotní roztažnost, CTE) [ppm/K]</td><td>11</td><td>11 (x,y ~16)</td><td>11–14</td><td>13</td></tr>
+    <tr><td>T<sub>g</sub> (Teplota skelného přechodu) [°C]</td><td>80</td><td>120–140</td><td>220–300</td><td>–</td></tr>
     <tr><td>Materiál</td><td>papír/fenol</td><td>skelná tkanina/epoxid</td><td>skelná tkanina/polyimid</td><td>skelná tkanina/teflon (VF)</td></tr>
   </table></div>
   <p>Ohebné substráty: <b>polyimid (Kapton)</b> – do 450 °C krátkodobě (trvale ~135 °C), 25–75 µm, dražší; <b>polyester (Mylar)</b> – levný, jen do ~85 °C (nelze pájet přetavením), 75–125 µm.</p>` },
     { t: "Osnova odpovědi u státnic", h: [],
-      x: R`<ol><li>Substrát = nosič vrstev a součástek, propojení, izolace, odvod tepla, mechanická kompaktnost, chemická odolnost. Keramika pro vysokou spolehlivost, teploty, VF, výkon (medicína, letectví, automotive, mikrovlny).</li><li><b>Tape casting</b> (lití fólií, metoda „doctor blade“) – kontinuální výroba tenkých keramických pásek (desítky µm až ~1 mm).</li><li><b>Příprava suspenze (slurry)</b>: keramický prášek (Al₂O₃ + slinovací přísady/sklo) + rozpouštědlo + disperzant + pojivo (PVB) + plastifikátor → mletí v kulovém mlýnu → odvzdušnění (vakuum), filtrace.</li><li><b>Lití</b>: suspenze z rezervoáru teče pod <b>stěrkou (doctor blade)</b> na pohyblivou nosnou fólii (PET/Mylar, ocelový pás); tloušťku určuje výška štěrbiny, rychlost pásu, viskozita, výška hladiny.</li><li><b>Sušení</b> (protiproud vzduchu, odpaření rozpouštědla) → <b>„green tape“</b> – pružná, opracovatelná.</li><li><b>Dále</b>: řezání/vysekávání, (vrtání prokovů, tisk, laminace u vícevrstvých), <b>vyhoření pojiva</b>, <b>slinování</b> (Al₂O₃ ~1500–1600 °C, smrštění ~15–20 %; LTCC ~850 °C), rýhování laserem, broušení/leštění (tenké vrstvy).</li><li><b>Aplikace</b>: substráty pro TLV/TNV a HIO, LTCC/HTCC multilayer, MLCC kondenzátory, piezoelektrika, palivové články (SOFC), senzory, pouzdra.</li><li><b>Typy</b>: 96 % Al₂O₃ (TLV, λ ≈ 24–35 W/m·K, CTE 6,4–7 ppm/K, ε<sub>r</sub> 9), 99,5–99,6 % Al₂O₃ (tenké vrstvy, hladké), AlN (λ 170, CTE 4,5 ≈ Si, výkon), BeO (λ 250, toxický), LTCC (sklokeramika, ε<sub>r</sub> 5–8, Ag/Au, VF). Srovnání s organickými (FR-4).</li></ol>` }
+      x: R`<ol><li>Substrát = nosič vrstev a součástek, propojení, izolace, odvod tepla, mechanická kompaktnost, chemická odolnost. Keramika pro vysokou spolehlivost, teploty, VF, výkon (medicína, letectví, automotive, mikrovlny).</li><li><b>Tape casting</b> (lití fólií, metoda „doctor blade“) – kontinuální výroba tenkých keramických pásek (desítky µm až ~1 mm).</li><li><b>Příprava suspenze (slurry)</b>: keramický prášek (Al₂O₃ + slinovací přísady/sklo) + rozpouštědlo + disperzant + pojivo (PVB) + plastifikátor → mletí v kulovém mlýnu → odvzdušnění (vakuum), filtrace.</li><li><b>Lití</b>: suspenze z rezervoáru teče pod <b>stěrkou (doctor blade)</b> na pohyblivou nosnou fólii (PET/Mylar, ocelový pás); tloušťku určuje výška štěrbiny, rychlost pásu, viskozita, výška hladiny.</li><li><b>Sušení</b> (protiproud vzduchu, odpaření rozpouštědla) → <b>„green tape“</b> – pružná, opracovatelná.</li><li><b>Dále</b>: řezání/vysekávání, (vrtání prokovů, tisk, laminace u vícevrstvých), <b>vyhoření pojiva</b>, <b>slinování</b> (Al₂O₃ ~1500–1600 °C, smrštění ~15–20 %; LTCC ~850 °C), rýhování laserem, broušení/leštění (tenké vrstvy).</li><li><b>Aplikace</b>: substráty pro TLV/TNV a HIO, LTCC/HTCC multilayer, MLCC kondenzátory, piezoelektrika, palivové články (SOFC), senzory, pouzdra.</li><li><b>Typy</b>: 96 % Al₂O₃ (TLV, tepelná vodivost λ ≈ 24–35 W/m·K, roztažnost α (CTE) 6,4–7 ppm/K, permitivita ε<sub>r</sub> 9), 99,5–99,6 % Al₂O₃ (tenké vrstvy, hladké), AlN (λ 170, CTE 4,5 ≈ Si, výkon), BeO (λ 250, toxický), LTCC (sklokeramika, ε<sub>r</sub> 5–8, Ag/Au, VF). Srovnání s organickými (FR-4).</li></ol>` }
   ]
 },
 
@@ -472,14 +472,14 @@ window.NAI_EX = [
     <tr><td>Multilayer</td><td>obtížné – polyimid (MCM-D)</td><td>velmi levné a snadné (dielektrikum, LTCC)</td></tr>
     <tr><td>Odporové materiály</td><td>NiCr, TaN, (Cr–SiO cermet); 100–300 Ω/□</td><td>RuO₂, ruteničitany; 1 Ω/□ až 20 MΩ/□</td></tr>
     <tr><td>Odolnost rezistorů</td><td>citlivé na chemickou korozi (nutná pasivace)</td><td>pro nepříznivé podmínky a vysoké teploty</td></tr>
-    <tr><td>TCR</td><td>do ±50 ppm/°C (běžně ±25, přesné ±5)</td><td>±50 až ±300 ppm/°C</td></tr>
+    <tr><td>Teplotní koeficient odporu TCR</td><td>do ±50 ppm/°C (běžně ±25, přesné ±5)</td><td>±50 až ±300 ppm/°C</td></tr>
     <tr><td>Teplotní stabilita, šum</td><td>vynikající stabilita, nízký šum</td><td>horší (sklo, rozhraní částic)</td></tr>
     <tr><td>Rozlišení čára/mezera</td><td>~25,4 µm (2,54 µm iontové leptání)</td><td>~120–300 µm (běžně), ~50–100 µm jemné</td></tr>
     <tr><td>Pořizovací náklady</td><td>&gt; 2 mil. \$ (vakuová technika, čisté prostory)</td><td>&lt; 0,5 mil. \$</td></tr>
     <tr><td>VF vlastnosti</td><td>lepší rozlišení a hladké vodiče → vhodné pro RF/mikrovlny</td><td>rozlišení a drsnost méně vhodné pro RF</td></tr>
     <tr><td>Kontaktovatelnost</td><td>lepší (čisté Au)</td><td>závislá na nečistotách pasty (sklo)</td></tr>
     <tr><td>Vodiče</td><td>homogenní</td><td>heterogenní</td></tr>
-    <tr><td>Substrát</td><td>99,5–99,6 % Al₂O₃ leštěná (Ra &lt; 0,1 µm), sklo, Si, safír</td><td>96 % Al₂O₃, AlN, LTCC, ocel s izolací</td></tr>
+    <tr><td>Substrát</td><td>99,5–99,6 % Al₂O₃ leštěná (drsnost Ra &lt; 0,1 µm), sklo, Si, safír</td><td>96 % Al₂O₃, AlN, LTCC, ocel s izolací</td></tr>
     <tr><td>Dostavování R</td><td>laserem (přesnost až 0,01 %)</td><td>laserem nebo abrazivně (0,1–1 %)</td></tr>
   </table></div>` },
     { t: "Tenkovrstvý obvod – skladba", h: [],
@@ -758,10 +758,10 @@ window.NAI_EX = [
   <div class="tbl"><table>
     <tr><th>Metoda</th><th>Přenos tepla</th><th>Výhody</th><th>Nevýhody</th><th>Použití</th></tr>
     <tr><td><b>Infračervené (IR)</b></td><td>záření (krátkovlnné NIR lampy, středovlnné panelové zářiče)</td><td>jednoduché, levné, rychlý ohřev, bezkontaktní, nízká spotřeba</td><td>absorpce závisí na <b>barvě, materiálu a povrchu</b> → nerovnoměrný ohřev, velké ΔT; <b>stínění</b> vysokými součástkami (BGA pod pouzdrem chladnější); přehřátí tmavých plastových pouzder</td><td>jednodušší desky, sušení, kombinace s konvekcí; opravárenské IR stanice</td></tr>
-    <tr><td><b>Konvekce</b> (nucené proudění vzduch / N₂)</td><td>proudění – α závisí na rychlosti a turbulenci plynu</td><td><b>rovnoměrný ohřev</b> nezávislý na barvě, malé ΔT, dobře řiditelné zóny; N₂ → menší oxidace, lepší smáčení (bezolovnaté); vysoká průchodnost</td><td>vyšší spotřeba energie a N₂, hlučnost; odfouknutí/posun malých součástek (0201); pomalejší ohřev masivních součástek</td><td><b>standard sériové výroby SMT</b></td></tr>
+    <tr><td><b>Konvekce</b> (nucené proudění vzduch / N₂)</td><td>proudění – součinitel přestupu tepla α závisí na rychlosti a turbulenci plynu</td><td><b>rovnoměrný ohřev</b> nezávislý na barvě, malé ΔT, dobře řiditelné zóny; N₂ → menší oxidace, lepší smáčení (bezolovnaté); vysoká průchodnost</td><td>vyšší spotřeba energie a N₂, hlučnost; odfouknutí/posun malých součástek (0201); pomalejší ohřev masivních součástek</td><td><b>standard sériové výroby SMT</b></td></tr>
     <tr><td><b>IR + konvekce</b></td><td>kombinace</td><td>rychlost IR + rovnoměrnost konvekce</td><td>složitější pec</td><td>výroba</td></tr>
     <tr><td><b>Kondenzace v parách</b> (vapour phase, Galden PFPE)</td><td>kondenzace páry na chladnějším povrchu – uvolní <b>latentní teplo</b>; velmi vysoký přestup tepla</td><td>max. teplota = <b>bod varu</b> kapaliny (230 °C / 240 °C) → <b>nelze přehřát</b>; velmi rovnoměrné (ΔT ~ 1–2 °C) i u masivních a složitých desek; <b>inertní</b> prostředí bez O₂; nezávislé na barvě a geometrii</td><td>drahá kapalina (ztráty), nižší průchodnost (dávkové), původně příliš rychlý ohřev → tombstoning, voidy (řeší soft VP a vakuum); obtížnější řízení profilu</td><td>náročné desky (vojenství, letectví), velké BGA, prototypy, malé série</td></tr>
-    <tr><td><b>Kondukce</b> (vyhřívaná deska / pás)</td><td>vedení ze spodní strany substrátu</td><td>jednoduché, levné, dobře vidět proces, rychlé pro tenké dobře vodivé substráty</td><td>jen <b>jednostranné ploché</b> substráty; DPS (FR-4 λ ≈ 0,3) vede teplo špatně; nerovnoměrnost při nerovném substrátu</td><td><b>HIO na keramice</b>, laboratoř (hot-plate), reballing</td></tr>
+    <tr><td><b>Kondukce</b> (vyhřívaná deska / pás)</td><td>vedení ze spodní strany substrátu</td><td>jednoduché, levné, dobře vidět proces, rychlé pro tenké dobře vodivé substráty</td><td>jen <b>jednostranné ploché</b> substráty; DPS (FR-4, tepelná vodivost λ ≈ 0,3 W/(m·K)) vede teplo špatně; nerovnoměrnost při nerovném substrátu</td><td><b>HIO na keramice</b>, laboratoř (hot-plate), reballing</td></tr>
     <tr><td><b>Laser, horký pás (thermode), indukce, horký vzduch</b></td><td>lokální záření / vedení / indukce</td><td>selektivní, malé tepelné zatížení okolí</td><td>sekvenční (pomalé), drahé</td><td>flex, TAB OLB, konektory, opravy</td></tr>
   </table></div>` },
     { t: "Pohled oprav (rework)", h: [],
@@ -930,8 +930,8 @@ window.NAI_EX = [
     { t: "Způsoby šíření tepla", h: [],
       x: R`<div class="cards">
     <div class="card"><h4>🔥 Vedení (kondukce)</h4><p>přenos kmitů mřížky a volných elektronů v pevných látkách bez přenosu hmoty.</p><div class="eq"><div class="row">Φ = λ · S · ΔT / d</div></div><p><small>čip → pájka/lepidlo → leadframe/substrát → DPS → chladič</small></p></div>
-    <div class="card"><h4>🌬 Proudění (konvekce)</h4><p>přenos tekutinou (plyn, kapalina) – přirozená (vztlak) nebo nucená (ventilátor, čerpadlo).</p><div class="eq"><div class="row">Φ = α · S · (T<sub>s</sub> − T<sub>∞</sub>)</div></div><p><small>α ≈ 5–25 W/m²K (přirozená, vzduch), 25–250 (nucená), 10²–10⁴ (kapaliny)</small></p></div>
-    <div class="card"><h4>☀ Záření (radiace)</h4><p>elektromagnetické (IR) záření, nepotřebuje médium; význam roste s T⁴ a emisivitou (černěné chladiče).</p><div class="eq"><div class="row">Φ = ε · σ · S · (T₁⁴ − T₂⁴)</div></div><p><small>σ = 5,67·10⁻⁸ W/(m²·K⁴)</small></p></div>
+    <div class="card"><h4>🌬 Proudění (konvekce)</h4><p>přenos tekutinou (plyn, kapalina) – přirozená (vztlak) nebo nucená (ventilátor, čerpadlo).</p><div class="eq"><div class="row">Φ = α · S · (T<sub>s</sub> − T<sub>∞</sub>)</div></div><p><small>součinitel přestupu tepla α ≈ 5–25 W/m²K (přirozená, vzduch), 25–250 (nucená), 10²–10⁴ (kapaliny)</small></p></div>
+    <div class="card"><h4>☀ Záření (radiace)</h4><p>elektromagnetické (IR) záření, nepotřebuje médium; význam roste s T⁴ a emisivitou (černěné chladiče).</p><div class="eq"><div class="row">Φ = ε · σ · S · (T₁⁴ − T₂⁴)</div></div><p><small>ε – emisivita, σ – Stefanova-Boltzmannova konstanta = 5,67·10⁻⁸ W/(m²·K⁴)</small></p></div>
   </div>` },
     { t: "Analogie elektrický × tepelný obvod", h: [],
       x: R`<div class="tbl"><table>
@@ -976,9 +976,9 @@ window.NAI_EX = [
   </figure>
   <div class="eq"><div class="row">T<sub>j</sub> = T<sub>a</sub> + P · (R<sub>θJC</sub> + R<sub>θCS</sub> + R<sub>θSA</sub>) = T<sub>a</sub> + P · R<sub>θJA</sub><br><small>J – junction (přechod), C – case (pouzdro), S – sink (chladič), A – ambient (okolí)</small></div></div>
   <ul>
-    <li><b>R<sub>θJC</sub></b> – vnitřní, dán konstrukcí pouzdra (čip, die attach, leadframe/substrát) – katalog.</li>
-    <li><b>R<sub>θCS</sub></b> – kontaktní odpor rozhraní pouzdro–chladič; snižuje se <b>teplovodivou pastou / podložkou (TIM)</b>, izolační podložky (slída, Al₂O₃, silikon) ho zvyšují.</li>
-    <li><b>R<sub>θSA</sub></b> – chladič: plocha, žebrování, černění (záření), proudění vzduchu.</li>
+    <li><b>R<sub>θJC</sub></b> (tepelný odpor přechod–pouzdro) – vnitřní, dán konstrukcí pouzdra (čip, die attach, leadframe/substrát) – katalog.</li>
+    <li><b>R<sub>θCS</sub></b> (tepelný odpor pouzdro–chladič) – kontaktní odpor rozhraní pouzdro–chladič; snižuje se <b>teplovodivou pastou / podložkou (TIM)</b>, izolační podložky (slída, Al₂O₃, silikon) ho zvyšují.</li>
+    <li><b>R<sub>θSA</sub></b> (tepelný odpor chladič–okolí) – chladič: plocha, žebrování, černění (záření), proudění vzduchu.</li>
     <li>Bez chladiče: T<sub>j</sub> = T<sub>a</sub> + P·R<sub>θJA</sub> (R<sub>θJA</sub> zahrnuje i DPS – měď, prokovy, vrstvy, proudění; JEDEC desky 1s vs. 2s2p dávají různé hodnoty).</li>
     <li>Návrhová otázka: jaký <b>maximální R<sub>θSA</sub></b> potřebuji? R<sub>θSA</sub> ≤ (T<sub>j,max</sub> − T<sub>a</sub>)/P − R<sub>θJC</sub> − R<sub>θCS</sub>.</li>
   </ul>` },
@@ -986,7 +986,7 @@ window.NAI_EX = [
       x: R`<div class="eq"><div class="row">ΔL = α · L₀ · ΔT &nbsp;&nbsp;·&nbsp;&nbsp; ΔV ≈ 3α · V₀ · ΔT<br><small>α – lineární součinitel [ppm/K = 10⁻⁶/K]; objemový ≈ 3× lineární</small></div></div>
   <p>Se zvýšením vnitřní energie roste amplituda kmitů částic a jejich střední vzdálenost → těleso expanduje. Kompatibilita CTE spojovaných materiálů je pro pouzdření zásadní.</p>
   <div class="tbl"><table>
-    <tr><th>Materiál</th><th>CTE [ppm/K]</th><th>λ [W/(m·K)]</th><th>Role</th></tr>
+    <tr><th>Materiál</th><th>α (CTE) [ppm/K]</th><th>λ (Tepelná vodivost) [W/(m·K)]</th><th>Role</th></tr>
     <tr><td>Křemík (Si)</td><td>2,5–3</td><td>149</td><td>čip</td></tr>
     <tr><td>GaAs</td><td>5,8</td><td>~50</td><td>čip</td></tr>
     <tr><td>Al₂O₃ (96 %)</td><td>6,4–6,9</td><td>18–35</td><td>keramický substrát</td></tr>
@@ -1003,12 +1003,12 @@ window.NAI_EX = [
   </table></div>` },
     { t: "Prostředky odvodu tepla", h: [],
       x: R`<ul>
-    <li><b>Na úrovni pouzdra</b>: die attach s vysokou λ (AuSn, Ag-sintr), Cu leadframe, termální ploška (QFN), heat-spreader, termální kuličky BGA, flip-chip s chladičem na zadní straně čipu.</li>
+    <li><b>Na úrovni pouzdra</b>: die attach s vysokou tepelnou vodivostí λ (AuSn, Ag-sintr), Cu leadframe, termální ploška (QFN), heat-spreader, termální kuličky BGA, flip-chip s chladičem na zadní straně čipu.</li>
     <li><b>Na úrovni substrátu</b>: AlN, BeO, DBC (Direct Bonded Copper), TPC (tlustá tištěná Cu), IMS (kovové jádro), tepelné prokovy, měděné plochy, LTCC s tepelnými prokovy.</li>
     <li><b>Na úrovni systému</b>: chladiče (Al, Cu), ventilátory, kapalinové chlazení, <b>heat-pipe</b> (výparník: kapalina → pára, transport k chladiči; kondenzátor: pára → kapalina, návrat kapilárním knotem), vapor chamber, Peltierovy články, TIM (pasty, podložky, fázové změny).</li>
   </ul>` },
     { t: "Osnova odpovědi u státnic", h: [],
-      x: R`<ol><li><b>Význam</b>: odvod tepla je jeden z cílů pouzdření; teplota čipu (T<sub>j</sub>) určuje funkci, parametry a <b>životnost</b> (rychlost degradace roste exponenciálně – Arrhenius, „+10 °C ≈ poloviční životnost“); rostoucí hustota výkonu (3D, chiplety); rozdílná <b>CTE</b> materiálů → mechanické namáhání, únava pájek, delaminace, warpage.</li><li><b>Šíření tepla</b>: <b>vedením</b> (kondukce, Fourier: Φ = λSΔT/d – v pevných látkách, čip → pouzdro → DPS), <b>prouděním</b> (konvekce, Newton: Φ = αSΔT – přirozená/nucená, vzduch/kapalina), <b>zářením</b> (radiace, Stefan-Boltzmann: Φ = εσS(T₁⁴−T₂⁴)). Příčinou je pohyb částic – předávání kinetické energie, dokud se teploty nevyrovnají.</li><li><b>Analogie</b>: ΔT ↔ U, Φ (P) ↔ I, R<sub>θ</sub> [K/W] ↔ R [Ω], tepelná kapacita C<sub>θ</sub> [J/K] ↔ C [F], λ ↔ σ (vodivost); „tepelný Ohmův zákon“ ΔT = R<sub>θ</sub>·Φ; sériové a paralelní řazení stejně jako u rezistorů; R<sub>θ</sub> = d/(λ·S).</li><li><b>Náhradní obvod tranzistoru s chladičem</b>: zdroj tepla P (proudový zdroj) v přechodu → R<sub>θJC</sub> (přechod–pouzdro) → R<sub>θCS</sub> (pouzdro–chladič, teplovodivá pasta/podložka) → R<sub>θSA</sub> (chladič–okolí) → T<sub>a</sub>; <b>T<sub>j</sub> = T<sub>a</sub> + P·(R<sub>θJC</sub>+R<sub>θCS</sub>+R<sub>θSA</sub>)</b>. Dynamicky přidat C<sub>θ</sub> (Cauerův/Fosterův RC článek) → přechodová tepelná impedance Z<sub>θ</sub>(t).</li><li><b>Prostředky</b>: materiály s vysokou λ (Cu, AlN, BeO, diamant, grafit), termální plošky a prokovy (QFN), DBC/TPC, chladiče, ventilátory, kapalinové chlazení, <b>heat-pipes a vapor chambers</b> (výparník–kondenzátor), TIM materiály, termoelektrické články; přizpůsobení CTE (underfill, AlN pro Si).</li><li><b>R<sub>θJA</sub></b> pouzdra závisí na DPS (1s vs. 2s2p testovací deska, měď, prokovy, proudění) → porovnávat jen za stejných podmínek.</li></ol>` }
+      x: R`<ol><li><b>Význam</b>: odvod tepla je jeden z cílů pouzdření; teplota čipu (T<sub>j</sub>) určuje funkci, parametry a <b>životnost</b> (rychlost degradace roste exponenciálně – Arrhenius, „+10 °C ≈ poloviční životnost“); rostoucí hustota výkonu (3D, chiplety); rozdílná <b>CTE</b> materiálů → mechanické namáhání, únava pájek, delaminace, warpage.</li><li><b>Šíření tepla</b>: <b>vedením</b> (kondukce, Fourier: Φ = λSΔT/d – v pevných látkách, čip → pouzdro → DPS), <b>prouděním</b> (konvekce, Newton: Φ = αSΔT – přirozená/nucená, vzduch/kapalina), <b>zářením</b> (radiace, Stefan-Boltzmann: Φ = εσS(T₁⁴−T₂⁴)). Příčinou je pohyb částic – předávání kinetické energie, dokud se teploty nevyrovnají.</li><li><b>Analogie</b>: ΔT ↔ U, Φ (P) ↔ I, R<sub>θ</sub> [K/W] ↔ R [Ω], tepelná kapacita C<sub>θ</sub> [J/K] ↔ C [F], λ ↔ σ (vodivost); „tepelný Ohmův zákon“ ΔT = R<sub>θ</sub>·Φ; sériové a paralelní řazení stejně jako u rezistorů; R<sub>θ</sub> = d/(λ·S).</li><li><b>Náhradní obvod tranzistoru s chladičem</b>: zdroj tepla P (proudový zdroj) v přechodu → R<sub>θJC</sub> (přechod–pouzdro) → R<sub>θCS</sub> (pouzdro–chladič, teplovodivá pasta/podložka) → R<sub>θSA</sub> (chladič–okolí) → T<sub>a</sub>; <b>T<sub>j</sub> = T<sub>a</sub> + P·(R<sub>θJC</sub>+R<sub>θCS</sub>+R<sub>θSA</sub>)</b>. Dynamicky přidat C<sub>θ</sub> (Cauerův/Fosterův RC článek) → přechodová tepelná impedance Z<sub>θ</sub>(t).</li><li><b>Prostředky</b>: materiály s vysokou tepelnou vodivostí λ (Cu, AlN, BeO, diamant, grafit), termální plošky a prokovy (QFN), DBC/TPC, chladiče, ventilátory, kapalinové chlazení, <b>heat-pipes a vapor chambers</b> (výparník–kondenzátor), TIM materiály, termoelektrické články; přizpůsobení CTE (underfill, AlN pro Si).</li><li><b>R<sub>θJA</sub></b> pouzdra závisí na DPS (1s vs. 2s2p testovací deska, měď, prokovy, proudění) → porovnávat jen za stejných podmínek.</li></ol>` }
   ]
 },
 
@@ -1094,10 +1094,10 @@ window.NAI_EX = [
   </table></div>` },
     { t: "Měření na waferu", h: [],
       x: R`<ul>
-    <li>mezioperační (statické parametry), na testovacích strukturách (R<sub>v</sub> difuzí, ρ epitaxe), na hotových čipech (testery).</li>
+    <li>mezioperační (statické parametry), na testovacích strukturách (vrstvový odpor R<sub>v</sub> difuzí, měrný odpor ρ epitaxe), na hotových čipech (testery).</li>
     <li><b>Přímá metoda (2W)</b> – nejjednodušší, ale zahrnuje odpor sond, kontaktů a hrotový odpor.</li>
-    <li><b>Čtyřbodová (4W)</b> – krajní hroty proudové, vnitřní napěťové, rozteč s ≈ 1 mm; podmínky h/s &gt; 5, vzdálenost od okraje &gt; 4s, ohmické kontakty; pro tenké vzorky korekční faktor. Pro tenkou vrstvu R<sub>□</sub> = (π/ln2)·U/I ≈ 4,532·U/I.</li>
-    <li><b>Van der Pauw</b> – plochý vzorek libovolného tvaru, 4 kontakty na obvodu: R₁ = U<sub>cd</sub>/I<sub>ab</sub>, R₂ = U<sub>da</sub>/I<sub>bc</sub>; exp(−πR₁t/ρ) + exp(−πR₂t/ρ) = 1 (pro R₁ ≈ R₂: ρ = πt/ln2 · (R₁+R₂)/2).</li>
+    <li><b>Čtyřbodová (4W)</b> – krajní hroty proudové, vnitřní napěťové, rozteč s ≈ 1 mm; podmínky h/s &gt; 5, vzdálenost od okraje &gt; 4s, ohmické kontakty; pro tenké vzorky korekční faktor. Pro tenkou vrstvu vrstvový odpor R<sub>□</sub> = (π/ln2)·U/I ≈ 4,532·U/I.</li>
+    <li><b>Van der Pauw</b> – plochý vzorek libovolného tvaru, 4 kontakty na obvodu: R₁ = U<sub>cd</sub>/I<sub>ab</sub>, R₂ = U<sub>da</sub>/I<sub>bc</sub>; exp(−πR₁t/ρ) + exp(−πR₂t/ρ) = 1 (měrný odpor ρ, tloušťka vrstvy t; pro R₁ ≈ R₂: ρ = πt/ln2 · (R₁+R₂)/2).</li>
     <li>Vrstvové odpory: B (P typ) 100–200 Ω/□, P (N typ) 2,5–10 Ω/□.</li>
   </ul>` }
   ]
@@ -1111,7 +1111,7 @@ window.NAI_EX = [
       x: R`<ul>
     <li>Nízkoteplotně <b>souběžně</b> vypalovaná keramika: vrstvy keramické pásky (green tape) s natištěnými motivy a prokovy se laminují a <b>vypálí najednou</b> při ~<b>850 °C</b> (do 1000 °C) → lze použít Ag, Au, Pd/Ag vodiče.</li>
     <li>Složení: Al₂O₃ + SiO₂ (sklo) + organika, např. 40 % / 45 % / 15 % obj.; „keramika na bázi skla“; více skla → nižší kmitočty.</li>
-    <li>Vlastnosti: nízké dielektrické ztráty, přesně definovaná a s kmitočtem neměnná ε<sub>r</sub>, přesné stabilní rozměry, dobrý rozvod tepla, integrace pasivních prvků (R, L, C) uvnitř, dutiny a kanálky (mikrofluidika, senzory), nízká cena → <b>mikrovlnné aplikace</b>, MCM, automotive.</li>
+    <li>Vlastnosti: nízké dielektrické ztráty, přesně definovaná a s kmitočtem neměnná permitivita ε<sub>r</sub>, přesné stabilní rozměry, dobrý rozvod tepla, integrace pasivních prvků (R, L, C) uvnitř, dutiny a kanálky (mikrofluidika, senzory), nízká cena → <b>mikrovlnné aplikace</b>, MCM, automotive.</li>
     <li>Nevýhoda: <b>smrštění</b> při výpalu (až desítky % v x, y, z) – kompenzace, zero-shrinkage pásky (HeraLock HL2000: 0,16–0,24 % v x,y).</li>
     <li>Historie: AEROVOX (50. léta, kondenzátory), RCA (60. léta, vícevrstvé), komerčně 80. léta.</li>
   </ul>
@@ -1342,13 +1342,13 @@ window.NAI_EX = [
   <div class="box"><h3>Pozor u protokolu</h3> volit doporučené hodnoty; min/max zdůvodnit (proudové zatížení, úspora). Rezistor = 1 čtverec se trimuje. Kritická chyba v návrhu = 0 bodů. Čip LM124 (lepení, kontaktování), ≥ 12 součástek, prezentace a obhajoba.</div>
   <h3>Příklady z cvičení</h3>
   <ol>
-    <li>R = 8 kΩ, pasta 10 kΩ/□ (ESL3614), P = 0,1 W, P₀ = 60 mW/mm², <b>bez trimování</b>: A = 0,8, S = 1,667 mm² → w = 1,44 mm, l = 1,15 mm.</li>
+    <li>R = 8 kΩ, pasta 10 kΩ/□ (ESL3614), P = 0,1 W, měrné zatížení P₀ = 60 mW/mm², <b>bez trimování</b>: A = 0,8, S = 1,667 mm² → w = 1,44 mm, l = 1,15 mm.</li>
     <li>R = 1 kΩ, U = 12 V, pasta 1 kΩ/□, P₀ = 40 W/in² = 0,062 W/mm²: P = 144 mW, S = 2,32 mm², A = 1 → l = w = 1,52 mm (1 čtverec → trimovat).</li>
     <li>R = 30 kΩ, pasta 10 kΩ/□, U<sub>max</sub> = 48 V, P₀ = 60 mW/mm², <b>s trimováním</b> (návrh na 0,8 R = 24 kΩ): A = 2,4, P = 48²/24 000 = 96 mW, S = 1,6 mm² → w = 0,8165 mm, l = 1,9596 mm.</li>
   </ol>` },
     { t: "Laboratorní úlohy – co si pamatovat", h: [],
       x: R`<div class="cards">
-    <div class="card"><h4>Lab 1 – sítotisková šablona</h4><ul><li>parametry síťoviny: n, w, d, A₀, tloušťka;</li><li>přímá × nepřímá šablona; nepřímá – přesnější tloušťka a rozlišení, tloušťka vrstvy dána fólií;</li><li>postup: odmaštění → Mesh Prep → kapilární film (žluté světlo) → sušení → osvit 45 s s vakuem → vyvolání vodou → kontrola.</li></ul></div>
+    <div class="card"><h4>Lab 1 – sítotisková šablona</h4><ul><li>parametry síťoviny: počet ok n, šířka oka w, průměr vlákna d, světlost A₀, tloušťka t;</li><li>přímá × nepřímá šablona; nepřímá – přesnější tloušťka a rozlišení, tloušťka vrstvy dána fólií;</li><li>postup: odmaštění → Mesh Prep → kapilární film (žluté světlo) → sušení → osvit 45 s s vakuem → vyvolání vodou → kontrola.</li></ul></div>
     <div class="card"><h4>Lab 2 – sítotisk HIO (AUREL C880)</h4><ul><li>temperovat a rozmíchat pastu; substrát 50,8 × 50,8 × 0,635 mm na 3 zarážky;</li><li>nastavit odtrh (~1 mm) a přítlak (zkouška fólií); soutisk mikrometry;</li><li>leveling 10 min, měření mokré vrstvy mikroskopem (rozdíl zaostření), sušení, výpal 850 °C; čištění síta xylenem;</li><li>pořadí: vodivá → odporová vrstva.</li></ul></div>
     <div class="card"><h4>Lab 3 – pouzdření a propojování</h4><ul><li>dělení substrátu (diamantový hrot, laser – rýha 25–30 % tloušťky);</li><li>lepení čipu (Ag epoxid), kontaktování (ball/wedge), pull test, zakápnutí (glob-top);</li><li>pájení SMD, test: V-A dioda, OZ zesílení 100×, generátor.</li></ul></div>
     <div class="card"><h4>Lab 5 – BGA (ERSA HR600, ERSASCOPE)</h4><ul><li>ball-attach / reballing (tavidlo + kuličky přes šablonu, přetavení);</li><li>sesazení kamerou (Record), přetavení s termočlánkem u pouzdra, laser na střed;</li><li>daisy-chain test, optická kontrola; demontáž, čištění knotem;</li><li>IR vs. horký vzduch, samovystředění, dvojí pokles.</li></ul></div>
