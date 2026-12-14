@@ -65,6 +65,8 @@ sub { font-size: .72em; line-height: 0; }
 .list button[aria-current="true"] { background: var(--paper); box-shadow: inset 3px 0 0 var(--accent); }
 .list .n { font-family: var(--font-display); font-weight: 700; font-size: 20px; line-height: 1; color: var(--accent); }
 .list .t { font-size: 13.5px; line-height: 1.3; }
+.list .hit { grid-column: 2; font-size: 12px; line-height: 1.35; color: var(--muted); }
+.list .hit mark { background: var(--mark-soft); color: var(--ink); padding: 0 1px; }
 .list li.chtile { display: none; } /* chapter tiles exist only in the mobile strip */
 /* in a room: the eye (look on your own) under the problem number, the theme button's style scaled down */
 .list li.pk { position: relative; }
@@ -353,6 +355,7 @@ main { padding-bottom: 56px; }
   .chtile button[aria-expanded="true"] { background: var(--accent-soft); box-shadow: inset 0 -3px 0 var(--accent); }
   .chtile button[aria-expanded="true"] .n { color: var(--accent); }
   .list button { min-width: 170px; height: 100%; border-right: 1px solid var(--rule); }
+  .list .hit { max-width: 230px; } /* the line wraps instead of widening the strip tile */
   .sheet { padding: 16px 14px 22px; }
   .head { grid-template-columns: auto minmax(0, 1fr); }
   .bignum { grid-column: 1; grid-row: 1 / 3; }

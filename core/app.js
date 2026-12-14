@@ -324,21 +324,53 @@ function overlay(W, H, items, ink) {
 function resolve(e, list) { return (list || []).map(function (x) { return typeof x === "string" ? (e.parts && e.parts[x]) : x; }).filter(Boolean); }
 
 /* ---------- search ---------- */
-function hay(p) {
-  if (p.hay) return p.hay;
-  var parts = [p.id, p.m.id, p.m.title, p.m.task, p.m.kind];
-  if (p.nai) {
-    parts.push(p.nai.title, p.nai.task);
-    (p.nai.pat || []).forEach(function (k) { parts.push(PATTERNS[k] ? PATTERNS[k].name : k); });
-  }
-  p.hay = norm(parts.join(" ").replace(/<[^>]+>/g, " ").replace(/\$/g, "").replace(/\\[a-zA-Z]+/g, " ").replace(/[{}_^\\]/g, ""));
-  return p.hay;
+function plain(s) {
+  return String(s == null ? "" : s).replace(/<[^>]*>/g, " ").replace(/&[#a-z0-9]+;/gi, " ").replace(/\$/g, "")
+    .replace(/\\[a-zA-Z]+/g, " ").replace(/[{}_^\\]/g, "").replace(/\s+/g, " ").trim();
 }
-function matches(p) {
-  var q = norm(st.q).trim();
-  if (!q) return true;
-  var h = hay(p);
-  return q.split(/\s+/).every(function (t) { return h.indexOf(t) >= 0; });
+/* everything a problem is found by, with a weight: title, kind and patterns, assignment, the questions, the explanations */
+function fields(p) {
+  if (p.fields) return p.fields;
+  var f = [], e = p.nai || {};
+  function add(w, s) { s = plain(s); if (s) f.push({ w: w, t: s, n: norm(s) }); }
+  add(20, p.m.title); add(20, e.title);
+  add(8, p.m.kind); (e.pat || []).forEach(function (k) { add(8, PATTERNS[k] ? PATTERNS[k].name : k); });
+  add(5, p.m.task); add(5, e.task); add(5, e.idea);
+  p.m.steps.forEach(function (s) { add(3, s.q); (s.opts || []).forEach(function (o) { add(3, o); }); add(1, s.a); add(1, s.why); add(1, s.hint); });
+  (e.steps || []).forEach(function (s) { add(3, s.t); add(1, s.x); add(1, s.x2); add(1, s.m); add(1, s.w); add(1, s.r); });
+  return (p.fields = f);
+}
+/* a longer word loses its last vowel, so Czech endings still match: "zrcadlo" finds "zrcadla", "napeti" finds "napetim" */
+function qToks() { return norm(st.q).trim().split(/\s+/).filter(Boolean).map(function (t) { return t.length >= 5 ? t.replace(/[aeiouy]$/, "") : t; }); }
+/* where t is in the normalized text n: at a word's start (s: true), or inside a word for 3+ characters, so "3" doesn't find "13" */
+function hitAt(n, t) {
+  var i = n.indexOf(t), mid = -1;
+  for (; i >= 0; i = n.indexOf(t, i + 1)) { if (!i || !/[a-z0-9]/.test(n[i - 1])) return { i: i, s: true }; if (mid < 0) mid = i; }
+  return t.length >= 3 && mid >= 0 ? { i: mid, s: false } : null;
+}
+/* 0 unless every word is found; more for the number, then title words over a mention deep in an explanation */
+function score(p, toks) {
+  var f = fields(p), id = norm(p.id), sum = 0;
+  for (var k = 0; k < toks.length; k++) {
+    var t = toks[k], best = id === t ? 200 : id.indexOf(t) === 0 ? 100 : 0;
+    /* "3" or "k1" that starts some problem's number means the number, not every 3 in the text; "850" still searches the text */
+    if (!best && /^[a-z]{0,3}[0-9][0-9.]*$/.test(t) && PROBS.some(function (q) { return norm(q.id).indexOf(t) === 0; })) return 0;
+    f.forEach(function (x) { var h = x.w * 2 > best && hitAt(x.n, t); if (h) best = Math.max(best, h.s ? x.w * 2 : x.w); });
+    if (!best) return 0;
+    sum += best;
+  }
+  return sum;
+}
+/* a line of the text where a word not in the title was found, that word marked */
+function snippet(p, toks) {
+  var f = fields(p), t = toks.filter(function (t) { return !/^[0-9.]+$/.test(t) && !f.some(function (x) { return x.w === 20 && hitAt(x.n, t); }); })[0];
+  if (!t) return "";
+  var b = null, h;
+  f.forEach(function (x) { if (x.w < 20 && (!b || x.w > b.x.w) && (h = hitAt(x.n, t))) b = { x: x, h: h }; });
+  if (!b || b.x.n.length !== b.x.t.length) return ""; /* the marked spot is found in the normalized text, so it has to line up */
+  var s = b.x.t, i = b.h.i, j = i + t.length, a = Math.max(0, s.lastIndexOf(" ", Math.max(0, i - 30)) + 1), z = s.indexOf(" ", j + 50);
+  if (z < 0) z = s.length;
+  return '<span class="hit">' + (a ? "…" : "") + esc(s.slice(a, i)) + "<mark>" + esc(s.slice(i, j)) + "</mark>" + esc(s.slice(j, z)) + (z < s.length ? "…" : "") + "</span>";
 }
 
 /* ---------- sidebar ---------- */
@@ -349,24 +381,25 @@ function renderSide() {
   var h = "", last = null, shown = 0;
   /* Mobile strip: each chapter is a tile; only the open chapter's problems show (CSS hides .fold). Search shows all matches. */
   if (!st.openCh) st.openCh = PROBS[st.pi].ch;
-  var folding = !st.q;
+  /* searching: best matches first, without chapters, each with the line it was found on */
+  var toks = qToks(), folding = !toks.length;
+  var order = PROBS.map(function (p, i) { return { i: i, s: folding ? 1 : score(p, toks) }; }).filter(function (o) { return o.s; });
+  if (!folding) { order.sort(function (a, b) { return b.s - a.s || a.i - b.i; }); if (order.length) h = '<li class="group">Nalezeno: ' + order.length + "</li>"; }
   if (st.view !== "ex") { h = sideCards(); shown = h ? 1 : 0; }
-  else PROBS.forEach(function (p, i) {
-    if (!matches(p)) return;
+  else order.forEach(function (o) {
+    var p = PROBS[o.i], i = o.i;
     shown++;
-    if (p.ch !== last) {
-      h += '<li class="group">' + CHAP[p.ch] + "</li>";
-      if (folding) {
-        var inCh = PROBS.filter(function (x) { return x.ch === p.ch; });
-        var knCh = inCh.filter(function (x) { return st.known[x.id]; }).length, open = st.openCh === p.ch;
-        h += '<li class="chtile"><button type="button" data-chap="' + p.ch + '" aria-expanded="' + open + '"><span class="n">' + p.ch + '</span><span class="t">' + CHAP[p.ch] + '</span><span class="k"><span>' + inCh.length + " příkladů · umím " + knCh + "</span><span>" + (open ? "▾ otevřeno" : "▸ otevřít") + "</span></span></button></li>";
-      }
+    if (folding && p.ch !== last) {
+      var inCh = PROBS.filter(function (x) { return x.ch === p.ch; });
+      var knCh = inCh.filter(function (x) { return st.known[x.id]; }).length, open = st.openCh === p.ch;
+      h += '<li class="group">' + CHAP[p.ch] + "</li>" +
+        '<li class="chtile"><button type="button" data-chap="' + p.ch + '" aria-expanded="' + open + '"><span class="n">' + p.ch + '</span><span class="t">' + CHAP[p.ch] + '</span><span class="k"><span>' + inCh.length + " příkladů · umím " + knCh + "</span><span>" + (open ? "▾ otevřeno" : "▸ otevřít") + "</span></span></button></li>";
       last = p.ch;
     }
     var k = pinsHtml(p) + (st.known[p.id] ? '<span class="known">✓ umím</span>' : "") + "<span>" + esc(p.m.kind) + "</span>";
     var cls = [folding && p.ch !== st.openCh ? "fold" : "", RT ? "pk" : "", RT && RT.peek && i === st.pi ? "peeking" : ""].join(" ").trim();
     var eye = RT ? '<button type="button" class="iconbtn peek" data-peek="' + i + '" title="Podívat se sám: ostatní zůstanou, kde jsou" aria-label="Podívat se sám na ' + p.id + '">' + EYE + "</button>" : "";
-    h += '<li' + (cls ? ' class="' + cls + '"' : "") + '><button type="button" data-pi="' + i + '" aria-current="' + (st.view === "ex" && i === st.pi) + '"><span class="n">' + p.id + '</span><span class="t">' + fmt(p.m.title) + '</span><span class="k">' + k + "</span></button>" + eye + "</li>";
+    h += '<li' + (cls ? ' class="' + cls + '"' : "") + '><button type="button" data-pi="' + i + '" aria-current="' + (st.view === "ex" && i === st.pi) + '"><span class="n">' + p.id + '</span><span class="t">' + fmt(p.m.title) + "</span>" + (folding ? "" : snippet(p, toks)) + '<span class="k">' + k + "</span></button>" + eye + "</li>";
   });
   if (!shown) h = '<li class="nores">Nic nenalezeno.</li>';
   $("#list").innerHTML = h;
@@ -1389,6 +1422,7 @@ document.addEventListener("keydown", function (ev) {
   var tg = ev.target, i = tg.dataset && tg.dataset.inp;
   if (i != null) { if (ev.key === "Enter") { ev.preventDefault(); check(+i); } return; }
   if (tg.id === "rtcode" && ev.key === "Enter") { rtJoin(tg.value, false); return; }
+  if (tg.id === "q" && ev.key === "Enter") { var fb = $("#list li:not(.chtile) > button"); if (fb) fb.click(); return; } /* opens the best match */
   if (tg.id === "zkin" && ev.key === "Enter" && (ev.ctrlKey || ev.metaKey)) { ev.preventDefault(); var zb = document.querySelector('[data-zk="check"]'); if (zb) zb.click(); return; }
   var zk = String(ev.key).toLowerCase();
   if ((ev.ctrlKey || ev.metaKey) && !ev.altKey && (zk === "z" || zk === "y")) { /* Ctrl+Z undo, Ctrl+Y or Ctrl+Shift+Z redo */
