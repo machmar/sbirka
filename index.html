@@ -23,9 +23,14 @@
 </main>
 <script src="data/subjects.js"></script>
 <script>
-document.getElementById("subj").innerHTML = (window.SUBJECTS || []).map(function (s) {
-  return '<li><a href="' + s.id + '/"' + (s.color ? ' style="--subj:' + s.color + '"' : "") + '><b>' + s.name + "</b><span>" + s.desc + "</span></a></li>";
-}).join("");
+/* subjects with a folder go into a collapsible group under the rest, in the order the folders first appear */
+function subjLi(s) { return '<li><a href="' + s.id + '/"' + (s.color ? ' style="--subj:' + s.color + '"' : "") + '><b>' + s.name + "</b><span>" + s.desc + "</span></a></li>"; }
+var all = window.SUBJECTS || [], folders = [];
+all.forEach(function (s) { if (s.folder && folders.indexOf(s.folder) < 0) folders.push(s.folder); });
+document.getElementById("subj").innerHTML = all.filter(function (s) { return !s.folder; }).map(subjLi).join("") +
+  folders.map(function (f) {
+    return '<li><details class="folder"><summary>' + f + '</summary><ul class="subj">' + all.filter(function (s) { return s.folder === f; }).map(subjLi).join("") + "</ul></details></li>";
+  }).join("");
 </script>
 </body>
 </html>

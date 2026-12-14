@@ -31,3 +31,7 @@ a.btn { display: inline-flex; align-items: center; gap: 6px; text-decoration: no
 .more { margin-top: 28px; }
 .more ul { padding-left: 20px; margin: 6px 0 0; }
 .more li { margin: 4px 0; }
+.folder > summary { cursor: pointer; padding: 12px 16px; border: 1px dashed var(--rule); border-radius: var(--radius-sm); font-family: var(--font-display); font-size: 22px; font-weight: 600; }
+.folder > summary:hover, .folder > summary:focus-visible { border-color: var(--accent); }
+.folder[open] > summary { margin-bottom: 10px; }
+.folder > .subj { padding-left: 16px; }
