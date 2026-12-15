@@ -198,7 +198,7 @@ function nsClamp(p) { if (p.nai) st.ns = Math.max(0, Math.min(st.ns, p.nai.steps
 function typeset(el) {
   if (window.MathJax && MathJax.typesetPromise) {
     try { MathJax.typesetClear([el]); } catch (e) {}
-    MathJax.typesetPromise([el]).catch(function () {});
+    return MathJax.typesetPromise([el]).catch(function () {});
   }
 }
 window.__typeset = function () { typeset($("#main")); typeset($("#dbody")); };
@@ -332,12 +332,13 @@ function plain(s) {
 function fields(p) {
   if (p.fields) return p.fields;
   var f = [], e = p.nai || {};
-  function add(w, s) { s = plain(s); if (s) f.push({ w: w, t: s, n: norm(s) }); }
+  /* at: where on the problem page the text is: the mode, the Pochopit step, the element to look in */
+  function add(w, s, at) { s = plain(s); if (s) f.push({ w: w, t: s, n: norm(s), at: at }); }
   add(20, p.m.title); add(20, e.title);
   add(8, p.m.kind); (e.pat || []).forEach(function (k) { add(8, PATTERNS[k] ? PATTERNS[k].name : k); });
-  add(5, p.m.task); add(5, e.task); add(5, e.idea);
-  p.m.steps.forEach(function (s) { add(3, s.q); (s.opts || []).forEach(function (o) { add(3, o); }); add(1, s.a); add(1, s.why); add(1, s.hint); });
-  (e.steps || []).forEach(function (s) { add(3, s.t); add(1, s.x); add(1, s.x2); add(1, s.m); add(1, s.w); add(1, s.r); });
+  add(5, p.m.task); add(5, e.task); add(5, e.idea, { m: "learn", sel: ".idea" });
+  p.m.steps.forEach(function (s, i) { var at = { m: "practice", sel: ".psteps > li:nth-child(" + (i + 1) + ")" }; add(3, s.q, at); (s.opts || []).forEach(function (o) { add(3, o, at); }); add(1, s.a, at); add(1, s.why, at); add(1, s.hint, at); });
+  (e.steps || []).forEach(function (s, k) { var at = { m: "learn", k: k, sel: ".lsteps > li:nth-child(" + (k + 1) + ")" }; add(3, s.t, at); add(1, s.x, at); add(1, s.x2, at); add(1, s.m, at); add(1, s.w, at); add(1, s.r, at); });
   return (p.fields = f);
 }
 /* a longer word loses its last vowel, so Czech endings still match: "zrcadlo" finds "zrcadla", "napeti" finds "napetim" */
@@ -361,12 +362,17 @@ function score(p, toks) {
   }
   return sum;
 }
+/* the best field where a word not in the title was found: { x: field, h: hit, t: word } */
+function found(p, toks) {
+  var f = fields(p), t = toks.filter(function (t) { return !/^[0-9.]+$/.test(t) && !f.some(function (x) { return x.w === 20 && hitAt(x.n, t); }); })[0];
+  if (!t) return null;
+  var b = null, h;
+  f.forEach(function (x) { if (x.w < 20 && (!b || x.w > b.x.w) && (h = hitAt(x.n, t))) b = { x: x, h: h, t: t }; });
+  return b;
+}
 /* a line of the text where a word not in the title was found, that word marked */
 function snippet(p, toks) {
-  var f = fields(p), t = toks.filter(function (t) { return !/^[0-9.]+$/.test(t) && !f.some(function (x) { return x.w === 20 && hitAt(x.n, t); }); })[0];
-  if (!t) return "";
-  var b = null, h;
-  f.forEach(function (x) { if (x.w < 20 && (!b || x.w > b.x.w) && (h = hitAt(x.n, t))) b = { x: x, h: h }; });
+  var b = found(p, toks), t = b && b.t;
   if (!b || b.x.n.length !== b.x.t.length) return ""; /* the marked spot is found in the normalized text, so it has to line up */
   var s = b.x.t, i = b.h.i, j = i + t.length, a = Math.max(0, s.lastIndexOf(" ", Math.max(0, i - 30)) + 1), z = s.indexOf(" ", j + 50);
   if (z < 0) z = s.length;
@@ -866,7 +872,7 @@ function render(focusSel) {
   var newCol = main.querySelector(".grid > .col");
   if (newCol) newCol.scrollTop = colTop;
   main.dataset.colKey = colKey;
-  typeset(main);
+  var tp = typeset(main);
   if (focusSel) { var el = document.getElementById(focusSel); if (el) el.focus({ preventScroll: true }); }
   else if (keep && (el = document.getElementById("zkin"))) { el.focus({ preventScroll: true }); el.setSelectionRange(keep[0], keep[1]); el.scrollTop = keep[2]; }
   if (st.view === "vzory" && st.patFocus) { var c = document.getElementById("pat-" + st.patFocus); if (c) c.scrollIntoView({ block: "nearest" }); }
@@ -884,6 +890,7 @@ function render(focusSel) {
   fsApply();
   rtAfterRender();
   if (!RT) drawShared();
+  return tp;
 }
 /* prefill the GitHub issue with where the reader is */
 function updateReport() {
@@ -914,11 +921,36 @@ function applyTheme() {
 
 /* ---------- routing (hash: #p2-1, #k1, #vzory, #tahak) ---------- */
 function showProblem(i) {
-  var p = PROBS[i], changed = st.lastId !== p.id;
+  var p = PROBS[i], changed = st.lastId !== p.id, f = FIND && FIND.p === p ? FIND : null;
+  FIND = null;
   if (changed) { st.ns = 0; st.pf = null; st.allhl = false; }
+  if (f && f.at.m && (p.nai || f.at.m === "practice")) { st.mode = f.at.m; if (f.at.k != null) st.ns = f.at.k; } /* open where the text is */
   st.view = "ex"; st.pi = i; st.lastId = p.id; st.patFocus = null; st.openCh = p.ch;
-  render();
+  var tp = render();
   if (changed) { window.scrollTo(0, 0); scrollListToCurrent(); }
+  if (f) Promise.resolve(tp).then(function () { markFound(f); }); /* after MathJax, which redraws the text */
+}
+/* the word found by search, marked and scrolled to; when it isn't shown (a locked step, a hidden solution), its step */
+var FIND = null;
+function markFound(f) {
+  var main = $("#main"), box = (f.at.sel && main.querySelector(f.at.sel)) || main, w = document.createTreeWalker(box, NodeFilter.SHOW_TEXT), n, h;
+  while ((n = w.nextNode())) {
+    if (n.parentNode.closest("mjx-container, script, style")) continue;
+    h = hitAt(norm(n.nodeValue), f.t);
+    if (h && n.nodeValue.slice(0, h.i).split("$").length % 2) break; /* an odd count of $ before it means it is inside TeX not yet typeset */
+  }
+  var el = box === main ? null : box;
+  if (n && h && norm(n.nodeValue).length === n.nodeValue.length) {
+    var r = document.createRange(), mk = document.createElement("mark"), nv = norm(n.nodeValue), e = h.i + f.t.length;
+    while (e < nv.length && /[a-z0-9]/.test(nv[e])) e++; /* the whole word, also the ending search left out */
+    r.setStart(n, h.i); r.setEnd(n, e);
+    mk.className = "found"; r.surroundContents(mk); el = mk;
+  } else if (el) el.classList.add("found");
+  if (!el) return;
+  el.scrollIntoView({ block: "center" });
+  /* narrower screens: the schematic sticks on top and covers it, so center it in the space below the schematic */
+  var fig = main.querySelector(".grid .schem"), fr = fig && fig.getBoundingClientRect(), er = el.getBoundingClientRect();
+  if (fr && fr.left < er.right && er.left < fr.right && er.top < fr.bottom + 40) window.scrollBy(0, er.top - (fr.bottom + innerHeight) / 2);
 }
 /* open Vzory at one pattern card, outlined until another is shown or the page is left */
 function showPat(k) {
@@ -1340,7 +1372,7 @@ document.addEventListener("click", function (ev) {
   if (d.tab) { if (d.tab === "ex") go(st.pi); else goPage(d.tab); return; }
   if (d.peek) { peekStart(+d.peek); return; }
   if (d.rtback) { if (RT && RT.peek) peekEnd(); else pendGo(); return; }
-  if (d.pi) { go(+d.pi); return; }
+  if (d.pi) { var fb = qToks().length && found(PROBS[+d.pi], qToks()); FIND = fb ? { p: PROBS[+d.pi], t: fb.t, at: fb.x.at || {} } : null; go(+d.pi); return; }
   if (d.chap) {
     st.openCh = d.chap; renderSide();
     var tile = document.querySelector('#list [data-chap="' + d.chap + '"]');
