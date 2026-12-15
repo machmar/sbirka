@@ -195,6 +195,7 @@ main { min-width: 0; background: var(--paper); color: var(--ink); font-family: v
 .lbody { padding: 4px 14px 12px; display: none; }
 .lstep.on .lbody, .showall .lbody { display: block; }
 .lbody p { margin: 6px 0; }
+.lbody mjx-container[display="true"] { overflow-x: auto; overflow-y: hidden; } /* a wide formula scrolls instead of running past the step */
 .eq { background: var(--paper); border-radius: var(--radius-sm); padding: 8px 10px; margin: 8px 0; overflow-x: auto; }
 .eq .row { padding: 3px 0; }
 .eq .row.gen { color: var(--muted); font-size: 13px; }

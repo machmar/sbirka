@@ -22,6 +22,7 @@ var KEY = SB.key;
 })();
 var NAI_EX = window.NAI_EX || [], PATTERNS = window.PATTERNS || {}, TAHAK = window.TAHAK || [], LINK = window.LINK || {};
 var KARTY = window.KARTY || [];
+var TEORIE = window.TEORIE || []; /* theory questions (NAI): name, question, sections shown like Pochopit */
 var KALK = window.KALK || [], KV = {}; /* calculators (MTE); KV keeps what was typed while the page is redrawn */
 /* a card's saved mark is keyed by its front, so reordering or adding cards keeps the marks */
 KARTY.forEach(function (c) { var h = 0, s = String(c.f); for (var i = 0; i < s.length; i++) h = (h * 31 + s.charCodeAt(i)) | 0; c.key = c.id || (h >>> 0).toString(36); });
@@ -382,7 +383,7 @@ function snippet(p, toks) {
 /* ---------- sidebar ---------- */
 function renderSide() {
   /* a subject without Vzory / tahák / Bloky data gets no tab for them */
-  var tabs = [["ex", "Příklady"], ["vzory", "Vzory", Object.keys(PATTERNS).length], ["tahak", "Co na tahák", TAHAK.length], ["karty", "Kartičky", KARTY.length], ["kalk", "Kalkulačky", KALK.length], ["bloky", "Bloky", BLOKY.length]].filter(function (t) { return t.length < 3 || t[2]; });
+  var tabs = [["ex", "Příklady"], ["vzory", "Vzory", Object.keys(PATTERNS).length], ["tahak", "Co na tahák", TAHAK.length], ["karty", "Kartičky", KARTY.length], ["kalk", "Kalkulačky", KALK.length], ["bloky", "Bloky", BLOKY.length], ["teorie", "Teorie", TEORIE.length]].filter(function (t) { return t.length < 3 || t[2]; });
   $("#tabs").innerHTML = tabs.map(function (t) { return '<button type="button" data-tab="' + t[0] + '" aria-current="' + (t[0] === st.view) + '">' + t[1] + "</button>"; }).join("");
   var h = "", last = null, shown = 0;
   /* Mobile strip: each chapter is a tile; only the open chapter's problems show (CSS hides .fold). Search shows all matches. */
@@ -437,6 +438,8 @@ function sideCards() {
       return { a: "data-kch", k: ch, num: p ? p.id : "", name: ch ? (p ? p.m.title : CHAP[ch] || ch) : "Všechny kartičky", g: p ? CHAP[p.ch] : "",
                note: cs.length + " karet · umím " + kn, cur: st.kch === ch };
     });
+  } else if (st.view === "teorie") {
+    items = TEORIE.map(function (q, i) { return { a: "data-tq", k: i, name: q.n.replace(/_/g, ""), note: q.s.length + (q.s.length < 5 ? " kroky" : " kroků"), g: "", cur: (st.ti || 0) === i }; });
   } else if (st.view === "kalk") {
     items = KALK.map(function (c) { return { a: "data-kk", k: c.id, name: c.name, note: c.note, g: "", cur: false }; });
   } else {
@@ -628,6 +631,27 @@ function renderKalk() {
       '<div class="kout"></div></section>';
   });
   return h + "</div></div>";
+}
+/* ---------- Teorie: one question at a time, its sections as Pochopit steps (st.ti = question, st.ts = open section) ---------- */
+function renderTeorie() {
+  var i = st.ti || 0, q = TEORIE[i], ns = st.ts = Math.min(st.ts || 0, q.s.length - 1), li = "";
+  q.s.forEach(function (s, k) {
+    li += '<li class="lstep ' + (k === ns ? "on" : "") + " " + (k < ns ? "done" : "") + '"><button class="lhead" type="button" data-tk2="' + k + '"><span class="n">' + (k + 1) + '</span><span class="t">' + fmt(s.t) + "</span></button>" +
+      '<div class="lbody">' + s.x + "</div></li>";
+  });
+  return '<div class="sheet"><header class="head"><div class="bignum">' + (i + 1) + '</div><div class="meta"><span class="chip">Teoretická otázka ' + (i + 1) + " / " + TEORIE.length + "</span>" + (q.src ? "<span>skripta, " + esc(q.src) + "</span>" : "") + '</div><div class="tools"></div><h2>' + fmt(q.n) + "</h2></header>" +
+    '<div class="grid nopic"><div class="col"><div class="idea"><b>Otázka:</b> ' + q.q + "</div>" +
+    '<ol class="lsteps ' + (st.showall ? "showall" : "") + '">' + li + "</ol>" +
+    '<div class="navrow"><button class="btn" type="button" data-tnav="prev">← Předchozí krok</button><button class="btn" type="button" data-tnav="all">' + (st.showall ? "Sbalit kroky" : "Rozbalit všechny kroky") + '</button><button class="btn primary" type="button" data-tnav="next">Další krok →</button></div>' +
+    '<p class="kbd">Klávesy: → nebo mezerník další krok, ← předchozí krok, J další otázka, K předchozí otázka.</p></div></div></div>';
+}
+function teorieGo(i, k) {
+  if (i < 0 || i >= TEORIE.length) return;
+  if (i !== (st.ti || 0)) { st.ti = i; st.ts = 0; window.scrollTo(0, 0); }
+  if (k != null) st.ts = Math.max(0, Math.min(TEORIE[i].s.length - 1, k));
+  render();
+  var on = k != null && document.querySelector(".lstep.on");
+  if (on) on.scrollIntoView({ block: "nearest" });
 }
 function kalkVal(el) { return el.type === "checkbox" ? el.checked : el.tagName === "SELECT" ? el.value : parseFloat(String(el.value).replace(",", ".")); }
 function kalkRun(card) {
@@ -867,7 +891,7 @@ function render(focusSel) {
   /* the steps column scrolls on its own on wide screens; keep its position when the same problem and mode is redrawn */
   var oldCol = main.querySelector(".grid > .col"), colKey = st.view === "ex" ? PROBS[st.pi].id + "|" + curMode(PROBS[st.pi]) : "";
   var colTop = oldCol && main.dataset.colKey === colKey ? oldCol.scrollTop : 0;
-  main.innerHTML = st.view === "vzory" ? renderVzory() : st.view === "tahak" ? renderTahak() : st.view === "karty" ? renderKarty() : st.view === "bloky" ? renderBloky() : st.view === "kalk" ? renderKalk() : renderExample();
+  main.innerHTML = st.view === "vzory" ? renderVzory() : st.view === "tahak" ? renderTahak() : st.view === "karty" ? renderKarty() : st.view === "bloky" ? renderBloky() : st.view === "kalk" ? renderKalk() : st.view === "teorie" ? renderTeorie() : renderExample();
   if (st.view === "kalk") kalkAll();
   var newCol = main.querySelector(".grid > .col");
   if (newCol) newCol.scrollTop = colTop;
@@ -899,7 +923,8 @@ function updateReport() {
   var base = "https://github.com/machmar/sbirka/issues/new", subj = (SUBJ.brand || SB.id).split(" ")[0];
   var where, title;
   if (st.view !== "ex") {
-    var pgN = { vzory: ["Vzory", "[Vzory] "], tahak: ["Co na tahák", "[Tahák] "], bloky: ["Bloky", "[Bloky] "], karty: ["Kartičky", "[Kartičky] "], kalk: ["Kalkulačky", "[Kalkulačky] "] }[st.view];
+    var pgN = { vzory: ["Vzory", "[Vzory] "], tahak: ["Co na tahák", "[Tahák] "], bloky: ["Bloky", "[Bloky] "], karty: ["Kartičky", "[Kartičky] "], kalk: ["Kalkulačky", "[Kalkulačky] "], teorie: ["Teorie", "[Teorie] "] }[st.view];
+    if (st.view === "teorie") pgN = [pgN[0] + "\nOtázka: " + ((st.ti || 0) + 1) + ". " + TEORIE[st.ti || 0].n, pgN[1]];
     var kc = st.view === "karty" && kDeck().length ? KARTY[kDeck()[st.kpos]] : null;
     if (kc) { pgN = [pgN[0] + "\nKartička: " + kc.f.replace(/<[^>]+>/g, ""), pgN[1]]; }
     where = "Stránka: " + pgN[0];
@@ -962,7 +987,7 @@ function showPage(v) { st.view = v; st.patFocus = st.patFocus || null; window.sc
 function routeFromHash() {
   var h = "";
   try { h = decodeURIComponent(location.hash.replace(/^#/, "")); } catch (e) {}
-  if (h === "vzory" || h === "tahak" || h === "bloky" || (h === "karty" && KARTY.length) || (h === "kalk" && KALK.length)) { showPage(h); return true; }
+  if (h === "vzory" || h === "tahak" || h === "bloky" || (h === "karty" && KARTY.length) || (h === "kalk" && KALK.length) || (h === "teorie" && TEORIE.length)) { showPage(h); return true; }
   var i = PROBS.findIndex(function (p) { return p.m.id === h; });
   if (i >= 0) { showProblem(i); return true; }
   return false;
@@ -1422,6 +1447,9 @@ document.addEventListener("click", function (ev) {
   if (d.nai) { st.mode = "learn"; st.ns = +d.nai; render(); return; }
   if (d.prac) { st.mode = "practice"; st.pf = +d.prac; render(); return; }
   if (d.tk) { st.tkFocus = +d.tk; if (location.hash === "#tahak") showPage("tahak"); else location.hash = "tahak"; return; }
+  if (d.tq) { if (st.view === "teorie") teorieGo(+d.tq); else { st.ti = +d.tq; st.ts = 0; goPage("teorie"); } return; }
+  if (d.tk2) { teorieGo(st.ti || 0, +d.tk2); return; }
+  if (d.tnav) { if (d.tnav === "all") { st.showall = !st.showall; render(); } else teorieGo(st.ti || 0, (st.ts || 0) + (d.tnav === "next" ? 1 : -1)); return; }
   if (d.kk) { st.kkFocus = d.kk; if (location.hash === "#kalk") showPage("kalk"); else location.hash = "kalk"; return; }
   if (d.kex) { var kcard = t.closest("[data-kalk]"); Object.assign(KV, KALK[+kcard.dataset.kalk].ex[+d.kex][1]); kalkAll(); return; }
   if (d.blk) { st.blkFocus = d.blk; if (location.hash === "#bloky") showPage("bloky"); else location.hash = "bloky"; return; }
@@ -1472,6 +1500,14 @@ document.addEventListener("keydown", function (ev) {
     /* space always turns the card: the last clicked button (drawer handle, Umím…) loses focus so its keyup can't press it */
     if (ka === "flip" && tag !== "BODY" && tg.blur) tg.blur();
     ev.preventDefault(); kAct(ka);
+    return;
+  }
+  if (st.view === "teorie") { /* the same keys as Pochopit: steps with arrows / space, J K for the next / previous question */
+    var tkey = ev.key, ti = st.ti || 0;
+    if (tkey === "j" || tkey === "J") { ev.preventDefault(); teorieGo(ti + 1); }
+    else if (tkey === "k" || tkey === "K") { ev.preventDefault(); teorieGo(ti - 1); }
+    else if (tkey === "ArrowRight" || ((tkey === " " || tkey === "Spacebar") && tag !== "BUTTON" && tag !== "A")) { ev.preventDefault(); teorieGo(ti, (st.ts || 0) + 1); }
+    else if (tkey === "ArrowLeft") { ev.preventDefault(); teorieGo(ti, (st.ts || 0) - 1); }
     return;
   }
   if (st.view !== "ex") return;
