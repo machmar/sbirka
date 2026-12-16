@@ -209,6 +209,7 @@ window.MathJax = { tex: { inlineMath: [["$", "$"]], displayMath: [["\\[", "\\]"]
   <div class="bar"><span>MPC-NAI – ústní otázky ke zkoušce</span><span>Otázka 5 / 11</span></div>
   <h1>5. Vstupní a výstupní impedance jednoduchého zrcadla</h1>
   <div class="q"><b>Zadání:</b> Napište vstupní a výstupní impedanci jednoduchého proudového zrcadla (pomocí $V_T$, Earlyho napětí a vstupního/výstupního proudu).</div>
+  <div class="say"><b>Co říct jako první:</b> Vstup zrcadla je <b>diodově zapojený tranzistor</b>: napětí na něm roste s proudem jen logaritmicky, takže vstupní odpor je malý, $1/g_m=V_T/I_{in}$. Výstup je kolektor tranzistoru, jehož $V_{BE}$ drží vstupní strana, takže z výstupu vidíme jen jeho <b>výstupní odpor z Earlyho jevu</b>, $r_o=V_A/I_{out}$.</div>
   <div class="row">
     <div style="flex:0 0 62mm">
       <svg class="fig" viewBox="0 0 230 210" width="100%">
@@ -321,7 +322,7 @@ window.MathJax = { tex: { inlineMath: [["$", "$"]], displayMath: [["\\[", "\\]"]
   <p>Tady $g_m$ závisí na $k_p=\mu C_{ox}$ (technologie, rozptyl, teplota přes pohyblivost) i na rozměrech W/L. Ve slabé inverzi je $g_m=\frac{I_D}{nV_T}$ – podobně jako u bipolárů, jen se sklonovým koeficientem n.</p>
   <h2>Důsledky v návrhu</h2>
   <ul>
-    <li>Zisk bipolárního dif. stupně $A_1=g_mR=\frac{I_{SS}R}{2V_T}$ je dán proudem a rezistorem, ne technologií → přesně navrhnutelný (otázka 5 v Teorii).</li>
+    <li>Zisk bipolárního dif. stupně $A_1=g_mR=\frac{I_{SS}R}{2V_T}$ je dán proudem a rezistorem, ne technologií → přesně navrhnutelný (skripta kap. 3.3).</li>
     <li>Napájí-li se tranzistor proudem $I_{PTAT}=V_T\ln N/R$, je $g_m=\frac{\ln N}{R}$ – nezávislé na teplotě i na technologii tranzistoru (zůstane jen R).</li>
     <li>Převod šumu a offsetu mezi kolektorem a bází ($\sigma_{V_{os}}=\sigma_I/g_m$, $v_{nC}=i_{nC}/g_m$) proto u bipolárů nepotřebuje znát technologické parametry.</li>
   </ul>

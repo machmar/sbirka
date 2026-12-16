@@ -2,8 +2,8 @@
 window.SUBJECT = {
   title: "NAI · sbírka příkladů",
   brand: "NAI · sbírka",
-  sub: "Metody návrhu analogových IO · 61 příkladů + K1–K11 · 25 teoretických otázek",
+  sub: "Metody návrhu analogových IO · 61 příkladů + K1–K11 · 11 ústních otázek",
   /* chapter key (from the problem number: "2.1" → "2", "K1" → "K") and its name, in list order */
   chapters: [["2", "Kapitola 2 · návrh"], ["3", "Kapitola 3 · přesný návrh"], ["4", "Kapitola 4 · šum"], ["K", "Kmitočtové charakteristiky"]],
-  files: ["nai.js", "patterns.js", "mpc.js", "link.js", "vzorce.js", "bloky.js", "teorie.js"]
+  files: ["nai.js", "patterns.js", "mpc.js", "link.js", "vzorce.js", "bloky.js", "ustni.js"]
 };
