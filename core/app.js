@@ -80,7 +80,7 @@ function cleanProg(p, src) {
   function at(a, i) { return Array.isArray(a) ? a[i] : undefined; }
   for (var i = 0; i < n; i++) {
     o.ok[i] = at(src.ok, i) === true; o.rev[i] = at(src.rev, i) === true; o.hint[i] = at(src.hint, i) === true;
-    var v = at(src.val, i); o.val[i] = typeof v === "string" ? v.slice(0, 300) : "";
+    var v = at(src.val, i); o.val[i] = typeof v === "string" ? v.slice(0, 2000) : "";
     var f = at(src.fb, i); o.fb[i] = f === "ok" || f === "bad" || f === "warn" ? f : null;
   }
   return o;
@@ -537,7 +537,8 @@ function practiceHtml(p) {
         h += '<div class="answer"><input id="' + idp + '" data-inp="' + i + '" inputmode="decimal" autocomplete="off" aria-label="Výsledek v ' + esc(stp.unit) + '" value="' + esc(s.val[i] || "") + '"><span class="unit">' + esc(stp.unit) + '</span><button class="btn primary" type="button" data-act="check" data-i="' + i + '">Zkontrolovat</button>' +
           (fb === "ok" ? '<span class="fb ok">Sedí</span>' : fb === "bad" ? '<span class="fb bad">Nesedí. Zkontroluj jednotku (' + esc(stp.unit) + ") nebo si vezmi nápovědu.</span>" : fb === "warn" ? '<span class="fb warn">Zadej číslo, třeba 12,5 nebo 12,5k</span>' : "") + "</div>";
       } else {
-        h += '<p class="noans">' + (stp.a ? "Odpověz vlastními slovy (nahlas nebo na papír) a porovnej s řešením." : "Tento krok je odvození. Napiš si ho na papír a porovnej s řešením.") + "</p>";
+        h += '<p class="noans">' + (stp.a ? "Odpověz vlastními slovy a porovnej s řešením." : "Tento krok je odvození. Napiš si ho a porovnej s řešením.") + "</p>" +
+          '<textarea class="qta" id="' + idp + '" data-inp="' + i + '" rows="3" spellcheck="false" aria-label="Tvoje odpověď (nekontroluje se)">' + esc(s.val[i] || "") + "</textarea>";
       }
       h += '<div class="row-actions">' + (stp.hint ? '<button class="btn" type="button" data-act="hint" data-i="' + i + '">' + (s.hint[i] ? "Skrýt nápovědu" : "Nápověda") + "</button>" : "") +
         (done && kd !== "num" && kd !== "open" && !s.rev[i] ? "" : '<button class="btn" type="button" data-act="rev" data-i="' + i + '"' + (s.rev[i] ? " disabled" : "") + ">" + (s.rev[i] ? "Řešení odkryto" : "Odkrýt řešení") + "</button>") +
@@ -1480,7 +1481,7 @@ document.addEventListener("input", function (ev) {
 });
 document.addEventListener("keydown", function (ev) {
   var tg = ev.target, i = tg.dataset && tg.dataset.inp;
-  if (i != null) { if (ev.key === "Enter") { ev.preventDefault(); check(+i); } return; }
+  if (i != null) { if (ev.key === "Enter" && tg.tagName !== "TEXTAREA") { ev.preventDefault(); check(+i); } return; }
   if (tg.id === "rtcode" && ev.key === "Enter") { rtJoin(tg.value, false); return; }
   if (tg.id === "q" && ev.key === "Enter") { var fb = $("#list li:not(.chtile) > button"); if (fb) fb.click(); return; } /* opens the best match */
   if (tg.id === "zkin" && ev.key === "Enter" && (ev.ctrlKey || ev.metaKey)) { ev.preventDefault(); var zb = document.querySelector('[data-zk="check"]'); if (zb) zb.click(); return; }
