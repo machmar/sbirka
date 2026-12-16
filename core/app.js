@@ -203,6 +203,25 @@ function typeset(el) {
   }
 }
 window.__typeset = function () { typeset($("#main")); typeset($("#dbody")); };
+/* diagrams in the text: widen each viewBox to what is really drawn, so a label longer than its author guessed (another
+   font, bold, a long name) is never cut off at the edge. Only sides that overflow grow, so running it again changes nothing.
+   A diagram not laid out yet (closed <details>) measures 0 and is fitted when shown. */
+function fitSvgs(root) {
+  root.querySelectorAll("svg[viewBox]").forEach(function (s) {
+    if (!s.querySelector("text") || s.closest(".paper, .pcanvas, mjx-container")) return;
+    var v = s.viewBox.baseVal, b;
+    try { b = s.getBBox(); } catch (e) { return; }
+    if (!b.width || !v.width) return;
+    var x0 = v.x, y0 = v.y, x1 = v.x + v.width, y1 = v.y + v.height, p = 6;
+    if (b.x < x0 - .5) x0 = b.x - p;
+    if (b.y < y0 - .5) y0 = b.y - p;
+    if (b.x + b.width > x1 + .5) x1 = b.x + b.width + p;
+    if (b.y + b.height > y1 + .5) y1 = b.y + b.height + p;
+    if (x0 !== v.x || y0 !== v.y || x1 !== v.x + v.width || y1 !== v.y + v.height) s.setAttribute("viewBox", [x0, y0, x1 - x0, y1 - y0].join(" "));
+  });
+}
+document.addEventListener("toggle", function (e) { if (e.target.open) fitSvgs(e.target); }, true);
+if (document.fonts) document.fonts.ready.then(function () { fitSvgs(document); }); /* web fonts are wider than the fallback */
 function norm(s) { return String(s || "").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, ""); }
 
 /* where the schematic is drawn on: a grid of cells with the share of dark pixels, as a summed-area table, so labels go
@@ -897,6 +916,7 @@ function render(focusSel) {
   var newCol = main.querySelector(".grid > .col");
   if (newCol) newCol.scrollTop = colTop;
   main.dataset.colKey = colKey;
+  fitSvgs(main);
   var tp = typeset(main);
   if (focusSel) { var el = document.getElementById(focusSel); if (el) el.focus({ preventScroll: true }); }
   else if (keep && (el = document.getElementById("zkin"))) { el.focus({ preventScroll: true }); el.setSelectionRange(keep[0], keep[1]); el.scrollTop = keep[2]; }
